@@ -6,10 +6,10 @@
   <title>CHUHONG FENG | 冯楚洪</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Noto Serif/Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
@@ -17,19 +17,21 @@
       theme: {
         extend: {
           colors: {
-            cinema: {
-              bg: '#0E0F12',
-              surface: '#16181D',
-              card: '#1E2128',
-              border: '#323742',
-              text: '#F8FAFC',
-              muted: '#A1A8B3',
-              teal: '#2DD4BF',     /* 高对比冷翠青 */
-              amber: '#F59E0B'     /* 高对比暖琥珀金 */
+            lvmh: {
+              bg: '#FFFFFF',          /* 纯净白主底 */
+              surface: '#F6F8FB',     /* 极浅冰蓝白分区底 */
+              card: '#FFFFFF',        /* 卡片白底 */
+              border: '#DCE3EC',      /* 细银灰蓝边框 */
+              navy: '#0B1F3A',        /* LVMH 标志性深皇家海军蓝 */
+              navyHover: '#15345E',   /* 悬停深蓝 */
+              gold: '#8C734B',        /* 克制香槟青铜点缀 */
+              muted: '#526071',       /* 冷静石板灰蓝辅助字 */
+              ink: '#0A1628'          /* 深邃蓝黑正文 */
             }
           },
           fontFamily: {
-            sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
           }
         }
       }
@@ -37,8 +39,8 @@
   </script>
   <style>
     body {
-      background-color: #0E0F12;
-      color: #F8FAFC;
+      background-color: #FFFFFF;
+      color: #0A1628;
       overflow-x: hidden;
     }
     /* Custom subtle scrollbar */
@@ -46,17 +48,17 @@
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0E0F12;
+      background: #F6F8FB;
     }
     ::-webkit-scrollbar-thumb {
-      background: #323742;
+      background: #BCC7D6;
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #2DD4BF;
+      background: #0B1F3A;
     }
     .glass-nav {
-      background: rgba(14, 15, 18, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -65,113 +67,109 @@
     }
     .card-hover:hover {
       transform: translateY(-4px);
-      border-color: #2DD4BF;
-      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.85);
+      border-color: #0B1F3A;
+      box-shadow: 0 18px 36px -14px rgba(11, 31, 58, 0.14);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cinema-teal selection:text-cinema-bg">
+<body class="font-sans antialiased selection:bg-lvmh-navy selection:text-white">
 
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- 1. Top Navigation Bar -->
-  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-cinema-border">
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-lvmh-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <!-- Brand Logo / Name -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-cinema-card border border-cinema-teal/60 flex items-center justify-center text-cinema-teal font-bold tracking-wider group-hover:bg-cinema-teal group-hover:text-cinema-bg transition">
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <div class="w-9 h-9 bg-lvmh-navy text-white flex items-center justify-center font-serif text-lg font-semibold tracking-widest group-hover:bg-lvmh-navyHover transition">
           CF
         </div>
         <div class="flex flex-col">
-          <span class="text-sm sm:text-base font-bold tracking-wider text-cinema-text">CHUHONG FENG</span>
-          <span class="text-xs font-medium text-cinema-amber tracking-widest">冯楚洪</span>
+          <span class="text-sm sm:text-base font-serif font-bold tracking-[0.18em] text-lvmh-navy">CHUHONG FENG</span>
+          <span class="text-xs font-medium text-lvmh-muted tracking-[0.22em]">冯楚洪</span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cinema-muted">
-        <a href="#works" class="hover:text-cinema-teal transition" data-i18n="nav_works">精选作品</a>
-        <a href="#about" class="hover:text-cinema-teal transition" data-i18n="nav_about">关于与经历</a>
-        <a href="#skills" class="hover:text-cinema-teal transition" data-i18n="nav_skills">专业技能</a>
-        <a href="#contact" class="hover:text-cinema-teal transition" data-i18n="nav_contact">联络我</a>
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.16em] font-semibold text-lvmh-muted">
+        <a href="#works" class="hover:text-lvmh-navy transition" data-i18n="nav_works">精选作品</a>
+        <a href="#about" class="hover:text-lvmh-navy transition" data-i18n="nav_about">关于与经历</a>
+        <a href="#skills" class="hover:text-lvmh-navy transition" data-i18n="nav_skills">专业技能</a>
+        <a href="#contact" class="hover:text-lvmh-navy transition" data-i18n="nav_contact">联络我</a>
       </nav>
 
       <!-- Right Controls: Language Switcher & Resume Action -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-lg border border-cinema-border bg-cinema-card hover:border-cinema-teal text-xs sm:text-sm font-medium text-cinema-text transition flex items-center gap-1.5" aria-label="Switch Language">
-          <i class="fa-solid fa-globe text-cinema-teal"></i>
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 border border-lvmh-border bg-white hover:border-lvmh-navy text-xs font-semibold tracking-wider text-lvmh-navy transition flex items-center gap-1.5" aria-label="Switch Language">
+          <i class="fa-solid fa-globe text-lvmh-navy"></i>
           <span id="lang-label">EN / 中</span>
         </button>
 
-        <button onclick="openResumeModal()" class="px-3.5 py-2 rounded-lg bg-cinema-teal text-cinema-bg hover:bg-teal-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+        <button onclick="openResumeModal()" class="px-4 py-2 bg-lvmh-navy text-white hover:bg-lvmh-navyHover text-xs font-semibold tracking-wider uppercase transition flex items-center gap-1.5">
           <i class="fa-solid fa-file-arrow-down"></i>
           <span data-i18n="nav_resume">下载简历</span>
         </button>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg border border-cinema-border bg-cinema-card text-cinema-text hover:text-cinema-teal">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 border border-lvmh-border bg-white text-lvmh-navy">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-cinema-border bg-cinema-surface px-4 py-4 space-y-3">
-      <a href="#works" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_works">精选作品</a>
-      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_about">关于与经历</a>
-      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_skills">专业技能</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_contact">联络我</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-lvmh-border bg-white px-4 py-4 space-y-3">
+      <a href="#works" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-widest font-semibold text-lvmh-navy" data-i18n="nav_works">精选作品</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-widest font-semibold text-lvmh-navy" data-i18n="nav_about">关于与经历</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-widest font-semibold text-lvmh-navy" data-i18n="nav_skills">专业技能</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-widest font-semibold text-lvmh-navy" data-i18n="nav_contact">联络我</a>
     </div>
   </header>
 
   <!-- 2. Hero / Showreel Section -->
-  <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-    <!-- Subtle High-Contrast Ambient Accents -->
-    <div class="absolute top-16 left-1/4 w-96 h-96 bg-cinema-teal/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-8 right-1/4 w-80 h-80 bg-cinema-amber/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+  <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       <!-- Left Column: Positioning & Bio -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cinema-card border border-cinema-teal/40 text-xs sm:text-sm text-cinema-teal font-medium">
-          <span class="w-2 h-2 rounded-full bg-cinema-teal"></span>
-          <span data-i18n="hero_badge">视觉策劃 · 媒体制作 · 专案营运</span>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-lvmh-surface border border-lvmh-border text-xs tracking-[0.16em] uppercase text-lvmh-navy font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-lvmh-navy"></span>
+          <span data-i18n="hero_badge">视觉策划 · 媒体制作 · 专案营运</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.16] text-cinema-text">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.15] text-lvmh-navy">
           <span data-i18n="hero_title_1">以影像叙事与全栈创意，</span><br />
-          <span class="text-cinema-teal" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
+          <span class="text-lvmh-gold" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-cinema-muted leading-relaxed max-w-2xl" data-i18n="hero_bio">
-          兼具影视导演全流程实战（前期策劃、实拍布光、剪辑调色与动态包装）与 UI/UX 交互网页开发背景。曾深入秘鲁偏远山区执行跨文化纪实拍摄，亦擅長将生成式 AI 工具融入内容创作与专案营运，实现从零到一的高效交付。
+        <p class="text-base sm:text-lg text-lvmh-muted leading-relaxed max-w-2xl font-normal" data-i18n="hero_bio">
+          兼具影视导演全流程实战（前期策划、实拍布光、剪辑调色与动态包装）与 UI/UX 交互网页开发背景。曾深入秘鲁偏远山区执行跨文化纪实拍摄，亦擅长将生成式 AI 工具融入内容创作与专案营运，实现从零到一的高效交付。
         </p>
 
         <!-- Key Highlights Strip -->
         <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
-          <div class="p-3.5 rounded-xl bg-cinema-card border border-cinema-border">
-            <div class="text-lg sm:text-2xl font-bold text-cinema-text">0→1</div>
-            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_1">独立影视与网页全案</div>
+          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
+            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-navy">0→1</div>
+            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_1">独立影视与网页全案</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-cinema-card border border-cinema-border">
-            <div class="text-lg sm:text-2xl font-bold text-cinema-teal">3+</div>
-            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_2">跨国实地纪实与外展</div>
+          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
+            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-navy">3+</div>
+            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_2">跨国实地纪实与外展</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-cinema-card border border-cinema-border">
-            <div class="text-lg sm:text-2xl font-bold text-cinema-amber">中 / EN</div>
-            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_3">双语提案与跨文化协作</div>
+          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
+            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-gold">中 / EN</div>
+            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_3">双语提案与跨文化协作</div>
           </div>
         </div>
 
         <!-- CTA Buttons -->
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#works" class="px-6 py-3.5 rounded-xl bg-cinema-teal text-cinema-bg hover:bg-teal-300 font-semibold text-sm sm:text-base transition flex items-center gap-2">
+          <a href="#works" class="px-7 py-3.5 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
             <i class="fa-solid fa-layer-group"></i>
             <span data-i18n="cta_works">浏览作品集</span>
           </a>
-          <a href="#contact" class="px-6 py-3.5 rounded-xl bg-cinema-card border border-cinema-amber/50 hover:border-cinema-amber text-cinema-text font-medium text-sm sm:text-base transition flex items-center gap-2">
-            <i class="fa-regular fa-paper-plane text-cinema-amber"></i>
+          <a href="#contact" class="px-7 py-3.5 bg-white border border-lvmh-navy hover:bg-lvmh-surface text-lvmh-navy font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
+            <i class="fa-regular fa-paper-plane"></i>
             <span data-i18n="cta_contact">联络合作</span>
           </a>
         </div>
@@ -179,37 +177,37 @@
 
       <!-- Right Column: Interactive Showreel Card -->
       <div class="lg:col-span-5">
-        <div onclick="openShowreelModal()" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-cinema-card border border-cinema-border hover:border-cinema-teal transition">
-          <!-- Visual Placeholder Canvas -->
-          <div class="aspect-video relative bg-[#121418] flex flex-col items-center justify-center p-6 overflow-hidden">
-            <!-- Decorative Film Frame Grid -->
-            <div class="absolute inset-3 border border-cinema-border rounded-lg pointer-events-none flex flex-col justify-between p-3">
-              <div class="flex justify-between items-center text-[10px] font-mono text-cinema-teal">
+        <div onclick="openShowreelModal()" class="group cursor-pointer relative overflow-hidden bg-white border border-lvmh-border hover:border-lvmh-navy transition shadow-sm">
+          <!-- Visual Placeholder Canvas in LVMH Deep Royal Navy -->
+          <div class="aspect-video relative bg-lvmh-navy flex flex-col items-center justify-center p-6 overflow-hidden">
+            <!-- Decorative Editorial Frame Grid -->
+            <div class="absolute inset-3 border border-white/20 pointer-events-none flex flex-col justify-between p-3">
+              <div class="flex justify-between items-center text-[10px] font-mono tracking-widest text-white/80">
                 <span>REC ● 4K 24FPS</span>
                 <span>SHOWREEL 2023—2026</span>
               </div>
-              <div class="flex justify-between items-center text-[10px] font-mono text-cinema-amber">
+              <div class="flex justify-between items-center text-[10px] font-mono tracking-widest text-white/60">
                 <span>DIRECTOR / DOP / EDITOR</span>
                 <span>01:28</span>
               </div>
             </div>
 
             <!-- Play Button Trigger -->
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cinema-teal text-cinema-bg flex items-center justify-center text-xl sm:text-2xl group-hover:scale-105 transition duration-300 z-10 shadow-lg">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-lvmh-navy flex items-center justify-center text-xl sm:text-2xl group-hover:scale-105 transition duration-300 z-10 shadow-md">
               <i class="fa-solid fa-play ml-1"></i>
             </div>
-            <p class="mt-4 text-sm font-semibold text-cinema-text z-10" data-i18n="showreel_label">点击预览个人精选混剪 (Showreel)</p>
-            <p class="text-xs text-cinema-muted mt-1 z-10" data-i18n="showreel_sub">支援嵌入 Bilibili / YouTube / Vimeo 影片连结</p>
+            <p class="mt-4 text-sm font-medium text-white tracking-wide z-10" data-i18n="showreel_label">点击预览个人精选混剪 (Showreel)</p>
+            <p class="text-xs text-white/70 mt-1 z-10" data-i18n="showreel_sub">支援嵌入 Bilibili / YouTube / Vimeo 影片连结</p>
           </div>
 
           <!-- Card Footer Info -->
-          <div class="p-4 sm:p-5 bg-cinema-surface border-t border-cinema-border flex items-center justify-between">
+          <div class="p-4 sm:p-5 bg-white border-t border-lvmh-border flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-cinema-text" data-i18n="showreel_card_title">综合视觉与影像作品集 Showreel</h3>
-              <p class="text-xs text-cinema-muted mt-0.5" data-i18n="showreel_card_desc">纪录片《烈马》 · 秘鲁人文纪实 · 视觉设计 · 社群营运</p>
+              <h3 class="text-sm font-bold text-lvmh-navy" data-i18n="showreel_card_title">综合视觉与影像作品集 Showreel</h3>
+              <p class="text-xs text-lvmh-muted mt-0.5" data-i18n="showreel_card_desc">纪录片《烈马》 · 秘鲁人文纪实 · 中国视觉 · 社群营运</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-cinema-amber/15 text-cinema-amber text-xs font-mono font-semibold border border-cinema-amber/40">
-              HD Reel
+            <span class="px-2.5 py-1 bg-lvmh-surface text-lvmh-navy text-xs font-mono font-semibold border border-lvmh-border">
+              HD REEL
             </span>
           </div>
         </div>
@@ -218,39 +216,39 @@
   </section>
 
   <!-- 3. Interactive Portfolio Showcase (Works Section - 6 Core Items) -->
-  <section id="works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border bg-cinema-surface">
+  <section id="works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-lvmh-surface">
     <div class="max-w-7xl mx-auto">
       <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <span class="text-xs font-mono tracking-widest uppercase text-cinema-amber font-semibold" data-i18n="works_eyebrow">SELECTED WORKS · 06</span>
-          <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="works_title">精选作品</h2>
-          <p class="text-sm sm:text-base text-cinema-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
-            收录六个核心代表项目，点击任意卡片查看完整创作背景、执行过程与成果拆解。
+          <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="works_eyebrow">SELECTED WORKS · 06</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="works_title">精选作品</h2>
+          <p class="text-sm sm:text-base text-lvmh-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
+            收录六个核心代表专案，点击任意卡片查看完整创作背景、执行过程与成果拆解。
           </p>
         </div>
       </div>
 
       <!-- Portfolio Grid (6 Items) -->
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
         <!-- Populated dynamically via JS -->
       </div>
     </div>
   </section>
 
   <!-- 4. Experience & Education Timeline (About Section) -->
-  <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border bg-cinema-bg">
+  <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-white">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
-        <span class="text-xs font-mono tracking-widest uppercase text-cinema-teal font-semibold" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="about_title">实践经历与教育背景</h2>
+        <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="about_title">实践经历与教育背景</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <!-- Left Column: Work & Cross-Cultural Project Experiences (7 cols) -->
         <div class="lg:col-span-7 space-y-6">
-          <h3 class="text-base sm:text-lg font-bold text-cinema-text flex items-center gap-2.5 pb-3 border-b border-cinema-border">
-            <i class="fa-solid fa-briefcase text-cinema-teal"></i>
+          <h3 class="text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
+            <i class="fa-solid fa-briefcase text-lvmh-navy"></i>
             <span data-i18n="exp_heading">实习、跨文化专案与营运经历</span>
           </h3>
 
@@ -261,8 +259,8 @@
 
         <!-- Right Column: Education & Leadership (5 cols) -->
         <div class="lg:col-span-5 space-y-6">
-          <h3 class="text-base sm:text-lg font-bold text-cinema-text flex items-center gap-2.5 pb-3 border-b border-cinema-border">
-            <i class="fa-solid fa-graduation-cap text-cinema-amber"></i>
+          <h3 class="text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
+            <i class="fa-solid fa-graduation-cap text-lvmh-gold"></i>
             <span data-i18n="edu_heading">教育背景与独立创作</span>
           </h3>
 
@@ -275,11 +273,11 @@
   </section>
 
   <!-- 5. Skills & AI Workflow Matrix -->
-  <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border bg-cinema-surface">
+  <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-lvmh-surface">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
-        <span class="text-xs font-mono tracking-widest uppercase text-cinema-amber font-semibold" data-i18n="skills_eyebrow">CAPABILITIES & TOOLS</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="skills_title">核心技能与 AI 创作工作流</h2>
+        <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="skills_eyebrow">CAPABILITIES & TOOLS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="skills_title">核心技能与 AI 创作工作流</h2>
       </div>
 
       <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -289,93 +287,93 @@
   </section>
 
   <!-- 6. Footer / Contact Section -->
-  <footer id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border bg-cinema-bg">
+  <footer id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-white">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- Left Contact Info -->
       <div class="lg:col-span-5 space-y-6">
         <div>
-          <span class="text-xs font-mono tracking-widest uppercase text-cinema-teal font-semibold" data-i18n="contact_eyebrow">GET IN TOUCH</span>
-          <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="contact_title">期待与您的团队合作</h2>
-          <p class="text-sm sm:text-base text-cinema-muted mt-3 leading-relaxed" data-i18n="contact_desc">
-            欢迎洽谈视觉策劃、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。
+          <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="contact_eyebrow">GET IN TOUCH</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="contact_title">期待与您的团队合作</h2>
+          <p class="text-sm sm:text-base text-lvmh-muted mt-3 leading-relaxed" data-i18n="contact_desc">
+            欢迎洽谈视觉策划、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。
           </p>
         </div>
 
         <!-- Direct Contact Cards with Copy Buttons -->
         <div class="space-y-3">
-          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border flex items-center justify-between">
+          <div class="p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-cinema-teal/15 border border-cinema-teal/40 text-cinema-teal flex items-center justify-center">
+              <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-solid fa-phone"></i>
               </div>
               <div>
-                <div class="text-xs text-cinema-muted" data-i18n="label_phone">电话 / Phone</div>
-                <div class="text-sm sm:text-base font-semibold text-cinema-text">17623162625</div>
+                <div class="text-xs text-lvmh-muted" data-i18n="label_phone">电话 / Phone</div>
+                <div class="text-sm sm:text-base font-semibold text-lvmh-navy">17623162625</div>
               </div>
             </div>
-            <button onclick="copyText('17623162625', '电话号码')" class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border hover:border-cinema-teal text-xs text-cinema-text transition">
+            <button onclick="copyText('17623162625', '电话号码')" class="px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
               <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">复制</span>
             </button>
           </div>
 
-          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border flex items-center justify-between">
+          <div class="p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-cinema-amber/15 border border-cinema-amber/40 text-cinema-amber flex items-center justify-center">
+              <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-solid fa-envelope"></i>
               </div>
               <div>
-                <div class="text-xs text-cinema-muted" data-i18n="label_email">信箱 / Email</div>
-                <div class="text-sm sm:text-base font-semibold text-cinema-text">Augfeng1@outlook.com</div>
+                <div class="text-xs text-lvmh-muted" data-i18n="label_email">信箱 / Email</div>
+                <div class="text-sm sm:text-base font-semibold text-lvmh-navy">Augfeng1@outlook.com</div>
               </div>
             </div>
-            <button onclick="copyText('Augfeng1@outlook.com', '电子信箱')" class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border hover:border-cinema-amber text-xs text-cinema-text transition">
+            <button onclick="copyText('Augfeng1@outlook.com', '电子信箱')" class="px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
               <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">复制</span>
             </button>
           </div>
 
-          <a href="https://github.com/ChuhongFeng" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-cinema-card border border-cinema-border hover:border-cinema-teal flex items-center justify-between transition group">
+          <a href="https://github.com/ChuhongFeng" target="_blank" rel="noopener noreferrer" class="p-4 bg-lvmh-surface border border-lvmh-border hover:border-lvmh-navy flex items-center justify-between transition group">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-cinema-surface border border-cinema-border text-cinema-text flex items-center justify-center">
+              <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-brands fa-github text-lg"></i>
               </div>
               <div>
-                <div class="text-xs text-cinema-muted">GitHub / Portfolio Repo</div>
-                <div class="text-sm sm:text-base font-semibold text-cinema-text group-hover:text-cinema-teal transition">github.com/ChuhongFeng</div>
+                <div class="text-xs text-lvmh-muted">GitHub / Portfolio Repo</div>
+                <div class="text-sm sm:text-base font-semibold text-lvmh-navy group-hover:underline">github.com/ChuhongFeng</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-cinema-muted group-hover:text-cinema-teal text-sm"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square text-lvmh-muted group-hover:text-lvmh-navy text-sm"></i>
           </a>
         </div>
       </div>
 
       <!-- Right Contact Message Form -->
       <div class="lg:col-span-7">
-        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-cinema-card border border-cinema-border space-y-5">
-          <h3 class="text-lg font-bold text-cinema-text" data-i18n="form_title">发送合作或面试邀约讯息</h3>
+        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 bg-lvmh-surface border border-lvmh-border space-y-5">
+          <h3 class="font-serif text-xl font-semibold text-lvmh-navy" data-i18n="form_title">发送合作或面试邀约讯息</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_name">您的称呼 / 单位</label>
-              <input type="text" required placeholder="例如：林小姐 / XX传媒" class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+              <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_name">您的称呼 / 单位</label>
+              <input type="text" required placeholder="例如：林小姐 / XX传媒" class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_contact">联络信箱或微信/电话</label>
-              <input type="text" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+              <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_contact">联络信箱或微信/电话</label>
+              <input type="text" required placeholder="name@company.com" class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_topic">合作方向</label>
-            <select class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_topic">合作方向</label>
+            <select class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy">
               <option value="video" data-i18n="opt_video">影视与纪录片拍摄 / 后期制作</option>
-              <option value="visual" data-i18n="opt_visual">视觉策劃 / 品牌设计与网页开发</option>
+              <option value="visual" data-i18n="opt_visual">视觉策划 / 品牌设计与网页开发</option>
               <option value="ops" data-i18n="opt_ops">专案营运 / 跨文化活动统筹</option>
               <option value="fulltime" data-i18n="opt_fulltime">全职或实习岗位面试邀约</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_msg">讯息内容</label>
-            <textarea rows="4" required placeholder="请简述专案需求、拍摄档期或职位资讯..." class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal"></textarea>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_msg">讯息内容</label>
+            <textarea rows="4" required placeholder="请简述专案需求、拍摄档期或职位资讯..." class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy"></textarea>
           </div>
-          <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cinema-teal text-cinema-bg hover:bg-teal-300 font-semibold text-sm transition flex items-center justify-center gap-2">
+          <button type="submit" class="w-full sm:w-auto px-7 py-3 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs uppercase tracking-[0.14em] transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-paper-plane"></i>
             <span data-i18n="form_submit">发送讯息</span>
           </button>
@@ -383,21 +381,21 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-cinema-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cinema-muted">
-      <p>© 2026 CHUHONG FENG (冯楚洪). All Rights Reserved.</p>
-      <p data-i18n="footer_note">专为视觉策劃 · 媒体制作 · 专案营运打造的个人作品集框架</p>
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-lvmh-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lvmh-muted">
+      <p class="font-medium text-lvmh-navy">© 2026 CHUHONG FENG (冯楚洪). All Rights Reserved.</p>
+      <p data-i18n="footer_note">专为视觉策划 · 媒体制作 · 专案营运打造的个人作品集框架</p>
     </div>
   </footer>
 
   <!-- ==================== MODALS ==================== -->
 
   <!-- Modal 1: Project Case Study Detail Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-lvmh-navy/60 backdrop-blur-sm">
+    <div class="bg-white border border-lvmh-border max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <!-- Sticky Top Bar -->
-      <div class="sticky top-0 z-10 bg-cinema-surface/95 backdrop-blur px-6 py-4 border-b border-cinema-border flex items-center justify-between">
-        <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-cinema-teal/15 text-cinema-teal border border-cinema-teal/40"></span>
-        <button onclick="closeModal('project-modal')" class="w-9 h-9 rounded-lg bg-cinema-card hover:bg-cinema-border text-cinema-text flex items-center justify-center transition">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-lvmh-border flex items-center justify-between">
+        <span id="modal-category-badge" class="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-lvmh-surface text-lvmh-navy border border-lvmh-border"></span>
+        <button onclick="closeModal('project-modal')" class="w-9 h-9 bg-lvmh-surface hover:bg-lvmh-navy hover:text-white text-lvmh-navy flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -410,23 +408,23 @@
   </div>
 
   <!-- Modal 2: Showreel Preview Modal -->
-  <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-cinema-border flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-cinema-text" data-i18n="showreel_modal_title">个人精选混剪 Showreel (2023–2026)</h3>
-        <button onclick="closeModal('showreel-modal')" class="w-9 h-9 rounded-lg bg-cinema-card hover:bg-cinema-border text-cinema-text flex items-center justify-center transition">
+  <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-lvmh-navy/65 backdrop-blur-sm">
+    <div class="bg-white border border-lvmh-border max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-lvmh-border flex items-center justify-between">
+        <h3 class="font-serif text-lg sm:text-xl font-semibold text-lvmh-navy" data-i18n="showreel_modal_title">个人精选混剪 Showreel (2023–2026)</h3>
+        <button onclick="closeModal('showreel-modal')" class="w-9 h-9 bg-lvmh-surface hover:bg-lvmh-navy hover:text-white text-lvmh-navy flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div class="p-6 space-y-4">
         <!-- Video Embed Slot -->
-        <div class="aspect-video rounded-xl bg-cinema-bg border border-dashed border-cinema-teal/60 flex flex-col items-center justify-center p-6 text-center">
-          <i class="fa-solid fa-film text-4xl text-cinema-teal mb-3"></i>
-          <p class="text-sm sm:text-base font-semibold text-cinema-text" data-i18n="embed_guide_title">此处为您的 Showreel 影片嵌入位（16:9 高清比例）</p>
-          <p class="text-xs sm:text-sm text-cinema-muted max-w-lg mt-2 leading-relaxed" data-i18n="embed_guide_desc">
-            建议将剪辑好的 Showreel 上传至 Bilibili、YouTube 或 Vimeo，複製「嵌入代码 (iframe)」替换此区块，即可实现无卡顿流畅播放。
+        <div class="aspect-video bg-lvmh-surface border border-dashed border-lvmh-navy/40 flex flex-col items-center justify-center p-6 text-center">
+          <i class="fa-solid fa-film text-4xl text-lvmh-navy mb-3"></i>
+          <p class="text-sm sm:text-base font-semibold text-lvmh-navy" data-i18n="embed_guide_title">此处为您的 Showreel 影片嵌入位（16:9 高清比例）</p>
+          <p class="text-xs sm:text-sm text-lvmh-muted max-w-lg mt-2 leading-relaxed" data-i18n="embed_guide_desc">
+            建议将剪辑好的 Showreel 上传至 Bilibili、YouTube 或 Vimeo，复制「嵌入代码 (iframe)」替换此区块，即可实现无卡顿流畅播放。
           </p>
-          <div class="mt-4 px-4 py-2 rounded-lg bg-cinema-card border border-cinema-border text-xs font-mono text-cinema-amber">
+          <div class="mt-4 px-4 py-2 bg-white border border-lvmh-border text-xs font-mono text-lvmh-navy">
             &lt;iframe src="https://player.bilibili.com/player.html?bvid=YOUR_ID" ...&gt;&lt;/iframe&gt;
           </div>
         </div>
@@ -435,24 +433,24 @@
   </div>
 
   <!-- Modal 3: Resume Quick View / Download Helper Modal -->
-  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-cinema-border pb-3">
-        <h3 class="text-lg font-bold text-cinema-text" data-i18n="res_modal_title">履历下载与版本选择</h3>
-        <button onclick="closeModal('resume-modal')" class="w-8 h-8 rounded-lg bg-cinema-card text-cinema-text flex items-center justify-center">
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-lvmh-navy/60 backdrop-blur-sm">
+    <div class="bg-white border border-lvmh-border max-w-lg w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-lvmh-border pb-3">
+        <h3 class="font-serif text-xl font-semibold text-lvmh-navy" data-i18n="res_modal_title">履历下载与版本选择</h3>
+        <button onclick="closeModal('resume-modal')" class="w-8 h-8 bg-lvmh-surface text-lvmh-navy flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <p class="text-sm text-cinema-muted leading-relaxed" data-i18n="res_modal_desc">
-        在您将网站部署至 GitHub Pages 或 Cloudflare Pages 时，只需将您的最新 PDF 履歷放入专案目录（例如 <code class="text-cinema-teal">./resume-zh.pdf</code>），即可直接触发一键下载。
+      <p class="text-sm text-lvmh-muted leading-relaxed" data-i18n="res_modal_desc">
+        在您将网站部署至 GitHub Pages 或 Cloudflare Pages 时，只需将您的最新 PDF 履历放入专案目录（例如 <code class="text-lvmh-navy font-semibold">./resume-zh.pdf</code>），即可直接触发一键下载。
       </p>
       <div class="space-y-3">
-        <button onclick="downloadSummaryTxt()" class="w-full p-3.5 rounded-xl bg-cinema-card border border-cinema-teal/50 hover:border-cinema-teal flex items-center justify-between text-left transition">
+        <button onclick="downloadSummaryTxt()" class="w-full p-4 bg-lvmh-surface border border-lvmh-border hover:border-lvmh-navy flex items-center justify-between text-left transition">
           <div>
-            <div class="text-sm font-semibold text-cinema-text">冯楚洪_视觉策劃_媒体制作_专案营运简历 (文字版预览下载)</div>
-            <div class="text-xs text-cinema-muted mt-0.5">包含教育背景、秘鲁跨文化专案、独立纪录片《烈马》与 AI 技能矩阵</div>
+            <div class="text-sm font-semibold text-lvmh-navy">冯楚洪_视觉策划_媒体制作_专案营运简历 (文字版预览下载)</div>
+            <div class="text-xs text-lvmh-muted mt-0.5">包含教育背景、秘鲁跨文化专案、独立纪录片《烈马》与 AI 技能矩阵</div>
           </div>
-          <i class="fa-solid fa-download text-cinema-teal"></i>
+          <i class="fa-solid fa-download text-lvmh-navy"></i>
         </button>
       </div>
     </div>
@@ -469,10 +467,10 @@
         nav_skills: '专业技能',
         nav_contact: '联络我',
         nav_resume: '下载简历',
-        hero_badge: '视觉策劃 · 媒体制作 · 专案营运',
+        hero_badge: '视觉策划 · 媒体制作 · 专案营运',
         hero_title_1: '以影像叙事与全栈创意，',
         hero_title_2: '驱动跨文化视觉与品牌落地',
-        hero_bio: '兼具影视导演全流程实战（前期策劃、实拍布光、剪辑调色与动态包装）与 UI/UX 交互网页开发背景。曾深入秘鲁偏远山区执行跨文化纪实拍摄，亦擅長将生成式 AI 工具融入内容创作与专案营运，实现从零到一的高效交付。',
+        hero_bio: '兼具影视导演全流程实战（前期策划、实拍布光、剪辑调色与动态包装）与 UI/UX 交互网页开发背景。曾深入秘鲁偏远山区执行跨文化纪实拍摄，亦擅长将生成式 AI 工具融入内容创作与专案营运，实现从零到一的高效交付。',
         stat_1: '独立影视与网页全案',
         stat_2: '跨国实地纪实与外展',
         stat_3: '双语提案与跨文化协作',
@@ -481,7 +479,7 @@
         showreel_label: '点击预览个人精选混剪 (Showreel)',
         showreel_sub: '支援嵌入 Bilibili / YouTube / Vimeo 影片连结',
         showreel_card_title: '综合视觉与影像作品集 Showreel',
-        showreel_card_desc: '纪录片《烈马》 · 秘鲁人文纪实 · 视觉设计 · 社群营运',
+        showreel_card_desc: '纪录片《烈马》 · 秘鲁人文纪实 · 中国视觉 · 社群营运',
         works_eyebrow: 'SELECTED WORKS · 06',
         works_title: '精选作品',
         works_subtitle: '收录六个核心代表专案，点击任意卡片查看完整创作背景、执行过程与成果拆解。',
@@ -493,7 +491,7 @@
         skills_title: '核心技能与 AI 创作工作流',
         contact_eyebrow: 'GET IN TOUCH',
         contact_title: '期待与您的团队合作',
-        contact_desc: '欢迎洽谈视觉策劃、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。',
+        contact_desc: '欢迎洽谈视觉策划、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。',
         label_phone: '电话 / Phone',
         label_email: '信箱 / Email',
         btn_copy: '复制',
@@ -502,17 +500,17 @@
         form_contact: '联络信箱或微信/电话',
         form_topic: '合作方向',
         opt_video: '影视与纪录片拍摄 / 后期制作',
-        opt_visual: '视觉策劃 / 品牌设计与网页开发',
+        opt_visual: '视觉策划 / 品牌设计与网页开发',
         opt_ops: '专案营运 / 跨文化活动统筹',
         opt_fulltime: '全职或实习岗位面试邀约',
         form_msg: '讯息内容',
         form_submit: '发送讯息',
-        footer_note: '专为视觉策劃 · 媒体制作 · 专案营运打造的个人作品集框架',
+        footer_note: '专为视觉策划 · 媒体制作 · 专案营运打造的个人作品集框架',
         showreel_modal_title: '个人精选混剪 Showreel (2023–2026)',
         embed_guide_title: '此处为您的 Showreel 影片嵌入位（16:9 高清比例）',
-        embed_guide_desc: '建议将剪辑好的 Showreel 上传至 Bilibili、YouTube 或 Vimeo，複製「嵌入代码 (iframe)」替换此区块，即可实现无卡顿流畅播放。',
+        embed_guide_desc: '建议将剪辑好的 Showreel 上传至 Bilibili、YouTube 或 Vimeo，复制「嵌入代码 (iframe)」替换此区块，即可实现无卡顿流畅播放。',
         res_modal_title: '履历下载与版本选择',
-        res_modal_desc: '在您将网站部署至 GitHub Pages 或 Cloudflare Pages 时，只需将您的最新 PDF 履歷放入专案目录（例如 ./resume-zh.pdf），即可直接触发一键下载。'
+        res_modal_desc: '在您将网站部署至 GitHub Pages 或 Cloudflare Pages 时，只需将您的最新 PDF 履历放入专案目录（例如 ./resume-zh.pdf），即可直接触发一键下载。'
       },
       en: {
         nav_works: 'Works',
@@ -532,7 +530,7 @@
         showreel_label: 'Click to Preview Showreel',
         showreel_sub: 'Ready for Bilibili / YouTube / Vimeo iframe embed',
         showreel_card_title: 'Director, Visual & Media Showreel',
-        showreel_card_desc: 'Documentary Wild Horse · Peru Fieldwork · Web UI · Community',
+        showreel_card_desc: 'Documentary Wild Horse · Peru Fieldwork · China Visuals · Community',
         works_eyebrow: 'SELECTED WORKS · 06',
         works_title: 'Selected Works',
         works_subtitle: 'Six core projects showcasing film directing, cross-cultural fieldwork, UI/UX & front-end execution, visual design, and youth community leadership.',
@@ -567,7 +565,7 @@
       }
     };
 
-    // Strictly 6 Selected Works as requested
+    // Strictly 6 Selected Works with updated China Visuals locations (Chongqing, Chengdu, Shanghai, Shenzhen)
     const projectsData = [
       {
         id: 'doc-wild-horse',
@@ -595,7 +593,7 @@
           en: 'Handled research, shot planning, interior/street lighting and framing, editing, and color grading to shape an intimate character portrait.'
         },
         deliverables: ['纪录片完整成片', '人物访谈与跟拍素材', '剪辑与调色叙事方案'],
-        gradient: 'from-[#1F242D] via-[#171A20] to-[#111317]',
+        coverBg: 'bg-[#0B1F3A]',
         icon: 'fa-film',
         mediaSlotNote: '可在此嵌入纪录片《烈马》正片或预告片 iframe（Bilibili / YouTube）'
       },
@@ -625,7 +623,7 @@
           en: 'Adapted quickly to lighting and terrain while supporting villager outreach and supply distribution to produce authentic visual stories.'
         },
         deliverables: ['秘鲁山区纪实摄影集', '公益探访短视频', '物资分发与社区纪录'],
-        gradient: 'from-[#242018] via-[#1A1814] to-[#121210]',
+        coverBg: 'bg-[#102A4C]',
         icon: 'fa-camera-retro',
         mediaSlotNote: '可在此展示阿班凯与利马外展摄影组图及纪实短视频'
       },
@@ -655,7 +653,7 @@
           en: 'Positioned cameras quickly across shifting light and activity zones while collaborating with the outreach team on site.'
         },
         deliverables: ['特鲁希略外展摄影精选', '现场纪实影像档案', '跨文化外展协作纪录'],
-        gradient: 'from-[#182322] via-[#141A19] to-[#101313]',
+        coverBg: 'bg-[#0E2442]',
         icon: 'fa-earth-americas',
         mediaSlotNote: '可在此展示特鲁希略外展纪实摄影与现场影像'
       },
@@ -685,7 +683,7 @@
           en: 'Refined UI structure and user flow while implementing HTML/CSS/JS and storefront updates alongside marketing.'
         },
         deliverables: ['界面交互与视觉优化', 'HTML/CSS/JS 前端更新', '品牌参考页连结整合'],
-        gradient: 'from-[#1C232A] via-[#15191E] to-[#111316]',
+        coverBg: 'bg-[#132E52]',
         icon: 'fa-code',
         externalUrl: 'https://lesgaleriesdehull.com/our-warmest-welcome-to-o4u-boutique',
         mediaSlotNote: '参考连结：https://lesgaleriesdehull.com/our-warmest-welcome-to-o4u-boutique（galeriesdehull）'
@@ -694,31 +692,31 @@
         id: 'china-visual',
         badge: { zh: '中国视觉', en: 'China Visuals' },
         year: '2023 – 2025',
-        location: { zh: '中国 · 成都 / 重庆', en: 'Chengdu / Chongqing, China' },
+        location: { zh: '中国 · 重庆 / 成都 / 上海 / 深圳', en: 'Chongqing · Chengdu · Shanghai · Shenzhen' },
         title: {
           zh: '中国视觉',
           en: 'China Visual Design & Creative Direction'
         },
         role: {
-          zh: '视觉策劃 / 平面与动态视觉设计',
+          zh: '视觉策划 / 平面与动态视觉设计',
           en: 'Visual Planner / Graphic & Motion Designer'
         },
         summary: {
-          zh: '聚焦中国本土文化与商业语境的视觉创作，涵盖品牌视觉规范、海报与数字物料设计、动态图形包装及跨媒介视觉呈现。',
-          en: 'Visual design and creative direction rooted in Chinese cultural and commercial contexts, covering brand visuals, campaign graphics, and motion design.'
+          zh: '横跨重庆、成都、上海与深圳四座城市开展的视觉创作与项目实践，涵盖品牌视觉规范、海报与数字物料设计、动态图形包装及跨媒介视觉呈现。',
+          en: 'Visual design and creative direction across Chongqing, Chengdu, Shanghai, and Shenzhen, covering brand visuals, campaign graphics, and motion design.'
         },
         challenge: {
-          zh: '在兼顾本土审美辨识度与现代排版秩序的同时，确保不同尺寸与平台上的视觉传达清晰有力。',
-          en: 'Balancing distinct cultural aesthetics with clean typographic hierarchy across print and digital formats.'
+          zh: '在四座城市不同的文化肌理与商业节奏下，兼顾本土审美辨识度与现代排版秩序，确保跨平台视觉传达清晰有力。',
+          en: 'Adapting to distinct urban cultures and commercial tempos across four major cities while maintaining clean typographic order.'
         },
         execution: {
           zh: '结合 PS、AI、AE 与 C4D 完成视觉构思、色彩与版式搭配及动态延展，打造连贯且具辨识度的视觉作品。',
           en: 'Developed visual concepts, layouts, and motion extensions using PS, AI, AE, and C4D for cohesive visual delivery.'
         },
-        deliverables: ['主视觉与宣传物料设计', '动态视觉与版式规范', '多尺寸媒介延展方案'],
-        gradient: 'from-[#251E18] via-[#1B1714] to-[#121110]',
+        deliverables: ['四城视觉与宣传物料设计', '动态视觉与版式规范', '多尺寸媒介延展方案'],
+        coverBg: 'bg-[#0B1F3A]',
         icon: 'fa-compass-drafting',
-        mediaSlotNote: '可在此展示中国视觉设计作品集、海报与动态视觉案例'
+        mediaSlotNote: '涵盖重庆、成都、上海、深圳四地视觉设计作品集、海报与动态视觉案例'
       },
       {
         id: 'ottawa-youth-club',
@@ -746,7 +744,7 @@
           en: 'Organized activity plans, role assignments, and member coordination to drive smooth gatherings and strong community connection.'
         },
         deliverables: ['青年聚会与活动统筹', '团队分工与沟通协调', '社群现场互动与执行'],
-        gradient: 'from-[#182126] via-[#13191D] to-[#101316]',
+        coverBg: 'bg-[#102A4C]',
         icon: 'fa-people-group',
         mediaSlotNote: '可在此展示渥太华青年社团活动纪录与现场花絮'
       }
@@ -760,7 +758,7 @@
         bullets: {
           zh: [
             '全流程影像纪实：连续两年深入秘鲁利马及阿班凯偏远山区村落，独立负责公益探访、社区活动及文艺演出的摄影与短视频拍摄，为机构对外传播提供视觉素材。',
-            '跨文化执行与实地应变：擅長在户外强弱光、高原山区等复杂条件下快速寻找机位与光线；深入村落探访村民并协助分发物资。'
+            '跨文化执行与实地应变：擅长在户外强弱光、高原山区等复杂条件下快速寻找机位与光线；深入村落探访村民并协助分发物资。'
           ],
           en: [
             'End-to-End Documentary Media: Captured photography and short-form video across Lima and rural villages in Abancay over two expeditions.',
@@ -824,7 +822,7 @@
         degree: { zh: '文化产业管理（本科）', en: "Bachelor's in Film Production: Cultural Industry Management" },
         period: '2018.09 – 2023.06',
         desc: {
-          zh: '系统掌握影视前期策劃、摄影构图与布光、剪辑叙事及文化与广告产业基础，具备独立执导纪录片《烈马》等创作实践经验。',
+          zh: '系统掌握影视前期策划、摄影构图与布光、剪辑叙事及文化与广告产业基础，具备独立执导纪录片《烈马》等创作实践经验。',
           en: 'Trained in film pre-production, cinematography, lighting, editing, and cultural/advertising foundations, including directing the documentary Wild Horse.'
         }
       },
@@ -842,7 +840,7 @@
     const skillsData = [
       {
         icon: 'fa-film',
-        title: { zh: '影视制作与三維特效', en: 'Film, Video & 3D Post-Production' },
+        title: { zh: '影视制作与三维特效', en: 'Film, Video & 3D Post-Production' },
         desc: {
           zh: '具备独立导演、复杂与恶劣环境实拍找机位/布光、多轨道剪辑调色及动态视觉包装能力。',
           en: 'Independent directing, adaptive location lighting/framing, editing, color grading, and motion graphics.'
@@ -853,14 +851,14 @@
         icon: 'fa-wand-magic-sparkles',
         title: { zh: 'AI 辅助创作与全栈开发', en: 'AI-Assisted Creative & Dev Workflow' },
         desc: {
-          zh: '熟练运用 ChatGPT、Claude、Gemini、Codex 等工具辅助创意发散、脚本策劃、视觉提示词与前端开发。',
+          zh: '熟练运用 ChatGPT、Claude、Gemini、Codex 等工具辅助创意发散、脚本策划、视觉提示词与前端开发。',
           en: 'Using ChatGPT, Claude, Gemini, and Codex for ideation, script planning, visual prompts, and front-end coding.'
         },
         tags: ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'Prompt Engineering', 'AI Workflow']
       },
       {
         icon: 'fa-code',
-        title: { zh: 'UI/UX 设计与响應式网页开发', en: 'UI/UX Design & Web Development' },
+        title: { zh: 'UI/UX 设计与响应式网页开发', en: 'UI/UX Design & Web Development' },
         desc: {
           zh: '精通 Figma 原型与界面设计，以及 HTML、CSS、JavaScript、Shopify、Squarespace、WordPress、Drupal 与 GitHub。',
           en: 'Proficient in Figma UI/UX and HTML, CSS, JavaScript, Shopify, Squarespace, WordPress, Drupal, and GitHub.'
@@ -890,50 +888,50 @@
         const location = project.location[currentLang];
 
         return `
-          <article onclick="openProjectModal('${project.id}')" class="cursor-pointer rounded-2xl bg-cinema-card border border-cinema-border overflow-hidden flex flex-col justify-between card-hover group">
+          <article onclick="openProjectModal('${project.id}')" class="cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
             <div>
-              <!-- Cover Visual Placeholder -->
-              <div class="aspect-video bg-gradient-to-br ${project.gradient} relative p-5 flex flex-col justify-between border-b border-cinema-border overflow-hidden">
+              <!-- Cover Visual Placeholder in LVMH Royal Navy -->
+              <div class="aspect-video ${project.coverBg} relative p-5 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
                 <div class="flex items-center justify-between z-10 gap-2">
-                  <span class="px-2.5 py-1 rounded-md bg-cinema-bg/90 text-xs font-semibold text-cinema-teal border border-cinema-teal/40">
+                  <span class="px-2.5 py-1 bg-white text-[11px] font-semibold uppercase tracking-wider text-lvmh-navy">
                     ${badgeText}
                   </span>
-                  <span class="text-xs font-mono text-cinema-amber bg-cinema-bg/90 px-2 py-0.5 rounded border border-cinema-amber/30">
+                  <span class="text-[11px] font-mono text-white/90 bg-white/10 px-2.5 py-0.5 border border-white/20">
                     ${project.year}
                   </span>
                 </div>
 
                 <!-- Center Icon Visual -->
                 <div class="my-auto flex items-center justify-center">
-                  <div class="w-14 h-14 rounded-2xl bg-cinema-surface border border-cinema-border flex items-center justify-center text-2xl text-cinema-amber group-hover:text-cinema-teal group-hover:border-cinema-teal transition duration-300">
+                  <div class="w-14 h-14 border border-white/25 bg-white/5 flex items-center justify-center text-2xl text-white group-hover:bg-white group-hover:text-lvmh-navy transition duration-300">
                     <i class="fa-solid ${project.icon}"></i>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between text-[11px] text-cinema-muted z-10">
-                  <span><i class="fa-solid fa-location-dot mr-1 text-cinema-teal"></i>${location}</span>
-                  <span class="group-hover:translate-x-1 transition text-cinema-teal font-semibold">
-                    ${currentLang === 'zh' ? '查看详情 →' : 'Case Study →'}
+                <div class="flex items-center justify-between text-[11px] text-white/85 z-10">
+                  <span><i class="fa-solid fa-location-dot mr-1.5 text-white/70"></i>${location}</span>
+                  <span class="group-hover:translate-x-1 transition text-white font-semibold uppercase tracking-wider">
+                    ${currentLang === 'zh' ? '查看详情 →' : 'Explore →'}
                   </span>
                 </div>
               </div>
 
               <!-- Card Text Content -->
-              <div class="p-5 sm:p-6 space-y-2.5">
-                <div class="text-xs font-semibold text-cinema-amber">${role}</div>
-                <h3 class="text-lg font-bold text-cinema-text group-hover:text-cinema-teal transition">
+              <div class="p-6 space-y-2.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${role}</div>
+                <h3 class="font-serif text-xl font-semibold text-lvmh-navy group-hover:text-lvmh-navyHover transition">
                   ${title}
                 </h3>
-                <p class="text-sm text-cinema-muted leading-relaxed line-clamp-3">
+                <p class="text-sm text-lvmh-muted leading-relaxed line-clamp-3">
                   ${summary}
                 </p>
               </div>
             </div>
 
             <!-- Deliverables Tags -->
-            <div class="px-5 sm:px-6 pb-5 pt-2 flex flex-wrap gap-1.5">
+            <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5">
               ${project.deliverables.map(tag => `
-                <span class="px-2.5 py-1 rounded-md bg-cinema-surface border border-cinema-border text-[11px] text-cinema-text/90">
+                <span class="px-2.5 py-1 bg-lvmh-surface border border-lvmh-border text-[11px] font-medium text-lvmh-navy">
                   ${tag}
                 </span>
               `).join('')}
@@ -946,13 +944,13 @@
     function renderAbout() {
       const expContainer = document.getElementById('experience-list');
       expContainer.innerHTML = experiencesData.map(exp => `
-        <div class="p-5 rounded-2xl bg-cinema-card border border-cinema-border space-y-2.5">
+        <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2.5">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-base font-bold text-cinema-text">${exp.title[currentLang]}</h4>
-            <span class="text-xs font-mono text-cinema-teal bg-cinema-surface border border-cinema-teal/30 px-2.5 py-0.5 rounded-md">${exp.period}</span>
+            <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${exp.title[currentLang]}</h4>
+            <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${exp.period}</span>
           </div>
-          <div class="text-xs sm:text-sm font-semibold text-cinema-amber">${exp.role[currentLang]}</div>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-cinema-muted leading-relaxed list-disc pl-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${exp.role[currentLang]}</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-lvmh-muted leading-relaxed list-disc pl-4">
             ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
           </ul>
         </div>
@@ -960,13 +958,13 @@
 
       const eduContainer = document.getElementById('education-list');
       eduContainer.innerHTML = educationData.map(edu => `
-        <div class="p-5 rounded-2xl bg-cinema-card border border-cinema-border space-y-2">
+        <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-base font-bold text-cinema-text">${edu.title[currentLang]}</h4>
-            <span class="text-xs font-mono text-cinema-amber bg-cinema-surface border border-cinema-amber/30 px-2.5 py-0.5 rounded-md">${edu.period}</span>
+            <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${edu.title[currentLang]}</h4>
+            <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${edu.period}</span>
           </div>
-          <div class="text-xs sm:text-sm font-semibold text-cinema-teal">${edu.degree[currentLang]}</div>
-          <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${edu.desc[currentLang]}</p>
+          <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${edu.degree[currentLang]}</div>
+          <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>
         </div>
       `).join('');
     }
@@ -974,17 +972,17 @@
     function renderSkills() {
       const grid = document.getElementById('skills-grid');
       grid.innerHTML = skillsData.map(skill => `
-        <div class="p-6 rounded-2xl bg-cinema-card border border-cinema-border space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-cinema-surface border border-cinema-teal/40 flex items-center justify-center text-lg text-cinema-teal">
+        <div class="p-6 bg-white border border-lvmh-border space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-lvmh-navy text-white flex items-center justify-center text-lg">
               <i class="fa-solid ${skill.icon}"></i>
             </div>
-            <h3 class="text-lg font-bold text-cinema-text">${skill.title[currentLang]}</h3>
+            <h3 class="font-serif text-xl font-semibold text-lvmh-navy">${skill.title[currentLang]}</h3>
           </div>
-          <p class="text-sm text-cinema-muted leading-relaxed">${skill.desc[currentLang]}</p>
+          <p class="text-sm text-lvmh-muted leading-relaxed">${skill.desc[currentLang]}</p>
           <div class="flex flex-wrap gap-2 pt-1">
             ${skill.tags.map(t => `
-              <span class="px-3 py-1 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-medium text-cinema-text">
+              <span class="px-3 py-1 bg-lvmh-surface border border-lvmh-border text-xs font-medium text-lvmh-navy">
                 ${t}
               </span>
             `).join('')}
@@ -1029,26 +1027,26 @@
       const body = document.getElementById('project-modal-body');
       body.innerHTML = `
         <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-3 text-xs text-cinema-muted">
-            <span class="text-cinema-amber font-semibold">${project.role[currentLang]}</span>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-lvmh-muted">
+            <span class="text-lvmh-gold font-semibold uppercase tracking-wider">${project.role[currentLang]}</span>
             <span>•</span>
             <span><i class="fa-regular fa-calendar mr-1"></i>${project.year}</span>
             <span>•</span>
-            <span><i class="fa-solid fa-location-dot mr-1 text-cinema-teal"></i>${project.location[currentLang]}</span>
+            <span><i class="fa-solid fa-location-dot mr-1 text-lvmh-navy"></i>${project.location[currentLang]}</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-cinema-text">${project.title[currentLang]}</h2>
-          <p class="text-sm text-cinema-muted leading-relaxed pt-1">${project.summary[currentLang]}</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-lvmh-navy">${project.title[currentLang]}</h2>
+          <p class="text-sm text-lvmh-muted leading-relaxed pt-1">${project.summary[currentLang]}</p>
         </div>
 
         <!-- Media / Video / Photo Embed Slot -->
-        <div class="aspect-video rounded-xl bg-gradient-to-br ${project.gradient} border border-dashed border-cinema-teal/50 flex flex-col items-center justify-center p-6 text-center">
-          <i class="fa-solid ${project.icon} text-3xl sm:text-4xl text-cinema-teal mb-3"></i>
-          <p class="text-sm sm:text-base font-semibold text-cinema-text">
+        <div class="aspect-video ${project.coverBg} border border-lvmh-border flex flex-col items-center justify-center p-6 text-center">
+          <i class="fa-solid ${project.icon} text-3xl sm:text-4xl text-white mb-3"></i>
+          <p class="text-sm sm:text-base font-semibold text-white">
             ${currentLang === 'zh' ? '作品成片 / 高清图集 / 专案说明展示区' : 'Project Media / Gallery / Reference Slot'}
           </p>
-          <p class="text-xs text-cinema-muted max-w-lg mt-1.5">${project.mediaSlotNote}</p>
+          <p class="text-xs text-white/75 max-w-lg mt-1.5">${project.mediaSlotNote}</p>
           ${project.externalUrl ? `
-            <a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 px-4 py-2 rounded-lg bg-cinema-teal text-cinema-bg text-xs font-semibold hover:bg-teal-300 transition">
+            <a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 px-5 py-2.5 bg-white text-lvmh-navy text-xs font-semibold uppercase tracking-wider hover:bg-lvmh-surface transition">
               <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>${currentLang === 'zh' ? '前往 galeriesdehull 参考页' : 'Visit galeriesdehull Reference'}
             </a>
           ` : ''}
@@ -1056,31 +1054,31 @@
 
         <!-- Case Study Breakdown Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border space-y-2">
-            <h4 class="text-sm font-bold text-cinema-amber flex items-center gap-2">
+          <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-lvmh-gold flex items-center gap-2">
               <i class="fa-solid fa-bullseye"></i>
               <span>${currentLang === 'zh' ? '专案背景与核心挑战' : 'Background & Challenge'}</span>
             </h4>
-            <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${project.challenge[currentLang]}</p>
+            <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${project.challenge[currentLang]}</p>
           </div>
-          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border space-y-2">
-            <h4 class="text-sm font-bold text-cinema-teal flex items-center gap-2">
+          <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-lvmh-navy flex items-center gap-2">
               <i class="fa-solid fa-sliders"></i>
               <span>${currentLang === 'zh' ? '执行过程与创作方法' : 'Execution & Creative Process'}</span>
             </h4>
-            <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${project.execution[currentLang]}</p>
+            <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${project.execution[currentLang]}</p>
           </div>
         </div>
 
         <!-- Deliverables -->
         <div class="pt-2">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-cinema-muted mb-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-widest text-lvmh-muted mb-2.5">
             ${currentLang === 'zh' ? '核心交付 / Deliverables' : 'Key Deliverables'}
           </h4>
           <div class="flex flex-wrap gap-2">
             ${project.deliverables.map(d => `
-              <span class="px-3 py-1.5 rounded-lg bg-cinema-bg border border-cinema-border text-xs font-medium text-cinema-text">
-                <i class="fa-solid fa-check text-cinema-teal mr-1.5"></i>${d}
+              <span class="px-3 py-1.5 bg-lvmh-surface border border-lvmh-border text-xs font-medium text-lvmh-navy">
+                <i class="fa-solid fa-check text-lvmh-navy mr-1.5"></i>${d}
               </span>
             `).join('')}
           </div>
@@ -1141,7 +1139,7 @@
 
     function downloadSummaryTxt() {
       const content = `冯楚洪 (CHUHONG FENG)
-求职意向：视觉策劃 · 媒体制作 · 专案营运
+求职意向：视觉策划 · 媒体制作 · 专案营运
 电话：17623162625 | 信箱：Augfeng1@outlook.com | GitHub：github.com/ChuhongFeng
 
 【精选作品】
@@ -1149,7 +1147,7 @@
 2. AIDIA 国际公益外展影像纪实
 3. INCA LINK 国际公益外展影像纪实
 4. O4U Boutique 的 UX/UI 网站实习（现 galeriesdehull：https://lesgaleriesdehull.com/our-warmest-welcome-to-o4u-boutique）
-5. 中国视觉
+5. 中国视觉（地点：重庆、成都、上海、深圳）
 6. 渥太华青年社团`;
 
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -1166,8 +1164,8 @@
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'px-4 py-3 rounded-xl bg-cinema-card border border-cinema-teal text-cinema-text text-xs sm:text-sm shadow-xl flex items-center gap-2.5 transition-all duration-300';
-      toast.innerHTML = `<i class="fa-solid fa-circle-check text-cinema-teal"></i><span>${message}</span>`;
+      toast.className = 'px-4 py-3 bg-lvmh-navy text-white text-xs sm:text-sm shadow-xl flex items-center gap-2.5 transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-white"></i><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';

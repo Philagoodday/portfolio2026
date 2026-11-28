@@ -24,7 +24,7 @@
               border: '#DCE3EC',      /* 细银灰蓝边框 */
               navy: '#0B1F3A',        /* LVMH 标志性深皇家海军蓝 */
               navyHover: '#15345E',   /* 悬停深蓝 */
-              gold: '#8C734B',        /* 克制香槟青铜点缀 */
+              gold: '#8C734B', azure: '#2B5DA8', ice: '#EAF1FA',        /* 克制香槟青铜点缀 */
               muted: '#526071',       /* 冷静石板灰蓝辅助字 */
               ink: '#0A1628'          /* 深邃蓝黑正文 */
             }
@@ -69,6 +69,38 @@
       transform: translateY(-4px);
       border-color: #0B1F3A;
       box-shadow: 0 18px 36px -14px rgba(11, 31, 58, 0.14);
+    }
+
+    :focus-visible{outline:2px solid #2B5DA8;outline-offset:2px}
+    .eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.8125rem;font-weight:600;letter-spacing:.14em;color:#2B5DA8}
+    .eyebrow::before{content:"";width:2rem;height:2px;background:currentColor}
+    .hero{position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+      background-image:linear-gradient(#DCE3EC 1px,transparent 1px),linear-gradient(90deg,#DCE3EC 1px,transparent 1px);background-size:56px 56px;
+      -webkit-mask-image:radial-gradient(70% 85% at 82% 35%,#000,transparent 75%);mask-image:radial-gradient(70% 85% at 82% 35%,#000,transparent 75%)}
+    .hero::after{content:"";position:absolute;z-index:0;pointer-events:none;right:-10%;top:-18%;width:60vw;height:60vw;max-width:820px;max-height:820px;
+      background:radial-gradient(closest-side,rgba(191,211,236,.8),transparent)}
+    .hero>div{position:relative;z-index:1}
+    .reel{box-shadow:12px 12px 0 #DCE8F7,12px 12px 0 1px #BFD3EC}
+    .cover-sheen{background-image:radial-gradient(90% 120% at 100% 0%,rgba(96,146,222,.4),transparent 62%),linear-gradient(135deg,rgba(255,255,255,.08),transparent 40%)}
+    .timeline{border-left:2px solid #BFD3EC}
+    .tl-item::before{content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #0B1F3A}
+    #skills{background:#0B1F3A;border-color:#0B1F3A;position:relative;overflow:hidden}
+    #skills::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 90% at 0% 0%,rgba(66,115,190,.38),transparent 70%)}
+    #skills>div{position:relative}
+    #skills h2{color:#fff}
+    #skills .eyebrow{color:#9DB8DE}
+    .skill-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .25s,border-color .25s}
+    .skill-card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}
+    #skills-grid h3{color:#fff}
+    #skills-grid p{color:#B8C7DC}
+    #skills-grid span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#DCE8F7}
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .hero-copy>*{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
+      .hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+      .hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+      .reel{animation:rise .9s .25s cubic-bezier(.22,1,.36,1) both}
     }
   </style>
 </head>
@@ -128,18 +160,18 @@
   </header>
 
   <!-- 2. Hero / Showreel Section -->
-  <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-white">
+  <section id="top" class="hero pt-28 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-white">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       <!-- Left Column: Positioning & Bio -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-lvmh-surface border border-lvmh-border text-xs tracking-[0.16em] uppercase text-lvmh-navy font-semibold">
+      <div class="hero-copy lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 text-sm tracking-[0.12em] text-azure font-semibold">
           <span class="w-1.5 h-1.5 rounded-full bg-lvmh-navy"></span>
           <span data-i18n="hero_badge">视觉策划 · 媒体制作 · 专案营运</span>
         </div>
 
         <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.15] text-lvmh-navy">
           <span data-i18n="hero_title_1">以影像叙事与全栈创意，</span><br />
-          <span class="text-lvmh-gold" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
+          <span class="text-azure" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
         </h1>
 
         <p class="text-base sm:text-lg text-lvmh-muted leading-relaxed max-w-2xl font-normal" data-i18n="hero_bio">
@@ -147,17 +179,17 @@
         </p>
 
         <!-- Key Highlights Strip -->
-        <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
-          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
-            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-navy">0→1</div>
+        <div class="grid grid-cols-3 gap-6 pt-4 max-w-xl">
+          <div class="pl-4 border-l-2 border-azure">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">0→1</div>
             <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_1">独立影视与网页全案</div>
           </div>
-          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
-            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-navy">3+</div>
+          <div class="pl-4 border-l-2 border-azure">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">3+</div>
             <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_2">跨国实地纪实与外展</div>
           </div>
-          <div class="p-4 bg-lvmh-surface border border-lvmh-border">
-            <div class="font-serif text-xl sm:text-2xl font-bold text-lvmh-gold">中 / EN</div>
+          <div class="pl-4 border-l-2 border-azure">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-azure">中 / EN</div>
             <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_3">双语提案与跨文化协作</div>
           </div>
         </div>
@@ -177,9 +209,9 @@
 
       <!-- Right Column: Interactive Showreel Card -->
       <div class="lg:col-span-5">
-        <div onclick="openShowreelModal()" class="group cursor-pointer relative overflow-hidden bg-white border border-lvmh-border hover:border-lvmh-navy transition shadow-sm">
+        <div onclick="openShowreelModal()" class="reel group cursor-pointer relative bg-white border border-lvmh-border hover:border-lvmh-navy transition">
           <!-- Visual Placeholder Canvas in LVMH Deep Royal Navy -->
-          <div class="aspect-video relative bg-lvmh-navy flex flex-col items-center justify-center p-6 overflow-hidden">
+          <div class="aspect-video relative bg-lvmh-navy cover-sheen flex flex-col items-center justify-center p-6 overflow-hidden">
             <!-- Decorative Editorial Frame Grid -->
             <div class="absolute inset-3 border border-white/20 pointer-events-none flex flex-col justify-between p-3">
               <div class="flex justify-between items-center text-[10px] font-mono tracking-widest text-white/80">
@@ -216,13 +248,13 @@
   </section>
 
   <!-- 3. Interactive Portfolio Showcase (Works Section - 6 Core Items) -->
-  <section id="works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-lvmh-surface">
+  <section id="works" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-ice">
     <div class="max-w-7xl mx-auto">
       <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="works_eyebrow">SELECTED WORKS · 06</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="works_title">精选作品</h2>
+          <span class="eyebrow" data-i18n="works_eyebrow">SELECTED WORKS · 06</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="works_title">精选作品</h2>
           <p class="text-sm sm:text-base text-lvmh-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
             收录六个核心代表专案，点击任意卡片查看完整创作背景、执行过程与成果拆解。
           </p>
@@ -230,18 +262,18 @@
       </div>
 
       <!-- Portfolio Grid (6 Items) -->
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7 sm:gap-8">
         <!-- Populated dynamically via JS -->
       </div>
     </div>
   </section>
 
   <!-- 4. Experience & Education Timeline (About Section) -->
-  <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-white">
+  <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-white">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
-        <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="about_title">实践经历与教育背景</h2>
+        <span class="eyebrow" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="about_title">实践经历与教育背景</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -252,7 +284,7 @@
             <span data-i18n="exp_heading">实习、跨文化专案与营运经历</span>
           </h3>
 
-          <div id="experience-list" class="space-y-5">
+          <div id="experience-list" class="timeline ml-1.5 space-y-9">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -273,11 +305,11 @@
   </section>
 
   <!-- 5. Skills & AI Workflow Matrix -->
-  <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border bg-lvmh-surface">
+  <section id="skills" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-lvmh-border">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
-        <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="skills_eyebrow">CAPABILITIES & TOOLS</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="skills_title">核心技能与 AI 创作工作流</h2>
+        <span class="eyebrow" data-i18n="skills_eyebrow">CAPABILITIES & TOOLS</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="skills_title">核心技能与 AI 创作工作流</h2>
       </div>
 
       <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -292,8 +324,8 @@
       <!-- Left Contact Info -->
       <div class="lg:col-span-5 space-y-6">
         <div>
-          <span class="text-xs font-mono tracking-[0.2em] uppercase text-lvmh-gold font-semibold" data-i18n="contact_eyebrow">GET IN TOUCH</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lvmh-navy mt-1" data-i18n="contact_title">期待与您的团队合作</h2>
+          <span class="eyebrow" data-i18n="contact_eyebrow">GET IN TOUCH</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="contact_title">期待与您的团队合作</h2>
           <p class="text-sm sm:text-base text-lvmh-muted mt-3 leading-relaxed" data-i18n="contact_desc">
             欢迎洽谈视觉策划、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。
           </p>
@@ -348,7 +380,7 @@
 
       <!-- Right Contact Message Form -->
       <div class="lg:col-span-7">
-        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 bg-lvmh-surface border border-lvmh-border space-y-5">
+        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 bg-ice border-t-4 border-lvmh-navy space-y-5">
           <h3 class="font-serif text-xl font-semibold text-lvmh-navy" data-i18n="form_title">发送合作或面试邀约讯息</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -818,7 +850,7 @@
     const educationData = [
       {
         title: { zh: '亚岗昆学院（Algonquin College）', en: 'Algonquin College, Ottawa' },
-        degree: { zh: '交互媒体设计', en: 'Interactive Media Design' },
+        degree: { zh: '交互媒体设计（大专）', en: 'Diploma in Interactive Media Design' },
         period: '2024.01 – 2025.12',
         desc: {
           zh: '主修数字媒体制作、动态图形设计、UI/UX 交互设计、视觉传达及前端网页开发，熟练运用 Figma、Adobe 套件、C4D、3ds Max 及 HTML/CSS/JS。',
@@ -827,7 +859,7 @@
       },
       {
         title: { zh: '四川电影电视学院', en: 'Sichuan Film and Television University' },
-        degree: { zh: '文化产业管理', en: 'Film Production: Cultural Industry Management' },
+        degree: { zh: '文化产业管理（本科）', en: "Bachelor's in Film Production: Cultural Industry Management" },
         period: '2018.09 – 2023.06',
         desc: {
           zh: '系统掌握影视前期策划、摄影构图与布光、剪辑叙事及文化与广告产业基础，具备独立执导纪录片《烈马》等创作实践经验。',
@@ -879,7 +911,7 @@
 
     function renderProjects() {
       const grid = document.getElementById('portfolio-grid');
-      grid.innerHTML = projectsData.map(project => {
+      grid.innerHTML = projectsData.map((project, idx) => {
         const badgeText = project.badge[currentLang];
         const title = project.title[currentLang];
         const role = project.role[currentLang];
@@ -887,10 +919,10 @@
         const location = project.location[currentLang];
 
         return `
-          <article onclick="openProjectModal('${project.id}')" class="cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
+          <article onclick="openProjectModal('${project.id}')" class="${['lg:col-span-4','lg:col-span-2','lg:col-span-2','lg:col-span-4','lg:col-span-3','lg:col-span-3'][idx] || 'lg:col-span-2'} cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
             <div>
               <!-- Cover Visual in LVMH Royal Navy / Custom Thumbnail -->
-              <div class="aspect-video ${project.coverBg} relative p-4 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
+              <div class="h-52 sm:h-60 ${project.coverBg} cover-sheen relative p-4 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
                 ${project.coverImg ? `
                   <img src="${project.coverImg}" alt="${title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
                   <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0B1F3A]/70 to-transparent pointer-events-none"></div>
@@ -931,7 +963,7 @@
 
               <!-- Card Text Content -->
               <div class="p-6 space-y-2.5">
-                <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${role}</div>
+                <div class="text-sm font-semibold text-azure">${role}</div>
                 <h3 class="font-serif text-xl font-semibold text-lvmh-navy group-hover:text-lvmh-navyHover transition">
                   ${title}
                 </h3>
@@ -957,12 +989,12 @@
     function renderAbout() {
       const expContainer = document.getElementById('experience-list');
       expContainer.innerHTML = experiencesData.map(exp => `
-        <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2.5">
+        <div class="tl-item relative pl-7 space-y-2.5">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${exp.title[currentLang]}</h4>
             <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${exp.period}</span>
           </div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${exp.role[currentLang]}</div>
+          <div class="text-sm font-semibold text-azure">${exp.role[currentLang]}</div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-lvmh-muted leading-relaxed list-disc pl-4">
             ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
           </ul>
@@ -971,12 +1003,12 @@
 
       const eduContainer = document.getElementById('education-list');
       eduContainer.innerHTML = educationData.map(edu => `
-        <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
+        <div class="p-5 bg-ice border-l-4 border-lvmh-navy space-y-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${edu.title[currentLang]}</h4>
             <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${edu.period}</span>
           </div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-lvmh-gold">${edu.degree[currentLang]}</div>
+          <div class="text-sm font-semibold text-azure">${edu.degree[currentLang]}</div>
           <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>
         </div>
       `).join('');
@@ -985,9 +1017,9 @@
     function renderSkills() {
       const grid = document.getElementById('skills-grid');
       grid.innerHTML = skillsData.map(skill => `
-        <div class="p-6 bg-white border border-lvmh-border space-y-4">
+        <div class="skill-card p-6 space-y-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 bg-lvmh-navy text-white flex items-center justify-center text-lg">
+            <div class="w-11 h-11 bg-white text-lvmh-navy flex items-center justify-center text-lg">
               <i class="fa-solid ${skill.icon}"></i>
             </div>
             <h3 class="font-serif text-xl font-semibold text-lvmh-navy">${skill.title[currentLang]}</h3>

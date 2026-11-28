@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUHONG FENG | 馮楚鴻 — 視覺策劃 · 媒體製作 · 專案營運</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cinema: {
+              bg: '#0D0F12',
+              surface: '#151920',
+              card: '#1A1F28',
+              border: '#272E3B',
+              text: '#F3F4F6',
+              muted: '#9CA3AF',
+              teal: '#2DD4BF',
+              amber: '#F59E0B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0D0F12;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0F12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272E3B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2DD4BF;
+    }
+    .glass-nav {
+      background: rgba(13, 15, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 212, 191, 0.45);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cinema-teal selection:text-cinema-bg">
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-cinema-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo / Name -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cinema-teal/20 to-cinema-amber/20 border border-cinema-teal/40 flex items-center justify-center text-cinema-teal font-bold tracking-wider group-hover:border-cinema-teal transition">
+          CF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm sm:text-base font-bold tracking-wider text-cinema-text">CHUHONG FENG</span>
+          <span class="text-xs text-cinema-muted tracking-widest">馮楚鴻</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cinema-muted">
+        <a href="#works" class="hover:text-cinema-teal transition" data-i18n="nav_works">精選作品</a>
+        <a href="#about" class="hover:text-cinema-teal transition" data-i18n="nav_about">關於與經歷</a>
+        <a href="#skills" class="hover:text-cinema-teal transition" data-i18n="nav_skills">專業技能</a>
+        <a href="#contact" class="hover:text-cinema-teal transition" data-i18n="nav_contact">聯絡我</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher & Resume Action -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-lg border border-cinema-border bg-cinema-surface hover:border-cinema-teal/60 text-xs sm:text-sm font-medium text-cinema-text transition flex items-center gap-1.5" aria-label="Switch Language">
+          <i class="fa-solid fa-globe text-cinema-teal"></i>
+          <span id="lang-label">EN / 中</span>
+        </button>
+
+        <button onclick="openResumeModal()" class="px-3.5 py-2 rounded-lg bg-cinema-teal text-cinema-bg hover:bg-teal-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-lg shadow-cinema-teal/10">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span data-i18n="nav_resume">下載簡歷</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg border border-cinema-border bg-cinema-surface text-cinema-text hover:text-cinema-teal">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-cinema-border bg-cinema-surface px-4 py-4 space-y-3">
+      <a href="#works" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_works">精選作品</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_about">關於與經歷</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_skills">專業技能</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-sm text-cinema-text hover:text-cinema-teal" data-i18n="nav_contact">聯絡我</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero / Showreel Section -->
+  <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <!-- Subtle Ambient Glow -->
+    <div class="absolute top-20 left-1/4 w-96 h-96 bg-cinema-teal/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-cinema-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <!-- Left Column: Positioning & Bio -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cinema-surface border border-cinema-border text-xs sm:text-sm text-cinema-teal font-medium">
+          <span class="w-2 h-2 rounded-full bg-cinema-teal animate-pulse"></span>
+          <span data-i18n="hero_badge">視覺策劃 · 媒體製作 · 專案營運</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-cinema-text">
+          <span data-i18n="hero_title_1">以影像敘事與全棧創意，</span><br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-teal via-teal-200 to-cinema-amber" data-i18n="hero_title_2">驅動跨文化視覺與品牌落地</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-cinema-muted leading-relaxed max-w-2xl" data-i18n="hero_bio">
+          兼具影視導演全流程實戰（前期策劃、實拍布光、剪輯調色與動態包裝）與 UI/UX 交互網頁開發背景。曾深入秘魯偏遠山區執行跨文化紀實拍攝，亦擅長將生成式 AI 工具融入內容創作與專案營運，實現從零到一的高效交付。
+        </p>
+
+        <!-- Key Highlights Strip -->
+        <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
+          <div class="p-3 rounded-xl bg-cinema-surface/80 border border-cinema-border">
+            <div class="text-lg sm:text-2xl font-bold text-cinema-text">0→1</div>
+            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_1">獨立影視與網頁全案</div>
+          </div>
+          <div class="p-3 rounded-xl bg-cinema-surface/80 border border-cinema-border">
+            <div class="text-lg sm:text-2xl font-bold text-cinema-teal">3+</div>
+            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_2">跨國實地紀實與外展</div>
+          </div>
+          <div class="p-3 rounded-xl bg-cinema-surface/80 border border-cinema-border">
+            <div class="text-lg sm:text-2xl font-bold text-cinema-amber">中 / EN</div>
+            <div class="text-xs text-cinema-muted mt-0.5" data-i18n="stat_3">雙語提案與跨文化協作</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#works" class="px-6 py-3.5 rounded-xl bg-cinema-teal text-cinema-bg hover:bg-teal-300 font-semibold text-sm sm:text-base transition flex items-center gap-2 shadow-lg shadow-cinema-teal/15">
+            <i class="fa-solid fa-layer-group"></i>
+            <span data-i18n="cta_works">瀏覽作品集</span>
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded-xl bg-cinema-surface border border-cinema-border hover:border-cinema-teal/60 text-cinema-text font-medium text-sm sm:text-base transition flex items-center gap-2">
+            <i class="fa-regular fa-paper-plane text-cinema-amber"></i>
+            <span data-i18n="cta_contact">聯絡合作</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Showreel Card -->
+      <div class="lg:col-span-5">
+        <div onclick="openShowreelModal()" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-cinema-card border border-cinema-border hover:border-cinema-teal/60 transition shadow-2xl">
+          <!-- Visual Placeholder Canvas -->
+          <div class="aspect-video relative bg-gradient-to-br from-slate-900 via-cinema-surface to-teal-950/60 flex flex-col items-center justify-center p-6 overflow-hidden">
+            <!-- Decorative Film Frame Grid -->
+            <div class="absolute inset-3 border border-white/10 rounded-lg pointer-events-none flex flex-col justify-between p-3">
+              <div class="flex justify-between items-center text-[10px] font-mono text-cinema-teal/80">
+                <span>REC ● 4K 24FPS</span>
+                <span>SHOWREEL 2023—2026</span>
+              </div>
+              <div class="flex justify-between items-center text-[10px] font-mono text-white/40">
+                <span>DIRECTOR / DOP / EDITOR</span>
+                <span>01:28</span>
+              </div>
+            </div>
+
+            <!-- Play Button Trigger -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cinema-teal/90 text-cinema-bg flex items-center justify-center text-xl sm:text-2xl shadow-xl shadow-cinema-teal/30 group-hover:scale-110 transition duration-300 z-10">
+              <i class="fa-solid fa-play ml-1"></i>
+            </div>
+            <p class="mt-4 text-sm font-medium text-cinema-text z-10" data-i18n="showreel_label">點擊預覽個人精選混剪 (Showreel)</p>
+            <p class="text-xs text-cinema-muted mt-1 z-10" data-i18n="showreel_sub">支援嵌入 Bilibili / YouTube / Vimeo 影片連結</p>
+          </div>
+
+          <!-- Card Footer Info -->
+          <div class="p-4 sm:p-5 bg-cinema-surface border-t border-cinema-border flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-cinema-text" data-i18n="showreel_card_title">綜合視覺與影像作品集 Showreel</h3>
+              <p class="text-xs text-cinema-muted mt-0.5" data-i18n="showreel_card_desc">紀錄片執導 · 秘魯人文紀實 · 動態包裝 · 品牌交互</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-cinema-amber/15 text-cinema-amber text-xs font-medium border border-cinema-amber/30">
+              HD Reel
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Portfolio Showcase (Works Section) -->
+  <section id="works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border/60 bg-cinema-surface/30">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-cinema-teal" data-i18n="works_eyebrow">SELECTED WORKS</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="works_title">精選作品與專案案例</h2>
+          <p class="text-sm sm:text-base text-cinema-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
+            點擊任意作品卡片查看完整專案拆解（角色分工、拍攝與執行過程、成片嵌入位）。你也可以點擊右側按鈕測試線上新增作品。
+          </p>
+        </div>
+
+        <!-- Add Project Demo Helper Button -->
+        <button onclick="openAddProjectModal()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-cinema-card border border-cinema-amber/40 hover:border-cinema-amber text-cinema-amber text-sm font-medium transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n="btn_add_project">新增作品預覽</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="filter-tabs" class="flex flex-wrap gap-2 sm:gap-3 mb-10">
+        <!-- Populated dynamically via JS for seamless bilingual switching -->
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Experience & Education Timeline (About Section) -->
+  <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest uppercase text-cinema-teal" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="about_title">實踐經歷與教育背景</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Column: Work & Cross-Cultural Project Experiences (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h3 class="text-lg font-semibold text-cinema-text flex items-center gap-2 pb-2 border-b border-cinema-border">
+            <i class="fa-solid fa-briefcase text-cinema-teal"></i>
+            <span data-i18n="exp_heading">實習、跨文化專案與營運經歷</span>
+          </h3>
+
+          <div id="experience-list" class="space-y-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Education & Leadership (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="text-lg font-semibold text-cinema-text flex items-center gap-2 pb-2 border-b border-cinema-border">
+            <i class="fa-solid fa-graduation-cap text-cinema-amber"></i>
+            <span data-i18n="edu_heading">教育背景與独立創作</span>
+          </h3>
+
+          <div id="education-list" class="space-y-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Skills & AI Workflow Matrix -->
+  <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border/60 bg-cinema-surface/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest uppercase text-cinema-teal" data-i18n="skills_eyebrow">CAPABILITIES & TOOLS</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="skills_title">核心技能與 AI 創作工作流</h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer / Contact Section -->
+  <footer id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cinema-border bg-cinema-bg">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Left Contact Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-cinema-teal" data-i18n="contact_eyebrow">GET IN TOUCH</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-cinema-text mt-1" data-i18n="contact_title">期待與您的團隊合作</h2>
+          <p class="text-sm sm:text-base text-cinema-muted mt-3 leading-relaxed" data-i18n="contact_desc">
+            歡迎洽談視覺策劃、廣告與紀錄片製作、品牌網頁設計或專案營運相關職位與合作機會。支援中英雙語溝通與遠端/現場協作。
+          </p>
+        </div>
+
+        <!-- Direct Contact Cards with Copy Buttons -->
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-cinema-surface border border-cinema-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-cinema-teal/15 text-cinema-teal flex items-center justify-center">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="text-xs text-cinema-muted" data-i18n="label_phone">電話 / Phone</div>
+                <div class="text-sm sm:text-base font-medium text-cinema-text">17623162625</div>
+              </div>
+            </div>
+            <button onclick="copyText('17623162625', '電話號碼')" class="px-3 py-1.5 rounded-lg bg-cinema-card hover:bg-cinema-border text-xs text-cinema-text transition">
+              <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">複製</span>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-cinema-surface border border-cinema-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-cinema-amber/15 text-cinema-amber flex items-center justify-center">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs text-cinema-muted" data-i18n="label_email">信箱 / Email</div>
+                <div class="text-sm sm:text-base font-medium text-cinema-text">Augfeng1@outlook.com</div>
+              </div>
+            </div>
+            <button onclick="copyText('Augfeng1@outlook.com', '電子信箱')" class="px-3 py-1.5 rounded-lg bg-cinema-card hover:bg-cinema-border text-xs text-cinema-text transition">
+              <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">複製</span>
+            </button>
+          </div>
+
+          <a href="https://github.com/ChuhongFeng" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-cinema-surface border border-cinema-border hover:border-cinema-teal/60 flex items-center justify-between transition group">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/10 text-cinema-text flex items-center justify-center">
+                <i class="fa-brands fa-github text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs text-cinema-muted">GitHub / Portfolio Repo</div>
+                <div class="text-sm sm:text-base font-medium text-cinema-text group-hover:text-cinema-teal transition">github.com/ChuhongFeng</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-cinema-muted group-hover:text-cinema-teal text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Contact Message Form -->
+      <div class="lg:col-span-7">
+        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-cinema-surface border border-cinema-border space-y-5">
+          <h3 class="text-lg font-semibold text-cinema-text" data-i18n="form_title">發送合作或面試邀約訊息</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_name">您的稱呼 / 單位</label>
+              <input type="text" required placeholder="例如：林小姐 / XX傳媒" class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_contact">聯絡信箱或微信/電話</label>
+              <input type="text" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_topic">合作方向</label>
+            <select class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal">
+              <option value="video" data-i18n="opt_video">影視與紀錄片拍攝 / 後期製作</option>
+              <option value="visual" data-i18n="opt_visual">視覺策劃 / 品牌設計與網頁開發</option>
+              <option value="ops" data-i18n="opt_ops">專案營運 / 跨文化活動統籌</option>
+              <option value="fulltime" data-i18n="opt_fulltime">全職或實習崗位面試邀約</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1.5" data-i18n="form_msg">訊息內容</label>
+            <textarea rows="4" required placeholder="請簡述專案需求、拍攝檔期或職位資訊..." class="w-full px-4 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cinema-teal text-cinema-bg hover:bg-teal-300 font-semibold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="form_submit">發送訊息</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-cinema-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cinema-muted">
+      <p>© 2026 CHUHONG FENG (馮楚鴻). All Rights Reserved.</p>
+      <p data-i18n="footer_note">專為視覺策劃 · 媒體製作 · 專案營運打造的個人作品集框架</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Project Case Study Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Sticky Top Bar -->
+      <div class="sticky top-0 z-10 bg-cinema-surface/95 backdrop-blur px-6 py-4 border-b border-cinema-border flex items-center justify-between">
+        <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-cinema-teal/15 text-cinema-teal border border-cinema-teal/30"></span>
+        <button onclick="closeModal('project-modal')" class="w-9 h-9 rounded-lg bg-cinema-card hover:bg-cinema-border text-cinema-text flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div id="project-modal-body" class="p-6 sm:p-8 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Showreel Preview Modal -->
+  <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
+    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-cinema-border flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-bold text-cinema-text" data-i18n="showreel_modal_title">個人精選混剪 Showreel (2023–2026)</h3>
+        <button onclick="closeModal('showreel-modal')" class="w-9 h-9 rounded-lg bg-cinema-card hover:bg-cinema-border text-cinema-text flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <!-- Video Embed Slot -->
+        <div class="aspect-video rounded-xl bg-cinema-bg border border-dashed border-cinema-teal/50 flex flex-col items-center justify-center p-6 text-center">
+          <i class="fa-solid fa-film text-4xl text-cinema-teal mb-3"></i>
+          <p class="text-sm sm:text-base font-semibold text-cinema-text" data-i18n="embed_guide_title">此處為您的 Showreel 影片嵌入位（16:9 高清比例）</p>
+          <p class="text-xs sm:text-sm text-cinema-muted max-w-lg mt-2 leading-relaxed" data-i18n="embed_guide_desc">
+            建議將剪輯好的 Showreel 上傳至 Bilibili、YouTube 或 Vimeo，複製「嵌入代碼 (iframe)」替換此區塊，即可實現無卡頓流暢播放。
+          </p>
+          <div class="mt-4 px-4 py-2 rounded-lg bg-cinema-card border border-cinema-border text-xs font-mono text-cinema-amber">
+            &lt;iframe src="https://player.bilibili.com/player.html?bvid=YOUR_ID" ...&gt;&lt;/iframe&gt;
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Project Demo Modal -->
+  <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-4 border-b border-cinema-border flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-bold text-cinema-text" data-i18n="add_modal_title">新增作品卡片（即時預覽演示）</h3>
+        <button onclick="closeModal('add-project-modal')" class="w-9 h-9 rounded-lg bg-cinema-card hover:bg-cinema-border text-cinema-text flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddProject(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_title">作品標題 *</label>
+          <input id="new-title" type="text" required placeholder="例如：商業品牌宣傳片《城市脈搏》" class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_cat">所屬分類 *</label>
+            <select id="new-category" class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal">
+              <option value="film">影視與紀錄片 / Film</option>
+              <option value="photo">紀實攝影 / Photography</option>
+              <option value="visual">品牌視覺與網頁 / Visual & Web</option>
+              <option value="ops">活動與專案統籌 / Operations</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_role">擔任角色 *</label>
+            <input id="new-role" type="text" required placeholder="例如：導演 / 攝影 / 剪輯" class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_year">時間 / 年份</label>
+            <input id="new-year" type="text" placeholder="2026" value="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_url">影片或作品連結（選填）</label>
+            <input id="new-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-cinema-muted mb-1" data-i18n="add_label_desc">專案簡介與執行亮點 *</label>
+          <textarea id="new-desc" rows="3" required placeholder="簡述創意構思、現場執行與最終交付成果..." class="w-full px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border text-sm text-cinema-text focus:outline-none focus:border-cinema-teal"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('add-project-modal')" class="px-4 py-2 rounded-xl border border-cinema-border text-sm text-cinema-muted hover:text-cinema-text">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cinema-teal text-cinema-bg font-semibold text-sm hover:bg-teal-300">加入作品集預覽</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Resume Quick View / Download Helper Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="bg-cinema-surface border border-cinema-border rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-cinema-border pb-3">
+        <h3 class="text-lg font-bold text-cinema-text" data-i18n="res_modal_title">履歷下載與版本選擇</h3>
+        <button onclick="closeModal('resume-modal')" class="w-8 h-8 rounded-lg bg-cinema-card text-cinema-text flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-sm text-cinema-muted leading-relaxed" data-i18n="res_modal_desc">
+        在您將網站部署至 GitHub Pages 或 Cloudflare Pages 時，只需將您的最新 PDF 履歷放入專案目錄（例如 <code class="text-cinema-teal">./resume-zh.pdf</code>），即可直接觸發一鍵下載。
+      </p>
+      <div class="space-y-3">
+        <button onclick="downloadSummaryTxt()" class="w-full p-3.5 rounded-xl bg-cinema-card border border-cinema-teal/40 hover:border-cinema-teal flex items-center justify-between text-left transition">
+          <div>
+            <div class="text-sm font-semibold text-cinema-text">馮楚鴻_視覺策劃_媒體製作_專案營運簡歷 (文字版預覽下載)</div>
+            <div class="text-xs text-cinema-muted mt-0.5">包含最新教育背景、秘魯跨文化項目、獨立紀錄片與 AI 技能矩陣</div>
+          </div>
+          <i class="fa-solid fa-download text-cinema-teal"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Current Language State: 'zh' (Traditional Chinese) or 'en' (English)
+    let currentLang = 'zh';
+    let currentFilter = 'all';
+
+    // UI Dictionary for Bilingual Toggle
+    const i18n = {
+      zh: {
+        nav_works: '精選作品',
+        nav_about: '關於與經歷',
+        nav_skills: '專業技能',
+        nav_contact: '聯絡我',
+        nav_resume: '下載簡歷',
+        hero_badge: '視覺策劃 · 媒體製作 · 專案營運',
+        hero_title_1: '以影像敘事與全棧創意，',
+        hero_title_2: '驅動跨文化視覺與品牌落地',
+        hero_bio: '兼具影視導演全流程實戰（前期策劃、實拍布光、剪輯調色與動態包裝）與 UI/UX 交互網頁開發背景。曾深入秘魯偏遠山區執行跨文化紀實拍攝，亦擅長將生成式 AI 工具融入內容創作與專案營運，實現從零到一的高效交付。',
+        stat_1: '獨立影視與網頁全案',
+        stat_2: '跨國實地紀實與外展',
+        stat_3: '雙語提案與跨文化協作',
+        cta_works: '瀏覽作品集',
+        cta_contact: '聯絡合作',
+        showreel_label: '點擊預覽個人精選混剪 (Showreel)',
+        showreel_sub: '支援嵌入 Bilibili / YouTube / Vimeo 影片連結',
+        showreel_card_title: '綜合視覺與影像作品集 Showreel',
+        showreel_card_desc: '紀錄片執導 · 秘魯人文紀實 · 動態包裝 · 品牌交互',
+        works_eyebrow: 'SELECTED WORKS',
+        works_title: '精選作品與專案案例',
+        works_subtitle: '點擊任意作品卡片查看完整專案拆解（角色分工、拍攝與執行過程、成片嵌入位）。你也可以點擊右側按鈕測試線上新增作品。',
+        btn_add_project: '新增作品預覽',
+        about_eyebrow: 'EXPERIENCE & EDUCATION',
+        about_title: '實踐經歷與教育背景',
+        exp_heading: '實習、跨文化專案與營運經歷',
+        edu_heading: '教育背景與獨立創作',
+        skills_eyebrow: 'CAPABILITIES & TOOLS',
+        skills_title: '核心技能與 AI 創作工作流',
+        contact_eyebrow: 'GET IN TOUCH',
+        contact_title: '期待與您的團隊合作',
+        contact_desc: '歡迎洽談視覺策劃、廣告與紀錄片製作、品牌網頁設計或專案營運相關職位與合作機會。支援中英雙語溝通與遠端/現場協作。',
+        label_phone: '電話 / Phone',
+        label_email: '信箱 / Email',
+        btn_copy: '複製',
+        form_title: '發送合作或面試邀約訊息',
+        form_name: '您的稱呼 / 單位',
+        form_contact: '聯絡信箱或微信/電話',
+        form_topic: '合作方向',
+        opt_video: '影視與紀錄片拍攝 / 後期製作',
+        opt_visual: '視覺策劃 / 品牌設計與網頁開發',
+        opt_ops: '專案營運 / 跨文化活動統籌',
+        opt_fulltime: '全職或實習崗位面試邀約',
+        form_msg: '訊息內容',
+        form_submit: '發送訊息',
+        footer_note: '專為視覺策劃 · 媒體製作 · 專案營運打造的個人作品集框架',
+        showreel_modal_title: '個人精選混剪 Showreel (2023–2026)',
+        embed_guide_title: '此處為您的 Showreel 影片嵌入位（16:9 高清比例）',
+        embed_guide_desc: '建議將剪輯好的 Showreel 上傳至 Bilibili、YouTube 或 Vimeo，複製「嵌入代碼 (iframe)」替換此區塊，即可實現無卡頓流暢播放。',
+        add_modal_title: '新增作品卡片（即時預覽演示）',
+        add_label_title: '作品標題 *',
+        add_label_cat: '所屬分類 *',
+        add_label_role: '擔任角色 *',
+        add_label_year: '時間 / 年份',
+        add_label_url: '影片或作品連結（選填）',
+        add_label_desc: '專案簡介與執行亮點 *',
+        res_modal_title: '履歷下載與版本選擇',
+        res_modal_desc: '在您將網站部署至 GitHub Pages 或 Cloudflare Pages 時，只需將您的最新 PDF 履歷放入專案目錄（例如 ./resume-zh.pdf），即可直接觸發一鍵下載。'
+      },
+      en: {
+        nav_works: 'Works',
+        nav_about: 'About & Experience',
+        nav_skills: 'Skills & AI',
+        nav_contact: 'Contact',
+        nav_resume: 'Resume',
+        hero_badge: 'Visual Planning · Media Production · Project Operations',
+        hero_title_1: 'Visual Storytelling & Full-Stack Creativity,',
+        hero_title_2: 'Driving Cross-Cultural Media & Brand Execution',
+        hero_bio: 'Bridging end-to-end film/documentary production (pre-production, lighting, cinematography, editing, motion graphics) with UI/UX and web development. Experienced in cross-cultural documentary fieldwork in rural Peru and AI-assisted creative workflows.',
+        stat_1: 'End-to-End Film & Web Projects',
+        stat_2: 'Cross-Cultural Field Expeditions',
+        stat_3: 'Bilingual Pitch & Operations',
+        cta_works: 'Explore Portfolio',
+        cta_contact: 'Get in Touch',
+        showreel_label: 'Click to Preview Showreel',
+        showreel_sub: 'Ready for Bilibili / YouTube / Vimeo iframe embed',
+        showreel_card_title: 'Director, Visual & Media Showreel',
+        showreel_card_desc: 'Documentary Directing · Peru Fieldwork · Motion Graphics · Web UI',
+        works_eyebrow: 'SELECTED WORKS',
+        works_title: 'Featured Projects & Case Studies',
+        works_subtitle: 'Click any project card to view full case breakdowns (role, production workflow, and media embed slot). Use the button on the right to test adding new projects live.',
+        btn_add_project: 'Add Project Demo',
+        about_eyebrow: 'EXPERIENCE & EDUCATION',
+        about_title: 'Experience & Education Timeline',
+        exp_heading: 'Fieldwork, Design & Operations Experience',
+        edu_heading: 'Education & Independent Film Production',
+        skills_eyebrow: 'CAPABILITIES & TOOLS',
+        skills_title: 'Core Skills & AI-Assisted Workflow',
+        contact_eyebrow: 'GET IN TOUCH',
+        contact_title: "Let's Create & Collaborate",
+        contact_desc: 'Available for roles and collaborations in Visual Planning, Video/Documentary Production, Brand Web Design, and Project Operations. Fluent in English and Mandarin.',
+        label_phone: 'Phone',
+        label_email: 'Email',
+        btn_copy: 'Copy',
+        form_title: 'Send a Collaboration or Interview Inquiry',
+        form_name: 'Your Name / Organization',
+        form_contact: 'Email or Phone',
+        form_topic: 'Area of Interest',
+        opt_video: 'Film & Documentary Production / Post-Production',
+        opt_visual: 'Visual Planning / Brand Design & Web Dev',
+        opt_ops: 'Project Operations / Cross-Cultural Event Lead',
+        opt_fulltime: 'Full-Time or Internship Opportunity',
+        form_msg: 'Message Details',
+        form_submit: 'Send Message',
+        footer_note: 'Portfolio Architecture tailored for Visual Planning · Media Production · Project Operations',
+        showreel_modal_title: 'Personal Showreel Preview (2023–2026)',
+        embed_guide_title: 'Showreel Video Embed Slot (16:9 HD Aspect Ratio)',
+        embed_guide_desc: 'Upload your final showreel to YouTube, Vimeo, or Bilibili and paste the iframe embed code here for fast, buffer-free streaming.',
+        add_modal_title: 'Add New Project Card (Live Preview Helper)',
+        add_label_title: 'Project Title *',
+        add_label_cat: 'Category *',
+        add_label_role: 'Your Role *',
+        add_label_year: 'Timeline / Year',
+        add_label_url: 'Video or Live Link (Optional)',
+        add_label_desc: 'Project Summary & Execution Highlights *',
+        res_modal_title: 'Resume Download & Setup',
+        res_modal_desc: 'When deploying to GitHub Pages or Cloudflare Pages, place your latest PDF resume in the root folder (e.g., ./resume-en.pdf) to link direct downloads.'
+      }
+    };
+
+    // Categories Configuration
+    const categories = [
+      { id: 'all', zh: '全部作品', en: 'All' },
+      { id: 'film', zh: '影視與紀錄片', en: 'Film & Documentary' },
+      { id: 'photo', zh: '紀實攝影', en: 'Documentary Photography' },
+      { id: 'visual', zh: '品牌視覺與網頁', en: 'Visual & Web' },
+      { id: 'ops', zh: '活動與專案統籌', en: 'Event & Operations' }
+    ];
+
+    // Pre-populated Projects matching Chuhong Feng's background
+    let projectsData = [
+      {
+        id: 'doc-mountain',
+        category: 'film',
+        year: '2023.09 – 2025.12',
+        location: { zh: '中國 · 四川 / 加拿大 · 渥太華', en: 'Sichuan, China / Ottawa, Canada' },
+        title: {
+          zh: '獨立紀錄片《山城光影》全流程製作',
+          en: 'Independent Documentary Production — End-to-End Filmmaking'
+        },
+        role: {
+          zh: '獨立導演 / 攝影指導 / 剪輯師',
+          en: 'Independent Director / Cinematographer / Editor'
+        },
+        summary: {
+          zh: '從零到一獨立完成紀錄片選題策劃、文學腳本與分鏡設計；現場統籌多機位調度與氛圍布光，後期獨立完成粗剪精剪、音效混錄、一二級調色及 AE/C4D 動態視覺包裝。',
+          en: 'Directed, shot, and edited an independent documentary from concept and storyboarding to multi-camera lighting setups, sound mixing, color grading, and AE/C4D motion graphics.'
+        },
+        challenge: {
+          zh: '單兵全案製作需在有限設備與自然光變化下，兼顧人物情感捕捉與電影級畫面質感，並保持清晰的敘事節奏。',
+          en: 'Executing a solo full-pipeline production under shifting natural light while maintaining cinematic visual quality and narrative pacing.'
+        },
+        execution: {
+          zh: '前期完成田野調研與分鏡腳本；拍攝期靈活運用自然光與便攜補光燈塑造層次；後期採用 Premiere Pro 進行多軌道敘事剪輯，並以 After Effects 與 Cinema 4D 製作片頭與資訊視覺包裝。',
+          en: 'Conducted pre-production research and shot lists; balanced natural and portable lighting on set; edited multi-track narrative in Premiere Pro with custom AE & C4D title sequences.'
+        },
+        deliverables: ['15分鐘高清紀錄片成片', '分鏡腳本與導演闡述', 'AE/C4D 動態片頭包裝'],
+        gradient: 'from-teal-900/80 via-slate-900 to-cinema-card',
+        icon: 'fa-clapperboard',
+        mediaSlotNote: '可在此嵌入紀錄片正片或預告片 iframe（Bilibili / YouTube）'
+      },
+      {
+        id: 'aidia-peru',
+        category: 'photo',
+        year: '2025.05–06 & 2026.08–09',
+        location: { zh: '秘魯 · 利馬 (Lima) & 阿班凱 (Abancay)', en: 'Lima & Abancay, Peru' },
+        title: {
+          zh: '秘魯 AIDIA 國際公益外展影像紀實',
+          en: 'AIDIA Peru International Outreach Documentary & Photography'
+        },
+        role: {
+          zh: '隨行攝影師 / 影像紀錄與專案執行',
+          en: 'Field Photographer / Documentary Videographer'
+        },
+        summary: {
+          zh: '連續兩年深入秘魯利馬及阿班凱偏遠山區村落，獨立策劃並完成公益探訪、社區活動及文藝演出的攝影與短視頻拍攝，為機構海外傳播產出核心視覺資產。',
+          en: 'Documented community outreach, rural village visits, and cultural performances across Lima and remote mountain villages in Abancay over two consecutive annual expeditions.'
+        },
+        challenge: {
+          zh: '高海拔山區強光與室內弱光反差極大，且需在跨文化語言環境與緊湊物資分發行程中快速抓拍真實人物情感。',
+          en: 'High-altitude harsh sunlight contrasting with dim indoor village spaces, requiring rapid camera adjustments while assisting with relief distribution.'
+        },
+        execution: {
+          zh: '隨隊深入偏遠村落對接當地社區，在協助統籌物資分發的同時，迅速鎖定自然光線與最佳機位，產出高感染力的紀實攝影集與海外傳播短視頻。',
+          en: 'Collaborated closely with local coordinators on relief distribution while capturing candid human-interest photography and short-form social documentaries.'
+        },
+        deliverables: ['海外傳播紀實攝影精選集', '公益探訪紀錄短視頻', '跨文化外展視覺檔案庫'],
+        gradient: 'from-amber-900/70 via-stone-900 to-cinema-card',
+        icon: 'fa-camera-retro',
+        mediaSlotNote: '可在此展示秘魯高原人文攝影輪播圖與外展紀實短片'
+      },
+      {
+        id: 'incalink-peru',
+        category: 'photo',
+        year: '2026.08',
+        location: { zh: '秘魯 · 特魯希略 (Trujillo)', en: 'Trujillo, Peru' },
+        title: {
+          zh: '秘魯 INCA LINK 跨文化外展紀實拍攝',
+          en: 'INCA LINK Peru Cross-Cultural Outreach Photography'
+        },
+        role: {
+          zh: '隨行攝影師 / 團隊成員',
+          en: 'Expedition Photographer / Team Member'
+        },
+        summary: {
+          zh: '全程隨隊服務當地三所學校，在多元戶外及校園環境中獨立捕捉教學互動、手工藝術及體育活動的高光瞬間，同步參與營地設施修繕與後勤統籌。',
+          en: 'Served three local schools in Trujillo, capturing dynamic classroom, arts-and-crafts, and sports moments while supporting camp maintenance and logistics.'
+        },
+        challenge: {
+          zh: '多場景快速切換（戶外操場烈日、教室互動、營地修繕現場），需要極強的環境適應力與多任務協同能力。',
+          en: 'Rapid transitions across bright outdoor playgrounds, classrooms, and infrastructure repair sites demanded high adaptability.'
+        },
+        execution: {
+          zh: '靈活運用長焦與廣角鏡頭切換視角，兼顧大場面活動氛圍與兒童細微表情特寫，確保每日素材及時整理歸檔。',
+          en: 'Combined wide environmental framing with tight emotional portraits, organizing daily media backups for team reporting.'
+        },
+        deliverables: ['三校外展紀實影像集', '團隊行動紀錄短片', '專案後勤與設施協作紀錄'],
+        gradient: 'from-cyan-900/70 via-slate-900 to-cinema-card',
+        icon: 'fa-earth-americas',
+        mediaSlotNote: '可在此上傳特魯希略三所學校紀實攝影精選組圖'
+      },
+      {
+        id: 'o4u-boutique',
+        category: 'visual',
+        year: '2024.05 – 2024.08',
+        location: { zh: '加拿大 · 渥太華', en: 'Ottawa, Canada' },
+        title: {
+          zh: 'O4U Boutique 品牌視覺與響應式官網重構',
+          en: 'O4U Boutique Brand Visuals & Shopify/Squarespace Optimization'
+        },
+        role: {
+          zh: '網頁與視覺交互設計師（實習）',
+          en: 'Web & UX/UI Designer (Intern)'
+        },
+        summary: {
+          zh: '獨立負責品牌數字宣傳物料及核心 UI 視覺設計，緊跟市場促銷節奏策劃並上線專題視覺頁面；運用 HTML/CSS/JS 及 Squarespace 管理優化 Shopify 品牌官網。',
+          en: 'Designed digital campaign assets and core UI components, launching promotional landing pages and optimizing Shopify & Squarespace storefronts with custom HTML/CSS/JS.'
+        },
+        challenge: {
+          zh: '需在保持品牌視覺調性統一的前提下，快速響應季節性促銷檔期，並解決移動端瀏覽排版與交互流暢度問題。',
+          en: 'Delivering fast-turnaround promotional visuals while elevating mobile responsiveness and maintaining cohesive brand aesthetics.'
+        },
+        execution: {
+          zh: '使用 Figma 繪製線框圖與高保真視覺稿，結合前端代碼定制頁面樣式與交互細節，與市場團隊緊密對齊上線節點。',
+          en: 'Prototyped UI layouts in Figma and implemented responsive front-end enhancements directly within Shopify and Squarespace.'
+        },
+        deliverables: ['品牌促銷專題落地頁', '數字廣告與社媒視覺物料', 'Shopify/Squarespace 響應式優化'],
+        gradient: 'from-emerald-900/70 via-zinc-900 to-cinema-card',
+        icon: 'fa-bezier-curve',
+        mediaSlotNote: '可在此放置官網前後對比截圖與 Figma 設計規範展示'
+      },
+      {
+        id: 'ottawa-youth-event',
+        category: 'ops',
+        year: '2025.09 – 2026.05',
+        location: { zh: '加拿大 · 渥太華', en: 'Ottawa, Canada' },
+        title: {
+          zh: '渥太華大型青年文化演出與活動統籌',
+          en: 'Ottawa Youth Cultural Event Planning & Stage Visual Direction'
+        },
+        role: {
+          zh: '活動負責人 / 視覺與舞台統籌',
+          en: 'Event Lead / Stage & Visual Coordinator'
+        },
+        summary: {
+          zh: '擔任團隊負責人，獨立統籌多場跨文化青年聚會及大型文藝演出的前期策劃、場地對接、排期推進與人員分工，兼任主唱與舞台視覺統籌，保障活動高水準落地。',
+          en: 'Led end-to-end event planning, venue coordination, scheduling, and team delegation for large-scale youth cultural showcases, while serving as lead vocalist and stage visual coordinator.'
+        },
+        challenge: {
+          zh: '協調多組演職人員、音響燈光設備與場地檔期，確保跨部門溝通順暢與現場執行零失誤。',
+          en: 'Synchronizing performers, AV/lighting cues, and venue logistics across volunteer teams under tight event timelines.'
+        },
+        execution: {
+          zh: '建立標準化活動執行時間表（Run-of-Show），統籌宣傳視覺海報與現場舞台大屏氛圍設計，帶領團隊高效完成多場大型演出。',
+          en: 'Built detailed run-of-show schedules, oversaw promotional graphics and stage screen visuals, and led rehearsals to smooth execution.'
+        },
+        deliverables: ['大型文藝演出全案執行手冊', '活動主視覺海報與舞台背景設計', '多場跨文化線下活動落地'],
+        gradient: 'from-indigo-900/70 via-slate-900 to-cinema-card',
+        icon: 'fa-people-group',
+        mediaSlotNote: '可在此嵌入演出現場多機位錄像與活動策劃流程圖'
+      },
+      {
+        id: 'motion-3d-reel',
+        category: 'film',
+        year: '2024.01 – 2025.12',
+        location: { zh: '加拿大 · 渥太華', en: 'Ottawa, Canada' },
+        title: {
+          zh: '動態視覺與三維廣告包裝短片集',
+          en: 'Motion Graphics & 3D Commercial Visuals (AE / C4D)'
+        },
+        role: {
+          zh: '動態設計師 / 三維視覺創作',
+          en: 'Motion Designer / 3D Visual Artist'
+        },
+        summary: {
+          zh: '運用 After Effects、Cinema 4D 與 3ds Max 獨立創作商業品牌動態 Logo、產品三維渲染短片及社交媒體高節奏視覺包裝，融合 AI 輔助創意發散提升視覺表現力。',
+          en: 'Created dynamic brand idents, 3D product renders, and high-energy social media motion graphics using After Effects, Cinema 4D, 3ds Max, and AI-assisted concept ideation.'
+        },
+        challenge: {
+          zh: '在短時長（15–30秒）廣告載體中快速抓住受眾注意力，實現聲畫節奏精準卡點與立體空間質感。',
+          en: 'Capturing viewer attention within 15–30 second ad formats through tight audio-visual sync and tactile 3D lighting.'
+        },
+        execution: {
+          zh: '結合 AI 提示詞探索視覺風格方向，在 C4D/3ds Max 中搭建模型與材質燈光，並於 AE 中完成合成調色與動態曲線精修。',
+          en: 'Explored look-dev concepts with generative AI, built 3D scenes and shaders in C4D/3ds Max, and composited final animations in AE.'
+        },
+        deliverables: ['3D 產品視覺渲染短片', '動態圖形 (Motion Graphics) 包装模板', '短視頻廣告片頭系列'],
+        gradient: 'from-purple-900/70 via-slate-900 to-cinema-card',
+        icon: 'fa-cube',
+        mediaSlotNote: '可在此嵌入 3D 渲染短片與 AE 動態設計分解展示'
+      }
+    ];
+
+    // Experiences Data
+    const experiencesData = [
+      {
+        title: { zh: 'AIDIA 國際公益外展項目 - 秘魯', en: 'AIDIA International Outreach Project - Peru' },
+        role: { zh: '隨行攝影師 / 團隊成員', en: 'Field Photographer / Team Member' },
+        period: '2025.05–06 & 2026.08–09',
+        bullets: {
+          zh: [
+            '全流程影像紀實：連續兩年深入秘魯利馬及阿班凱偏遠山區村落，獨立策劃並完成公益探訪、社區活動及文藝演出的攝影與短視頻拍攝，為機構海外傳播產出核心視覺資產。',
+            '跨文化執行與實地應變：擅長在戶外強弱光、高原山區等複雜條件下快速鎖定機位與自然光線；深入偏遠村落對接當地社區並協助統籌物資分發。'
+          ],
+          en: [
+            'End-to-End Documentary Media: Captured photography and short-form video across Lima and remote mountain villages in Abancay over two consecutive years for international communications.',
+            'Cross-Cultural Field Execution: Adapted rapidly to harsh highland lighting and rugged terrain while coordinating village visits and relief distribution.'
+          ]
+        }
+      },
+      {
+        title: { zh: 'INCA LINK 國際公益外展項目 - 秘魯', en: 'INCA LINK International Outreach Project - Peru' },
+        role: { zh: '隨行攝影師 / 團隊成員', en: 'Expedition Photographer / Team Member' },
+        period: '2026.08',
+        bullets: {
+          zh: [
+            '多場景紀實與專案協同：全程隨隊服務當地三所學校，在多元戶外及校園環境中獨立捕捉教學互動、手工藝術及體育活動的高光瞬間；同步參與營地設施修繕與後勤統籌。'
+          ],
+          en: [
+            'Multi-Location Documentation & Ops: Photographed educational, arts, and sports programs across three schools in Trujillo while supporting camp infrastructure repair and logistics.'
+          ]
+        }
+      },
+      {
+        title: { zh: 'CoCo都可（Coco Fresh Tea & Juice）- 渥太華', en: 'Coco Fresh Tea & Juice - Ottawa' },
+        role: { zh: '店面主管（兼職）', en: 'Store Supervisor (Part-Time)' },
+        period: '2024.07 – 2025.07',
+        bullets: {
+          zh: [
+            '門店營運與團隊排期：獨立統籌日常門店營運流轉與高峰期人員排班，主導新員工標準化培訓與績效帶教，建立清晰物料盤點與補貨機制，有效降低營運損耗。'
+          ],
+          en: [
+            'Store Operations & Scheduling: Managed daily store workflows, peak-hour staff scheduling, onboarding training, and inventory forecasting to reduce waste and maintain service quality.'
+          ]
+        }
+      },
+      {
+        title: { zh: 'O4U Boutique - 渥太華', en: 'O4U Boutique - Ottawa' },
+        role: { zh: '網頁與視覺交互設計師（實習）', en: 'Web & UX/UI Designer (Intern)' },
+        period: '2024.05 – 2024.08',
+        bullets: {
+          zh: [
+            '視覺策劃與官網落地：獨立負責品牌數字宣傳物料及核心 UI 視覺設計，緊跟市場促銷節奏策劃並上線專題視覺頁面；運用 HTML/CSS/JS 及 Squarespace 管理優化 Shopify 官網。'
+          ],
+          en: [
+            'Visual Planning & Web Execution: Designed digital marketing assets and core UI elements, launching promotional landing pages and optimizing Shopify/Squarespace sites with HTML/CSS/JS.'
+          ]
+        }
+      }
+    ];
+
+    // Education & Leadership Data
+    const educationData = [
+      {
+        title: { zh: '亞崗昆學院（Algonquin College）', en: 'Algonquin College, Ottawa' },
+        degree: { zh: '交互媒體設計（大專）', en: 'Diploma in Interactive Media Design' },
+        period: '2024.01 – 2025.12',
+        desc: {
+          zh: '主修數字媒體製作、動態圖形設計（Motion Graphics）、UI/UX 交互設計、視覺傳達及響應式前端網頁開發，掌握全棧數字媒體創作工作流。',
+          en: 'Focused on digital media production, motion graphics, UI/UX design, visual communication, and responsive front-end web development.'
+        }
+      },
+      {
+        title: { zh: '四川電影電視學院', en: 'Sichuan Film and Television University' },
+        degree: { zh: '文化產業管理（本科）', en: "Bachelor's in Film Production: Cultural Industry Management" },
+        period: '2018.09 – 2023.06',
+        desc: {
+          zh: '系統學習影視前期策劃、攝影構圖與布光、非線性剪輯、視聽語言、紀錄片創作及文化與廣告產業管理，具備影視工業化全流程實戰能力。',
+          en: 'Systematically trained in film pre-production, cinematography, lighting, non-linear editing, documentary filmmaking, and cultural/advertising industry management.'
+        }
+      },
+      {
+        title: { zh: '渥太華華語社團與大型青年活動', en: 'Ottawa Youth & Cultural Community Events' },
+        degree: { zh: '活動負責人 / 視覺與舞台統籌', en: 'Event Lead / Stage & Visual Coordinator' },
+        period: '2025.09 – 2026.05',
+        desc: {
+          zh: '擔任團隊負責人，統籌多場跨文化青年聚會及大型文藝演出的前期策劃、場地對接、排期推進與人員分工，兼任主唱與舞台視覺統籌。',
+          en: 'Led event planning, venue coordination, scheduling, and team delegation for large-scale youth cultural showcases, serving as lead vocalist and stage visual coordinator.'
+        }
+      }
+    ];
+
+    // Skills Matrix Data
+    const skillsData = [
+      {
+        icon: 'fa-film',
+        accent: 'text-cinema-teal',
+        title: { zh: '影視製作與三維特效', en: 'Film, Video & 3D Post-Production' },
+        desc: {
+          zh: '具備獨立導演、複雜環境實拍布光、多軌道剪輯調色及動態視覺包裝能力。',
+          en: 'End-to-end directing, complex environment lighting, multi-track editing, color grading, and 3D motion graphics.'
+        },
+        tags: ['Premiere Pro', 'After Effects', 'Photoshop', 'Illustrator', 'Final Cut Pro', 'Cinema 4D', '3ds Max']
+      },
+      {
+        icon: 'fa-wand-magic-sparkles',
+        accent: 'text-cinema-amber',
+        title: { zh: 'AI 輔助創作與全棧開發', en: 'AI-Assisted Creative & Dev Workflow' },
+        desc: {
+          zh: '熟練運用主流大模型與 AI 編程工具，融入廣告創意發散、腳本策劃、視覺提示詞構建及前端代碼開發全流程。',
+          en: 'Integrating LLMs and AI coding assistants into ad ideation, scriptwriting, visual prompt engineering, and rapid front-end development.'
+        },
+        tags: ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'Prompt Engineering', 'AI Workflow']
+      },
+      {
+        icon: 'fa-code',
+        accent: 'text-cinema-teal',
+        title: { zh: 'UI/UX 設計與響應式網頁開發', en: 'UI/UX Design & Web Development' },
+        desc: {
+          zh: '精通從線框圖、交互原型到響應式品牌官網與電商落地頁的獨立搭建與優化。',
+          en: 'Proficient from wireframing and interactive prototyping to building and optimizing responsive brand websites and storefronts.'
+        },
+        tags: ['Figma', 'HTML5', 'CSS3', 'JavaScript', 'Shopify', 'Squarespace', 'WordPress', 'Drupal', 'GitHub']
+      },
+      {
+        icon: 'fa-comments',
+        accent: 'text-cinema-amber',
+        title: { zh: '雙語溝通與跨文化專案營運', en: 'Bilingual & Cross-Cultural Operations' },
+        desc: {
+          zh: '英文流利，可作為工作語言獨立開展日常溝通、創意提案與跨國團隊協作，具備多國實地營運經驗。',
+          en: 'Fluent in English and Mandarin for creative pitches, client communication, and international field project operations.'
+        },
+        tags: ['Fluent English', 'Native Mandarin', 'Project Scheduling', 'On-Site Logistics', 'Team Leadership']
+      }
+    ];
+
+    // ==================== RENDER FUNCTIONS ====================
+
+    function renderFilterTabs() {
+      const container = document.getElementById('filter-tabs');
+      container.innerHTML = categories.map(cat => {
+        const isActive = currentFilter === cat.id;
+        return `
+          <button onclick="setFilter('${cat.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition border ${
+            isActive
+              ? 'bg-cinema-teal text-cinema-bg border-cinema-teal font-semibold shadow-md shadow-cinema-teal/15'
+              : 'bg-cinema-surface text-cinema-muted border-cinema-border hover:border-cinema-teal/50 hover:text-cinema-text'
+          }">
+            ${currentLang === 'zh' ? cat.zh : cat.en}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = currentFilter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(project => {
+        const catObj = categories.find(c => c.id === project.category);
+        const catLabel = catObj ? (currentLang === 'zh' ? catObj.zh : catObj.en) : '';
+        const title = project.title[currentLang];
+        const role = project.role[currentLang];
+        const summary = project.summary[currentLang];
+        const location = project.location[currentLang];
+
+        return `
+          <article onclick="openProjectModal('${project.id}')" class="cursor-pointer rounded-2xl bg-cinema-card border border-cinema-border overflow-hidden flex flex-col justify-between card-hover group">
+            <div>
+              <!-- Cover Visual Placeholder -->
+              <div class="aspect-video bg-gradient-to-br ${project.gradient} relative p-5 flex flex-col justify-between border-b border-cinema-border/60 overflow-hidden">
+                <div class="flex items-center justify-between z-10">
+                  <span class="px-2.5 py-1 rounded-md bg-black/40 backdrop-blur-md text-xs font-medium text-cinema-teal border border-white/10">
+                    ${catLabel}
+                  </span>
+                  <span class="text-xs font-mono text-white/70 bg-black/30 px-2 py-0.5 rounded">
+                    ${project.year}
+                  </span>
+                </div>
+
+                <!-- Center Icon Visual -->
+                <div class="my-auto flex items-center justify-center">
+                  <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-2xl text-white/80 group-hover:scale-110 group-hover:text-cinema-teal group-hover:border-cinema-teal/50 transition duration-300">
+                    <i class="fa-solid ${project.icon}"></i>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-white/70 z-10">
+                  <span><i class="fa-solid fa-location-dot mr-1 text-cinema-amber"></i>${location}</span>
+                  <span class="group-hover:translate-x-1 transition text-cinema-teal font-medium">
+                    ${currentLang === 'zh' ? '查看詳情 →' : 'Case Study →'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Text Content -->
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="text-xs font-medium text-cinema-amber">${role}</div>
+                <h3 class="text-lg font-bold text-cinema-text group-hover:text-cinema-teal transition line-clamp-2">
+                  ${title}
+                </h3>
+                <p class="text-sm text-cinema-muted leading-relaxed line-clamp-3">
+                  ${summary}
+                </p>
+              </div>
+            </div>
+
+            <!-- Deliverables Tags -->
+            <div class="px-5 sm:px-6 pb-5 pt-2 flex flex-wrap gap-1.5">
+              ${project.deliverables.map(tag => `
+                <span class="px-2.5 py-1 rounded-md bg-cinema-surface border border-cinema-border text-[11px] text-cinema-muted">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAbout() {
+      const expContainer = document.getElementById('experience-list');
+      expContainer.innerHTML = experiencesData.map(exp => `
+        <div class="p-5 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-border/90 transition space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-base font-bold text-cinema-text">${exp.title[currentLang]}</h4>
+            <span class="text-xs font-mono text-cinema-teal bg-cinema-teal/10 px-2.5 py-0.5 rounded-md">${exp.period}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-cinema-amber">${exp.role[currentLang]}</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-cinema-muted leading-relaxed list-disc pl-4">
+            ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const eduContainer = document.getElementById('education-list');
+      eduContainer.innerHTML = educationData.map(edu => `
+        <div class="p-5 rounded-2xl bg-cinema-surface border border-cinema-border space-y-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-base font-bold text-cinema-text">${edu.title[currentLang]}</h4>
+            <span class="text-xs font-mono text-cinema-amber bg-cinema-amber/10 px-2.5 py-0.5 rounded-md">${edu.period}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-cinema-teal">${edu.degree[currentLang]}</div>
+          <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${edu.desc[currentLang]}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = skillsData.map(skill => `
+        <div class="p-6 rounded-2xl bg-cinema-card border border-cinema-border space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cinema-surface border border-cinema-border flex items-center justify-center text-lg ${skill.accent}">
+              <i class="fa-solid ${skill.icon}"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cinema-text">${skill.title[currentLang]}</h3>
+          </div>
+          <p class="text-sm text-cinema-muted leading-relaxed">${skill.desc[currentLang]}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${skill.tags.map(t => `
+              <span class="px-3 py-1 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-medium text-cinema-text">
+                ${t}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+      document.getElementById('lang-label').textContent = currentLang === 'zh' ? 'EN / 中' : '中 / EN';
+      renderFilterTabs();
+      renderProjects();
+      renderAbout();
+      renderSkills();
+    }
+
+    // ==================== INTERACTIONS ====================
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+      applyTranslations();
+      showToast(currentLang === 'zh' ? '已切換至繁體中文介面' : 'Switched to English interface');
+    }
+
+    function setFilter(catId) {
+      currentFilter = catId;
+      renderFilterTabs();
+      renderProjects();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      const catObj = categories.find(c => c.id === project.category);
+      document.getElementById('modal-category-badge').textContent = catObj ? (currentLang === 'zh' ? catObj.zh : catObj.en) : '';
+
+      const body = document.getElementById('project-modal-body');
+      body.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-3 text-xs text-cinema-muted">
+            <span class="text-cinema-amber font-semibold">${project.role[currentLang]}</span>
+            <span>•</span>
+            <span><i class="fa-regular fa-calendar mr-1"></i>${project.year}</span>
+            <span>•</span>
+            <span><i class="fa-solid fa-location-dot mr-1"></i>${project.location[currentLang]}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-cinema-text">${project.title[currentLang]}</h2>
+        </div>
+
+        <!-- Media / Video / Photo Embed Slot -->
+        <div class="aspect-video rounded-xl bg-gradient-to-br ${project.gradient} border border-dashed border-cinema-teal/50 flex flex-col items-center justify-center p-6 text-center">
+          <i class="fa-solid ${project.icon} text-3xl sm:text-4xl text-cinema-teal mb-3"></i>
+          <p class="text-sm sm:text-base font-semibold text-cinema-text">
+            ${currentLang === 'zh' ? '作品成片 / 高清圖集展示區' : 'Project Video / High-Res Gallery Embed Slot'}
+          </p>
+          <p class="text-xs text-cinema-muted max-w-md mt-1.5">${project.mediaSlotNote}</p>
+          ${project.externalUrl ? `
+            <a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 px-4 py-2 rounded-lg bg-cinema-teal text-cinema-bg text-xs font-semibold hover:bg-teal-300 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>${currentLang === 'zh' ? '開啟外部作品連結' : 'Open External Media Link'}
+            </a>
+          ` : ''}
+        </div>
+
+        <!-- Case Study Breakdown Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border space-y-2">
+            <h4 class="text-sm font-bold text-cinema-amber flex items-center gap-2">
+              <i class="fa-solid fa-bullseye"></i>
+              <span>${currentLang === 'zh' ? '專案背景與核心挑戰' : 'Background & Challenge'}</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${project.challenge[currentLang]}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-cinema-card border border-cinema-border space-y-2">
+            <h4 class="text-sm font-bold text-cinema-teal flex items-center gap-2">
+              <i class="fa-solid fa-sliders"></i>
+              <span>${currentLang === 'zh' ? '執行過程與技術落地' : 'Execution & Production Workflow'}</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed">${project.execution[currentLang]}</p>
+          </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="pt-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-cinema-muted mb-2.5">
+            ${currentLang === 'zh' ? '最終交付成果 / Deliverables' : 'Key Deliverables'}
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.deliverables.map(d => `
+              <span class="px-3 py-1.5 rounded-lg bg-cinema-bg border border-cinema-border text-xs font-medium text-cinema-text">
+                <i class="fa-solid fa-check text-cinema-teal mr-1.5"></i>${d}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openShowreelModal() {
+      const modal = document.getElementById('showreel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddProjectModal() {
+      const modal = document.getElementById('add-project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal when clicking backdrop
+    window.addEventListener('click', (e) => {
+      ['project-modal', 'showreel-modal', 'add-project-modal', 'resume-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (e.target === el) closeModal(id);
+      });
+    });
+
+    // Add New Project Live in Browser
+    function handleAddProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      const category = document.getElementById('new-category').value;
+      const role = document.getElementById('new-role').value.trim();
+      const year = document.getElementById('new-year').value.trim() || '2026';
+      const externalUrl = document.getElementById('new-url').value.trim();
+      const desc = document.getElementById('new-desc').value.trim();
+
+      const iconMap = {
+        film: 'fa-film',
+        photo: 'fa-camera',
+        visual: 'fa-palette',
+        ops: 'fa-diagram-project'
+      };
+
+      const newProj = {
+        id: 'custom-' + Date.now(),
+        category,
+        year,
+        location: { zh: '自訂專案地點', en: 'Custom Location' },
+        title: { zh: title, en: title },
+        role: { zh: role, en: role },
+        summary: { zh: desc, en: desc },
+        challenge: { zh: '根據專案目標定制視覺與執行方案。', en: 'Tailored visual and operational execution for project goals.' },
+        execution: { zh: desc, en: desc },
+        deliverables: ['自訂新增作品', '高清成片 / 設計稿'],
+        gradient: 'from-teal-900/70 via-slate-900 to-cinema-card',
+        icon: iconMap[category] || 'fa-star',
+        externalUrl,
+        mediaSlotNote: externalUrl ? `已關聯外部連結：${externalUrl}` : '自訂新增作品展示位'
+      };
+
+      projectsData.unshift(newProj);
+      currentFilter = 'all';
+      renderFilterTabs();
+      renderProjects();
+      e.target.reset();
+      closeModal('add-project-modal');
+      showToast(currentLang === 'zh' ? '已成功新增作品至作品集列表！' : 'New project added to portfolio!');
+    }
+
+    // Clipboard Copy Helper using execCommand for iframe compatibility
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'zh' ? `已複製${label}：${text}` : `Copied ${text}`);
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(currentLang === 'zh' ? '感謝您的訊息！我會盡快與您聯繫。' : 'Thank you! Your message has been received.');
+    }
+
+    function downloadSummaryTxt() {
+      const content = `馮楚鴻 (CHUHONG FENG)
+求職意向：視覺策劃 · 媒體製作 · 專案營運
+電話：17623162625 | 信箱：Augfeng1@outlook.com | GitHub：github.com/ChuhongFeng
+
+【教育背景】
+- 亞崗昆學院 (Algonquin College) | 交互媒體設計 (2024.01-2025.12)
+- 四川電影電視學院 | 文化產業管理 (2018.09-2023.06)
+
+【實習與專案經歷】
+- AIDIA 國際公益外展項目 - 秘魯 | 隨行攝影師/團隊成員 (2025.05-06 & 2026.08-09)
+- INCA LINK 國際公益外展項目 - 秘魯 | 隨行攝影師/團隊成員 (2026.08)
+- CoCo都可 - 渥太華 | 店面主管 (2024.07-2025.07)
+- O4U Boutique - 渥太華 | 網頁與視覺交互設計師 (2024.05-2024.08)
+
+【組織統籌與獨立創作】
+- 渥太華華語社團與大型青年活動 | 活動負責人 / 視覺與舞台統籌 (2025.09-2026.05)
+- 獨立紀錄片創作與全流程影視製作 | 獨立導演 / 攝影指導 / 剪輯師 (2023.09-2025.12)
+
+【核心技能】
+- 影視與三維：Premiere Pro, After Effects, Photoshop, Illustrator, Final Cut Pro, Cinema 4D, 3ds Max
+- 設計與開發：Figma, HTML, CSS, JavaScript, Shopify, Squarespace, WordPress, Drupal, GitHub
+- AI 輔助工作流：ChatGPT, Claude, Gemini, Codex
+- 語言能力：中英雙語流利，具備跨文化團隊協作經驗`;
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '馮楚鴻_個人簡歷摘要.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      closeModal('resume-modal');
+      showToast('已下載簡歷摘要檔');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-xl bg-cinema-surface border border-cinema-teal/60 text-cinema-text text-xs sm:text-sm shadow-xl flex items-center gap-2.5 transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-cinema-teal"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Initialize Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>

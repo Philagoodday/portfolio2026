@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -72,7 +72,7 @@
     }
 
     :focus-visible{outline:2px solid #2B5DA8;outline-offset:2px}
-    .eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.8125rem;font-weight:600;letter-spacing:.14em;color:#2B5DA8}
+    .eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.8125rem;font-weight:600;letter-spacing:.14em;color:#8C734B}
     .eyebrow::before{content:"";width:2rem;height:2px;background:currentColor}
     .hero{position:relative;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
@@ -89,7 +89,7 @@
     #skills::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 90% at 0% 0%,rgba(66,115,190,.38),transparent 70%)}
     #skills>div{position:relative}
     #skills h2{color:#fff}
-    #skills .eyebrow{color:#9DB8DE}
+    #skills .eyebrow{color:#C9B08A}
     .skill-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .25s,border-color .25s}
     .skill-card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}
     #skills-grid h3{color:#fff}
@@ -171,7 +171,7 @@
 
         <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.15] text-lvmh-navy">
           <span data-i18n="hero_title_1">以影像叙事与全栈创意，</span><br />
-          <span class="text-azure" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
+          <span class="text-lvmh-gold" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
         </h1>
 
         <p class="text-base sm:text-lg text-lvmh-muted leading-relaxed max-w-2xl font-normal" data-i18n="hero_bio">
@@ -189,7 +189,7 @@
             <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_2">跨国实地纪实与外展</div>
           </div>
           <div class="pl-4 border-l-2 border-azure">
-            <div class="font-serif text-3xl sm:text-4xl font-bold text-azure">中 / EN</div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-gold">中 / EN</div>
             <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_3">双语提案与跨文化协作</div>
           </div>
         </div>
@@ -642,8 +642,8 @@
           en: 'AIDIA International Outreach Documentary & Photography'
         },
         role: {
-          zh: '随行摄影师 / 影像纪录',
-          en: 'Field Photographer / Videographer'
+          zh: '团队随行摄影师',
+          en: 'Team Photographer'
         },
         summary: {
           zh: '连续两年深入秘鲁利马及阿班凯偏远山区村落，独立负责公益探访、社区活动及文艺演出的摄影与短视频拍摄，同时探访当地村民并协助分发物资。',
@@ -673,8 +673,8 @@
           en: 'INCA LINK International Outreach Photography'
         },
         role: {
-          zh: '随行摄影师 / 团队成员',
-          en: 'Expedition Photographer / Team Member'
+          zh: '团队随行摄影师',
+          en: 'Team Photographer'
         },
         summary: {
           zh: '在秘鲁特鲁希略担任随行摄影师，随队服务当地学校与社区活动，在多变户外及复杂环境中快速找机位、找光线，并参与现场协作。',
@@ -768,8 +768,8 @@
           en: 'Ottawa Youth Fellowship & Community Leadership'
         },
         role: {
-          zh: '社团负责人 / 活动与敬拜同工',
-          en: 'Fellowship Lead / Event & Worship Co-Worker'
+          zh: '部分策划负责人',
+          en: 'Lead Planner for Selected Events'
         },
         summary: {
           zh: '在渥太华参与青年社团及大型活动的组织协调与现场执行，统筹活动安排、团队沟通与成员互动，营造积极且具凝聚力的社群氛围。',
@@ -793,7 +793,7 @@
     const experiencesData = [
       {
         title: { zh: 'AIDIA 国际公益外展专案 - 秘鲁', en: 'AIDIA International Outreach Project - Peru' },
-        role: { zh: '随行摄影师 / 团队成员', en: 'Field Photographer / Team Member' },
+        role: { zh: '团队随行摄影师', en: 'Team Photographer' },
         period: '2025.05–06 & 2026.08–09',
         bullets: {
           zh: [
@@ -808,7 +808,7 @@
       },
       {
         title: { zh: 'INCA LINK 国际公益外展专案 - 秘鲁', en: 'INCA LINK International Outreach Project - Peru' },
-        role: { zh: '随行摄影师 / 团队成员', en: 'Expedition Photographer / Team Member' },
+        role: { zh: '团队随行摄影师', en: 'Team Photographer' },
         period: '2026.08',
         bullets: {
           zh: [
@@ -850,7 +850,7 @@
     const educationData = [
       {
         title: { zh: '亚岗昆学院（Algonquin College）', en: 'Algonquin College, Ottawa' },
-        degree: { zh: '交互媒体设计（大专）', en: 'Diploma in Interactive Media Design' },
+        degree: { zh: '交互媒体设计', en: 'Diploma in Interactive Media Design' },
         period: '2024.01 – 2025.12',
         desc: {
           zh: '主修数字媒体制作、动态图形设计、UI/UX 交互设计、视觉传达及前端网页开发，熟练运用 Figma、Adobe 套件、C4D、3ds Max 及 HTML/CSS/JS。',
@@ -859,7 +859,7 @@
       },
       {
         title: { zh: '四川电影电视学院', en: 'Sichuan Film and Television University' },
-        degree: { zh: '文化产业管理（本科）', en: "Bachelor's in Film Production: Cultural Industry Management" },
+        degree: { zh: '文化产业管理', en: "Bachelor's in Film Production: Cultural Industry Management" },
         period: '2018.09 – 2023.06',
         desc: {
           zh: '系统掌握影视前期策划、摄影构图与布光、剪辑叙事及文化与广告产业基础，具备独立执导纪录片《烈马》等创作实践经验。',
@@ -963,7 +963,7 @@
 
               <!-- Card Text Content -->
               <div class="p-6 space-y-2.5">
-                <div class="text-sm font-semibold text-azure">${role}</div>
+                <div class="text-sm font-semibold text-lvmh-gold">${role}</div>
                 <h3 class="font-serif text-xl font-semibold text-lvmh-navy group-hover:text-lvmh-navyHover transition">
                   ${title}
                 </h3>
@@ -994,7 +994,7 @@
             <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${exp.title[currentLang]}</h4>
             <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${exp.period}</span>
           </div>
-          <div class="text-sm font-semibold text-azure">${exp.role[currentLang]}</div>
+          <div class="text-sm font-semibold text-lvmh-gold">${exp.role[currentLang]}</div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-lvmh-muted leading-relaxed list-disc pl-4">
             ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
           </ul>
@@ -1008,8 +1008,8 @@
             <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${edu.title[currentLang]}</h4>
             <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${edu.period}</span>
           </div>
-          <div class="text-sm font-semibold text-azure">${edu.degree[currentLang]}</div>
-          <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>
+          <div class="text-sm font-semibold text-lvmh-gold">${edu.degree[currentLang]}</div>
+          ${edu.desc ? `<p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>` : ''}
         </div>
       `).join('');
     }

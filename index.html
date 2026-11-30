@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant" class="scroll-smooth theme-zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -102,6 +102,238 @@
       .hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
       .reel{animation:rise .9s .25s cubic-bezier(.22,1,.36,1) both}
     }
+  
+    /* ==================== ZH WARM ESPRESSO & CHAMPAGNE GOLD THEME ==================== */
+    html.theme-zh {
+      color-scheme: dark;
+    }
+    html.theme-zh body {
+      background-color: #0A0806;
+      color: #F7F0DE;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      font-weight: 400;
+      text-rendering: optimizeLegibility;
+    }
+    html.theme-zh ::selection {
+      background-color: #D6B26A;
+      color: #0A0806;
+    }
+    html.theme-zh ::-webkit-scrollbar-track {
+      background: #12100B;
+    }
+    html.theme-zh ::-webkit-scrollbar-thumb {
+      background: #4A3C22;
+      border-radius: 3px;
+    }
+    html.theme-zh ::-webkit-scrollbar-thumb:hover {
+      background: #D6B26A;
+    }
+    html.theme-zh :focus-visible {
+      outline: 2px solid #D6B26A;
+      outline-offset: 2px;
+    }
+    html.theme-zh header.glass-nav {
+      background: rgba(10, 8, 6, 0.94);
+      border-color: #5A4A2C;
+    }
+    html.theme-zh #mobile-menu {
+      background: #0A0806;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh .eyebrow {
+      color: #D6B26A;
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      text-transform: none;
+      letter-spacing: 0.14em;
+    }
+    html.theme-zh .eyebrow::before {
+      content: "";
+      width: 2rem;
+      height: 2px;
+      background: #D6B26A;
+    }
+    html.theme-zh section.hero {
+      background-color: #0A0806;
+    }
+    html.theme-zh section.hero::before {
+      opacity: 1;
+      background-image: linear-gradient(rgba(214,178,106,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(214,178,106,0.16) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(70% 85% at 82% 35%, #000, transparent 75%);
+      mask-image: radial-gradient(70% 85% at 82% 35%, #000, transparent 75%);
+    }
+    html.theme-zh section.hero::after {
+      right: -10%;
+      top: -18%;
+      width: 60vw;
+      height: 60vw;
+      max-width: 820px;
+      max-height: 820px;
+      background: radial-gradient(closest-side, rgba(214,178,106,0.16), transparent);
+    }
+    html.theme-zh .reel {
+      background-color: #1F1A11;
+      border-color: #5A4A2C;
+      box-shadow: 12px 12px 0 #1F180D, 12px 12px 0 1px #5A4723;
+    }
+    html.theme-zh .reel:hover {
+      border-color: #D6B26A;
+    }
+    html.theme-zh .cover-sheen {
+      background-image: radial-gradient(closest-side at 100% 0%, rgba(214,178,106,0.32), transparent 65%);
+    }
+    html.theme-zh #works {
+      background-color: #14100A;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh #portfolio-grid article {
+      background-color: #1F1A11;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh .card-hover:hover {
+      border-color: #D6B26A;
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+    }
+    html.theme-zh #about {
+      background-color: #0A0806;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh .timeline {
+      border-left: 2px solid #6B5733;
+    }
+    html.theme-zh .tl-item::before {
+      background: #0A0806;
+      border: 3px solid #D6B26A;
+    }
+    html.theme-zh #skills {
+      background-color: #080604;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh #skills::before {
+      background: radial-gradient(closest-side at 0% 0%, rgba(214,178,106,0.2), transparent 70%);
+    }
+    html.theme-zh .skill-card {
+      background: rgba(214,178,106,0.08);
+      border: 1px solid rgba(214,178,106,0.38);
+    }
+    html.theme-zh .skill-card:hover {
+      background: rgba(214,178,106,0.12);
+      border-color: #D6B26A;
+    }
+    html.theme-zh #skills-grid h3 {
+      color: #FBF4E2;
+    }
+    html.theme-zh #skills-grid p {
+      color: #D6CAB0;
+    }
+    html.theme-zh #skills-grid span {
+      background: rgba(214,178,106,0.08);
+      border-color: rgba(214,178,106,0.28);
+      color: #EEDFB6;
+    }
+    html.theme-zh footer#contact {
+      background-color: #0A0806;
+      border-color: #5A4A2C;
+    }
+    html.theme-zh footer#contact form {
+      background-color: #1F1A11;
+      border-top: 4px solid #D6B26A;
+      border-color: #5A4A2C;
+      border-top-color: #D6B26A;
+    }
+    html.theme-zh input,
+    html.theme-zh select,
+    html.theme-zh textarea {
+      background-color: #1F1A11 !important;
+      color: #F7F0DE !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh input::placeholder,
+    html.theme-zh textarea::placeholder {
+      color: #9A8E76 !important;
+      opacity: 1;
+    }
+    html.theme-zh input:focus,
+    html.theme-zh select:focus,
+    html.theme-zh textarea:focus {
+      border-color: #D6B26A !important;
+    }
+    html.theme-zh .zh-surface {
+      background-color: #17120C !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh .zh-card {
+      background-color: #1F1A11 !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh .zh-btn-gold {
+      background-color: #D6B26A !important;
+      color: #15110A !important;
+      border-color: #D6B26A !important;
+    }
+    html.theme-zh .zh-btn-gold:hover {
+      background-color: #DDBF80 !important;
+      color: #15110A !important;
+      border-color: #DDBF80 !important;
+    }
+    html.theme-zh .zh-btn-ghost {
+      background-color: #1F1A11 !important;
+      color: #F7F0DE !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh .zh-btn-ghost:hover {
+      border-color: #D6B26A !important;
+      color: #DDBF80 !important;
+    }
+    html.theme-zh .zh-title {
+      color: #FBF4E2 !important;
+    }
+    html.theme-zh .zh-body {
+      color: #F7F0DE !important;
+    }
+    html.theme-zh .zh-muted {
+      color: #D0C3A8 !important;
+    }
+    html.theme-zh .zh-gold {
+      color: #D6B26A !important;
+    }
+    html.theme-zh .zh-gold:hover {
+      color: #DDBF80 !important;
+    }
+    html.theme-zh .zh-border {
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh #project-modal > div,
+    html.theme-zh #showreel-modal > div,
+    html.theme-zh #resume-modal > div {
+      background-color: #1F1A11 !important;
+      border-color: #5A4A2C !important;
+      color: #F7F0DE !important;
+    }
+    html.theme-zh #project-modal .sticky,
+    html.theme-zh #showreel-modal .border-b,
+    html.theme-zh #resume-modal .border-b {
+      background-color: #17120C !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh #lightbox-modal > div {
+      background-color: #1F1A11 !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh #lightbox-modal .bg-\[\#09182D\] {
+      background-color: #17120C !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh #lightbox-modal .bg-\[\#060E1B\] {
+      background-color: #0A0806 !important;
+    }
+    html.theme-zh #toast-container > div {
+      background-color: #1F1A11 !important;
+      color: #FBF4E2 !important;
+      border: 1px solid #D6B26A !important;
+    }
+
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-lvmh-navy selection:text-white">
@@ -114,31 +346,31 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <!-- Brand Logo / Name -->
       <a href="#top" class="flex items-center gap-3.5 group">
-        <div class="w-9 h-9 bg-lvmh-navy text-white flex items-center justify-center font-serif text-lg font-semibold tracking-widest group-hover:bg-lvmh-navyHover transition">
+        <div class="zh-btn-gold w-9 h-9 bg-lvmh-navy text-white flex items-center justify-center font-serif text-lg font-semibold tracking-widest group-hover:bg-lvmh-navyHover transition">
           CF
         </div>
         <div class="flex flex-col">
-          <span class="text-sm sm:text-base font-serif font-bold tracking-[0.18em] text-lvmh-navy">CHUHONG FENG</span>
-          <span class="text-xs font-medium text-lvmh-muted tracking-[0.22em]">冯楚洪</span>
+          <span class="zh-title text-sm sm:text-base font-serif font-bold tracking-[0.18em] text-lvmh-navy">CHUHONG FENG</span>
+          <span class="zh-gold text-xs font-medium text-lvmh-muted tracking-[0.22em]">冯楚洪</span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.16em] font-semibold text-lvmh-muted">
-        <a href="#works" class="hover:text-lvmh-navy transition" data-i18n="nav_works">精选作品</a>
-        <a href="#about" class="hover:text-lvmh-navy transition" data-i18n="nav_about">关于与经历</a>
-        <a href="#skills" class="hover:text-lvmh-navy transition" data-i18n="nav_skills">专业技能</a>
-        <a href="#contact" class="hover:text-lvmh-navy transition" data-i18n="nav_contact">联络我</a>
+      <nav class="zh-muted hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.16em] font-semibold text-lvmh-muted">
+        <a href="#works" class="hover:text-lvmh-navy transition" class="zh-gold" data-i18n="nav_works">精选作品</a>
+        <a href="#about" class="hover:text-lvmh-navy transition" class="zh-gold" data-i18n="nav_about">关于与经历</a>
+        <a href="#skills" class="hover:text-lvmh-navy transition" class="zh-gold" data-i18n="nav_skills">专业技能</a>
+        <a href="#contact" class="hover:text-lvmh-navy transition" class="zh-gold" data-i18n="nav_contact">联络我</a>
       </nav>
 
       <!-- Right Controls: Language Switcher & Resume Action -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 border border-lvmh-border bg-white hover:border-lvmh-navy text-xs font-semibold tracking-wider text-lvmh-navy transition flex items-center gap-1.5" aria-label="Switch Language">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="zh-btn-ghost px-3 py-2 border border-lvmh-border bg-white hover:border-lvmh-navy text-xs font-semibold tracking-wider text-lvmh-navy transition flex items-center gap-1.5" aria-label="Switch Language">
           <i class="fa-solid fa-globe text-lvmh-navy"></i>
           <span id="lang-label">EN / 中</span>
         </button>
 
-        <button onclick="openResumeModal()" class="px-4 py-2 bg-lvmh-navy text-white hover:bg-lvmh-navyHover text-xs font-semibold tracking-wider uppercase transition flex items-center gap-1.5">
+        <button onclick="openResumeModal()" class="zh-btn-gold px-4 py-2 bg-lvmh-navy text-white hover:bg-lvmh-navyHover text-xs font-semibold tracking-wider uppercase transition flex items-center gap-1.5">
           <i class="fa-solid fa-file-arrow-down"></i>
           <span data-i18n="nav_resume">下载简历</span>
         </button>
@@ -164,43 +396,43 @@
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       <!-- Left Column: Positioning & Bio -->
       <div class="hero-copy lg:col-span-7 space-y-7">
-        <div class="inline-flex items-center gap-2.5 text-sm tracking-[0.12em] text-azure font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-lvmh-navy"></span>
+        <div class="zh-gold inline-flex items-center gap-2.5 text-sm tracking-[0.12em] text-azure font-semibold">
+          <span class="zh-btn-gold w-1.5 h-1.5 rounded-full bg-lvmh-navy"></span>
           <span data-i18n="hero_badge">视觉策划 · 媒体制作 · 专案营运</span>
         </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.15] text-lvmh-navy">
+        <h1 class="zh-title font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.15] text-lvmh-navy">
           <span data-i18n="hero_title_1">以影像叙事与全栈创意，</span><br />
-          <span class="text-lvmh-gold" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
+          <span class="zh-gold text-lvmh-gold" data-i18n="hero_title_2">驱动跨文化视觉与品牌落地</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-lvmh-muted leading-relaxed max-w-2xl font-normal" data-i18n="hero_bio">
+        <p class="zh-body text-base sm:text-lg text-lvmh-muted leading-relaxed max-w-2xl font-normal" data-i18n="hero_bio">
           兼具影视导演全流程实战（前期策划、实拍布光、剪辑调色与动态包装）与 UI/UX 交互网页开发背景。曾深入秘鲁偏远山区执行跨文化纪实拍摄，亦擅长将生成式 AI 工具融入内容创作与专案营运，实现从零到一的高效交付。
         </p>
 
         <!-- Key Highlights Strip -->
         <div class="grid grid-cols-3 gap-6 pt-4 max-w-xl">
-          <div class="pl-4 border-l-2 border-azure">
-            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">0→1</div>
-            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_1">独立影视与网页全案</div>
+          <div class="zh-border pl-4 border-l-2 border-azure">
+            <div class="zh-gold font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">0→1</div>
+            <div class="zh-muted text-xs text-lvmh-muted mt-1" data-i18n="stat_1">独立影视与网页全案</div>
           </div>
-          <div class="pl-4 border-l-2 border-azure">
-            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">3+</div>
-            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_2">跨国实地纪实与外展</div>
+          <div class="zh-border pl-4 border-l-2 border-azure">
+            <div class="zh-gold font-serif text-3xl sm:text-4xl font-bold text-lvmh-navy">3+</div>
+            <div class="zh-muted text-xs text-lvmh-muted mt-1" data-i18n="stat_2">跨国实地纪实与外展</div>
           </div>
-          <div class="pl-4 border-l-2 border-azure">
-            <div class="font-serif text-3xl sm:text-4xl font-bold text-lvmh-gold">中 / EN</div>
-            <div class="text-xs text-lvmh-muted mt-1" data-i18n="stat_3">双语提案与跨文化协作</div>
+          <div class="zh-border pl-4 border-l-2 border-azure">
+            <div class="zh-gold font-serif text-3xl sm:text-4xl font-bold text-lvmh-gold">中 / EN</div>
+            <div class="zh-muted text-xs text-lvmh-muted mt-1" data-i18n="stat_3">双语提案与跨文化协作</div>
           </div>
         </div>
 
         <!-- CTA Buttons -->
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#works" class="px-7 py-3.5 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
+          <a href="#works" class="zh-btn-gold px-7 py-3.5 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
             <i class="fa-solid fa-layer-group"></i>
             <span data-i18n="cta_works">浏览作品集</span>
           </a>
-          <a href="#contact" class="px-7 py-3.5 bg-white border border-lvmh-navy hover:bg-lvmh-surface text-lvmh-navy font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
+          <a href="#contact" class="zh-btn-ghost px-7 py-3.5 bg-white border border-lvmh-navy hover:bg-lvmh-surface text-lvmh-navy font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center gap-2.5">
             <i class="fa-regular fa-paper-plane"></i>
             <span data-i18n="cta_contact">联络合作</span>
           </a>
@@ -233,12 +465,12 @@
           </div>
 
           <!-- Card Footer Info -->
-          <div class="p-4 sm:p-5 bg-white border-t border-lvmh-border flex items-center justify-between">
+          <div class="zh-card p-4 sm:p-5 bg-white border-t border-lvmh-border flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-lvmh-navy" data-i18n="showreel_card_title">综合视觉与影像作品集 Showreel</h3>
-              <p class="text-xs text-lvmh-muted mt-0.5" data-i18n="showreel_card_desc">纪录片《烈马》 · 秘鲁人文纪实 · 街道视觉 · 社群营运</p>
+              <h3 class="zh-title text-sm font-bold text-lvmh-navy" data-i18n="showreel_card_title">综合视觉与影像作品集 Showreel</h3>
+              <p class="zh-muted text-xs text-lvmh-muted mt-0.5" data-i18n="showreel_card_desc">纪录片《烈马》 · 秘鲁人文纪实 · 街道视觉 · 社群营运</p>
             </div>
-            <span class="px-2.5 py-1 bg-lvmh-surface text-lvmh-navy text-xs font-mono font-semibold border border-lvmh-border">
+            <span class="zh-surface zh-gold px-2.5 py-1 bg-lvmh-surface text-lvmh-navy text-xs font-mono font-semibold border border-lvmh-border">
               HD REEL
             </span>
           </div>
@@ -254,8 +486,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <span class="eyebrow" data-i18n="works_eyebrow">SELECTED WORKS · 06</span>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="works_title">精选作品</h2>
-          <p class="text-sm sm:text-base text-lvmh-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
+          <h2 class="zh-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="works_title">精选作品</h2>
+          <p class="zh-muted text-sm sm:text-base text-lvmh-muted mt-2 max-w-2xl" data-i18n="works_subtitle">
             收录六个核心代表专案，点击任意卡片查看完整创作背景、执行过程与成果拆解。
           </p>
         </div>
@@ -273,13 +505,13 @@
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
         <span class="eyebrow" data-i18n="about_eyebrow">EXPERIENCE & EDUCATION</span>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="about_title">实践经历与教育背景</h2>
+        <h2 class="zh-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="about_title">实践经历与教育背景</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <!-- Left Column: Work & Cross-Cultural Project Experiences (7 cols) -->
         <div class="lg:col-span-7 space-y-6">
-          <h3 class="text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
+          <h3 class="zh-title zh-border text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
             <i class="fa-solid fa-briefcase text-lvmh-navy"></i>
             <span data-i18n="exp_heading">实习、跨文化专案与营运经历</span>
           </h3>
@@ -325,52 +557,52 @@
       <div class="lg:col-span-5 space-y-6">
         <div>
           <span class="eyebrow" data-i18n="contact_eyebrow">GET IN TOUCH</span>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="contact_title">期待与您的团队合作</h2>
-          <p class="text-sm sm:text-base text-lvmh-muted mt-3 leading-relaxed" data-i18n="contact_desc">
+          <h2 class="zh-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-lvmh-navy mt-3" data-i18n="contact_title">期待与您的团队合作</h2>
+          <p class="zh-muted text-sm sm:text-base text-lvmh-muted mt-3 leading-relaxed" data-i18n="contact_desc">
             欢迎洽谈视觉策划、广告与纪录片制作、品牌网页设计或专案营运相关职位与合作机会。支援中英双语沟通与远端/现场协作。
           </p>
         </div>
 
         <!-- Direct Contact Cards with Copy Buttons -->
         <div class="space-y-3">
-          <div class="p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
+          <div class="zh-surface p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-solid fa-phone"></i>
               </div>
               <div>
-                <div class="text-xs text-lvmh-muted" data-i18n="label_phone">电话 / Phone</div>
-                <div class="text-sm sm:text-base font-semibold text-lvmh-navy">17623162625</div>
+                <div class="zh-muted text-xs text-lvmh-muted" data-i18n="label_phone">电话 / Phone</div>
+                <div class="zh-body text-sm sm:text-base font-semibold text-lvmh-navy">17623162625</div>
               </div>
             </div>
-            <button onclick="copyText('17623162625', '电话号码')" class="px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
+            <button onclick="copyText('17623162625', '电话号码')" class="zh-btn-ghost px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
               <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">复制</span>
             </button>
           </div>
 
-          <div class="p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
+          <div class="zh-surface p-4 bg-lvmh-surface border border-lvmh-border flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-solid fa-envelope"></i>
               </div>
               <div>
-                <div class="text-xs text-lvmh-muted" data-i18n="label_email">信箱 / Email</div>
-                <div class="text-sm sm:text-base font-semibold text-lvmh-navy">Augfeng1@outlook.com</div>
+                <div class="zh-muted text-xs text-lvmh-muted" data-i18n="label_email">信箱 / Email</div>
+                <div class="zh-body text-sm sm:text-base font-semibold text-lvmh-navy">Augfeng1@outlook.com</div>
               </div>
             </div>
-            <button onclick="copyText('Augfeng1@outlook.com', '电子信箱')" class="px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
+            <button onclick="copyText('Augfeng1@outlook.com', '电子信箱')" class="zh-btn-ghost px-3 py-1.5 bg-white border border-lvmh-border hover:border-lvmh-navy text-xs font-medium text-lvmh-navy transition">
               <i class="fa-regular fa-copy mr-1"></i><span data-i18n="btn_copy">复制</span>
             </button>
           </div>
 
-          <a href="https://github.com/ChuhongFeng" target="_blank" rel="noopener noreferrer" class="p-4 bg-lvmh-surface border border-lvmh-border hover:border-lvmh-navy flex items-center justify-between transition group">
+          <a href="https://github.com/ChuhongFeng" target="_blank" rel="noopener noreferrer" class="zh-surface p-4 bg-lvmh-surface border border-lvmh-border hover:border-lvmh-navy flex items-center justify-between transition group">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-lvmh-navy text-white flex items-center justify-center">
                 <i class="fa-brands fa-github text-lg"></i>
               </div>
               <div>
-                <div class="text-xs text-lvmh-muted">GitHub / Portfolio Repo</div>
-                <div class="text-sm sm:text-base font-semibold text-lvmh-navy group-hover:underline">github.com/ChuhongFeng</div>
+                <div class="zh-muted text-xs text-lvmh-muted">GitHub / Portfolio Repo</div>
+                <div class="zh-body text-sm sm:text-base font-semibold text-lvmh-navy group-hover:underline">github.com/ChuhongFeng</div>
               </div>
             </div>
             <i class="fa-solid fa-arrow-up-right-from-square text-lvmh-muted group-hover:text-lvmh-navy text-sm"></i>
@@ -382,10 +614,10 @@
       <div class="lg:col-span-7">
         <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 bg-ice border-t-4 border-lvmh-navy space-y-5">
           <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
-          <h3 class="font-serif text-xl font-semibold text-lvmh-navy" data-i18n="form_title">发送合作或面试邀约讯息</h3>
+          <h3 class="zh-title font-serif text-xl font-semibold text-lvmh-navy" data-i18n="form_title">发送合作或面试邀约讯息</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_name">您的称呼 / 单位</label>
+              <label class="zh-muted block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_name">您的称呼 / 单位</label>
               <input type="text" required placeholder="例如：林小姐 / XX传媒" class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy" />
             </div>
             <div>
@@ -406,7 +638,7 @@
             <label class="block text-xs font-semibold uppercase tracking-wider text-lvmh-muted mb-1.5" data-i18n="form_msg">讯息内容</label>
             <textarea rows="4" required placeholder="请简述专案需求、拍摄档期或职位资讯..." class="w-full px-4 py-2.5 bg-white border border-lvmh-border text-sm text-lvmh-ink focus:outline-none focus:border-lvmh-navy"></textarea>
           </div>
-          <button type="submit" class="w-full sm:w-auto px-7 py-3 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs uppercase tracking-[0.14em] transition flex items-center justify-center gap-2">
+          <button type="submit" class="zh-btn-gold w-full sm:w-auto px-7 py-3 bg-lvmh-navy text-white hover:bg-lvmh-navyHover font-semibold text-xs uppercase tracking-[0.14em] transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-paper-plane"></i>
             <span data-i18n="form_submit">发送讯息</span>
           </button>
@@ -414,8 +646,8 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-lvmh-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lvmh-muted">
-      <p class="font-medium text-lvmh-navy">© 2026 CHUHONG FENG (冯楚洪). All Rights Reserved.</p>
+    <div class="zh-border zh-muted max-w-7xl mx-auto mt-16 pt-8 border-t border-lvmh-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lvmh-muted">
+      <p class="zh-gold font-medium text-lvmh-navy">© 2026 CHUHONG FENG (冯楚洪). All Rights Reserved.</p>
       
     </div>
   </footer>
@@ -916,243 +1148,243 @@
         icon: 'fa-compass-drafting',
         mediaSlotNote: '重庆、成都、上海与深圳四地街道视觉纪实',
         gallery: [
-          {'src': 'images/cnvisual/01.webp', 'caption': {'zh': '街道视觉纪实 #01', 'en': 'Street Visuals #01'}},
-          {'src': 'images/cnvisual/02.webp', 'caption': {'zh': '街道视觉纪实 #02', 'en': 'Street Visuals #02'}},
-          {'src': 'images/cnvisual/03.webp', 'caption': {'zh': '街道视觉纪实 #03', 'en': 'Street Visuals #03'}},
-          {'src': 'images/cnvisual/04.webp', 'caption': {'zh': '街道视觉纪实 #04', 'en': 'Street Visuals #04'}},
-          {'src': 'images/cnvisual/05.webp', 'caption': {'zh': '街道视觉纪实 #05', 'en': 'Street Visuals #05'}},
-          {'src': 'images/cnvisual/06.webp', 'caption': {'zh': '街道视觉纪实 #06', 'en': 'Street Visuals #06'}},
-          {'src': 'images/cnvisual/07.webp', 'caption': {'zh': '街道视觉纪实 #07', 'en': 'Street Visuals #07'}},
-          {'src': 'images/cnvisual/08.webp', 'caption': {'zh': '街道视觉纪实 #08', 'en': 'Street Visuals #08'}},
-          {'src': 'images/cnvisual/09.webp', 'caption': {'zh': '街道视觉纪实 #09', 'en': 'Street Visuals #09'}},
-          {'src': 'images/cnvisual/10.webp', 'caption': {'zh': '街道视觉纪实 #10', 'en': 'Street Visuals #10'}},
-          {'src': 'images/cnvisual/11.webp', 'caption': {'zh': '街道视觉纪实 #11', 'en': 'Street Visuals #11'}},
-          {'src': 'images/cnvisual/12.webp', 'caption': {'zh': '街道视觉纪实 #12', 'en': 'Street Visuals #12'}},
-          {'src': 'images/cnvisual/13.webp', 'caption': {'zh': '街道视觉纪实 #13', 'en': 'Street Visuals #13'}},
-          {'src': 'images/cnvisual/14.webp', 'caption': {'zh': '街道视觉纪实 #14', 'en': 'Street Visuals #14'}},
-          {'src': 'images/cnvisual/15.webp', 'caption': {'zh': '街道视觉纪实 #15', 'en': 'Street Visuals #15'}},
-          {'src': 'images/cnvisual/16.webp', 'caption': {'zh': '街道视觉纪实 #16', 'en': 'Street Visuals #16'}},
-          {'src': 'images/cnvisual/17.webp', 'caption': {'zh': '街道视觉纪实 #17', 'en': 'Street Visuals #17'}},
-          {'src': 'images/cnvisual/18.webp', 'caption': {'zh': '街道视觉纪实 #18', 'en': 'Street Visuals #18'}},
-          {'src': 'images/cnvisual/19.webp', 'caption': {'zh': '街道视觉纪实 #19', 'en': 'Street Visuals #19'}},
-          {'src': 'images/cnvisual/20.webp', 'caption': {'zh': '街道视觉纪实 #20', 'en': 'Street Visuals #20'}},
-          {'src': 'images/cnvisual/21.webp', 'caption': {'zh': '街道视觉纪实 #21', 'en': 'Street Visuals #21'}},
-          {'src': 'images/cnvisual/22.webp', 'caption': {'zh': '街道视觉纪实 #22', 'en': 'Street Visuals #22'}},
-          {'src': 'images/cnvisual/23.webp', 'caption': {'zh': '街道视觉纪实 #23', 'en': 'Street Visuals #23'}},
-          {'src': 'images/cnvisual/24.webp', 'caption': {'zh': '街道视觉纪实 #24', 'en': 'Street Visuals #24'}},
-          {'src': 'images/cnvisual/25.webp', 'caption': {'zh': '街道视觉纪实 #25', 'en': 'Street Visuals #25'}},
-          {'src': 'images/cnvisual/26.webp', 'caption': {'zh': '街道视觉纪实 #26', 'en': 'Street Visuals #26'}},
-          {'src': 'images/cnvisual/27.webp', 'caption': {'zh': '街道视觉纪实 #27', 'en': 'Street Visuals #27'}},
-          {'src': 'images/cnvisual/28.webp', 'caption': {'zh': '街道视觉纪实 #28', 'en': 'Street Visuals #28'}},
-          {'src': 'images/cnvisual/29.webp', 'caption': {'zh': '街道视觉纪实 #29', 'en': 'Street Visuals #29'}},
-          {'src': 'images/cnvisual/30.webp', 'caption': {'zh': '街道视觉纪实 #30', 'en': 'Street Visuals #30'}},
-          {'src': 'images/cnvisual/31.webp', 'caption': {'zh': '街道视觉纪实 #31', 'en': 'Street Visuals #31'}},
-          {'src': 'images/cnvisual/32.webp', 'caption': {'zh': '街道视觉纪实 #32', 'en': 'Street Visuals #32'}},
-          {'src': 'images/cnvisual/33.webp', 'caption': {'zh': '街道视觉纪实 #33', 'en': 'Street Visuals #33'}},
-          {'src': 'images/cnvisual/34.webp', 'caption': {'zh': '街道视觉纪实 #34', 'en': 'Street Visuals #34'}},
-          {'src': 'images/cnvisual/35.webp', 'caption': {'zh': '街道视觉纪实 #35', 'en': 'Street Visuals #35'}},
-          {'src': 'images/cnvisual/36.webp', 'caption': {'zh': '街道视觉纪实 #36', 'en': 'Street Visuals #36'}},
-          {'src': 'images/cnvisual/37.webp', 'caption': {'zh': '街道视觉纪实 #37', 'en': 'Street Visuals #37'}},
-          {'src': 'images/cnvisual/38.webp', 'caption': {'zh': '街道视觉纪实 #38', 'en': 'Street Visuals #38'}},
-          {'src': 'images/cnvisual/39.webp', 'caption': {'zh': '街道视觉纪实 #39', 'en': 'Street Visuals #39'}},
-          {'src': 'images/cnvisual/40.webp', 'caption': {'zh': '街道视觉纪实 #40', 'en': 'Street Visuals #40'}},
-          {'src': 'images/cnvisual/41.webp', 'caption': {'zh': '街道视觉纪实 #41', 'en': 'Street Visuals #41'}},
-          {'src': 'images/cnvisual/42.webp', 'caption': {'zh': '街道视觉纪实 #42', 'en': 'Street Visuals #42'}},
-          {'src': 'images/cnvisual/43.webp', 'caption': {'zh': '街道视觉纪实 #43', 'en': 'Street Visuals #43'}},
-          {'src': 'images/cnvisual/44.webp', 'caption': {'zh': '街道视觉纪实 #44', 'en': 'Street Visuals #44'}},
-          {'src': 'images/cnvisual/45.webp', 'caption': {'zh': '街道视觉纪实 #45', 'en': 'Street Visuals #45'}},
-          {'src': 'images/cnvisual/46.webp', 'caption': {'zh': '街道视觉纪实 #46', 'en': 'Street Visuals #46'}},
-          {'src': 'images/cnvisual/47.webp', 'caption': {'zh': '街道视觉纪实 #47', 'en': 'Street Visuals #47'}},
-          {'src': 'images/cnvisual/48.webp', 'caption': {'zh': '街道视觉纪实 #48', 'en': 'Street Visuals #48'}},
-          {'src': 'images/cnvisual/49.webp', 'caption': {'zh': '街道视觉纪实 #49', 'en': 'Street Visuals #49'}},
-          {'src': 'images/cnvisual/50.webp', 'caption': {'zh': '街道视觉纪实 #50', 'en': 'Street Visuals #50'}},
-          {'src': 'images/cnvisual/51.webp', 'caption': {'zh': '街道视觉纪实 #51', 'en': 'Street Visuals #51'}},
-          {'src': 'images/cnvisual/52.webp', 'caption': {'zh': '街道视觉纪实 #52', 'en': 'Street Visuals #52'}},
-          {'src': 'images/cnvisual/53.webp', 'caption': {'zh': '街道视觉纪实 #53', 'en': 'Street Visuals #53'}},
-          {'src': 'images/cnvisual/54.webp', 'caption': {'zh': '街道视觉纪实 #54', 'en': 'Street Visuals #54'}},
-          {'src': 'images/cnvisual/55.webp', 'caption': {'zh': '街道视觉纪实 #55', 'en': 'Street Visuals #55'}},
-          {'src': 'images/cnvisual/56.webp', 'caption': {'zh': '街道视觉纪实 #56', 'en': 'Street Visuals #56'}},
-          {'src': 'images/cnvisual/57.webp', 'caption': {'zh': '街道视觉纪实 #57', 'en': 'Street Visuals #57'}},
-          {'src': 'images/cnvisual/58.webp', 'caption': {'zh': '街道视觉纪实 #58', 'en': 'Street Visuals #58'}},
-          {'src': 'images/cnvisual/59.webp', 'caption': {'zh': '街道视觉纪实 #59', 'en': 'Street Visuals #59'}},
-          {'src': 'images/cnvisual/60.webp', 'caption': {'zh': '街道视觉纪实 #60', 'en': 'Street Visuals #60'}},
-          {'src': 'images/cnvisual/61.webp', 'caption': {'zh': '街道视觉纪实 #61', 'en': 'Street Visuals #61'}},
-          {'src': 'images/cnvisual/62.webp', 'caption': {'zh': '街道视觉纪实 #62', 'en': 'Street Visuals #62'}},
-          {'src': 'images/cnvisual/63.webp', 'caption': {'zh': '街道视觉纪实 #63', 'en': 'Street Visuals #63'}},
-          {'src': 'images/cnvisual/64.webp', 'caption': {'zh': '街道视觉纪实 #64', 'en': 'Street Visuals #64'}},
-          {'src': 'images/cnvisual/65.webp', 'caption': {'zh': '街道视觉纪实 #65', 'en': 'Street Visuals #65'}},
-          {'src': 'images/cnvisual/66.webp', 'caption': {'zh': '街道视觉纪实 #66', 'en': 'Street Visuals #66'}},
-          {'src': 'images/cnvisual/67.webp', 'caption': {'zh': '街道视觉纪实 #67', 'en': 'Street Visuals #67'}},
-          {'src': 'images/cnvisual/68.webp', 'caption': {'zh': '街道视觉纪实 #68', 'en': 'Street Visuals #68'}},
-          {'src': 'images/cnvisual/69.webp', 'caption': {'zh': '街道视觉纪实 #69', 'en': 'Street Visuals #69'}},
-          {'src': 'images/cnvisual/70.webp', 'caption': {'zh': '街道视觉纪实 #70', 'en': 'Street Visuals #70'}},
-          {'src': 'images/cnvisual/71.webp', 'caption': {'zh': '街道视觉纪实 #71', 'en': 'Street Visuals #71'}},
-          {'src': 'images/cnvisual/72.webp', 'caption': {'zh': '街道视觉纪实 #72', 'en': 'Street Visuals #72'}},
-          {'src': 'images/cnvisual/73.webp', 'caption': {'zh': '街道视觉纪实 #73', 'en': 'Street Visuals #73'}},
-          {'src': 'images/cnvisual/74.webp', 'caption': {'zh': '街道视觉纪实 #74', 'en': 'Street Visuals #74'}},
-          {'src': 'images/cnvisual/75.webp', 'caption': {'zh': '街道视觉纪实 #75', 'en': 'Street Visuals #75'}},
-          {'src': 'images/cnvisual/76.webp', 'caption': {'zh': '街道视觉纪实 #76', 'en': 'Street Visuals #76'}},
-          {'src': 'images/cnvisual/77.webp', 'caption': {'zh': '街道视觉纪实 #77', 'en': 'Street Visuals #77'}},
-          {'src': 'images/cnvisual/78.webp', 'caption': {'zh': '街道视觉纪实 #78', 'en': 'Street Visuals #78'}},
-          {'src': 'images/cnvisual/79.webp', 'caption': {'zh': '街道视觉纪实 #79', 'en': 'Street Visuals #79'}},
-          {'src': 'images/cnvisual/80.webp', 'caption': {'zh': '街道视觉纪实 #80', 'en': 'Street Visuals #80'}},
-          {'src': 'images/cnvisual/81.webp', 'caption': {'zh': '街道视觉纪实 #81', 'en': 'Street Visuals #81'}},
-          {'src': 'images/cnvisual/82.webp', 'caption': {'zh': '街道视觉纪实 #82', 'en': 'Street Visuals #82'}},
-          {'src': 'images/cnvisual/83.webp', 'caption': {'zh': '街道视觉纪实 #83', 'en': 'Street Visuals #83'}},
-          {'src': 'images/cnvisual/84.webp', 'caption': {'zh': '街道视觉纪实 #84', 'en': 'Street Visuals #84'}},
-          {'src': 'images/cnvisual/85.webp', 'caption': {'zh': '街道视觉纪实 #85', 'en': 'Street Visuals #85'}},
-          {'src': 'images/cnvisual/86.webp', 'caption': {'zh': '街道视觉纪实 #86', 'en': 'Street Visuals #86'}},
-          {'src': 'images/cnvisual/87.webp', 'caption': {'zh': '街道视觉纪实 #87', 'en': 'Street Visuals #87'}},
-          {'src': 'images/cnvisual/88.webp', 'caption': {'zh': '街道视觉纪实 #88', 'en': 'Street Visuals #88'}},
-          {'src': 'images/cnvisual/89.webp', 'caption': {'zh': '街道视觉纪实 #89', 'en': 'Street Visuals #89'}},
-          {'src': 'images/cnvisual/90.webp', 'caption': {'zh': '街道视觉纪实 #90', 'en': 'Street Visuals #90'}},
-          {'src': 'images/cnvisual/91.webp', 'caption': {'zh': '街道视觉纪实 #91', 'en': 'Street Visuals #91'}},
-          {'src': 'images/cnvisual/92.webp', 'caption': {'zh': '街道视觉纪实 #92', 'en': 'Street Visuals #92'}},
-          {'src': 'images/cnvisual/93.webp', 'caption': {'zh': '街道视觉纪实 #93', 'en': 'Street Visuals #93'}},
-          {'src': 'images/cnvisual/94.webp', 'caption': {'zh': '街道视觉纪实 #94', 'en': 'Street Visuals #94'}},
-          {'src': 'images/cnvisual/95.webp', 'caption': {'zh': '街道视觉纪实 #95', 'en': 'Street Visuals #95'}},
-          {'src': 'images/cnvisual/96.webp', 'caption': {'zh': '街道视觉纪实 #96', 'en': 'Street Visuals #96'}},
-          {'src': 'images/cnvisual/97.webp', 'caption': {'zh': '街道视觉纪实 #97', 'en': 'Street Visuals #97'}},
-          {'src': 'images/cnvisual/98.webp', 'caption': {'zh': '街道视觉纪实 #98', 'en': 'Street Visuals #98'}},
-          {'src': 'images/cnvisual/99.webp', 'caption': {'zh': '街道视觉纪实 #99', 'en': 'Street Visuals #99'}},
-          {'src': 'images/cnvisual/100.webp', 'caption': {'zh': '街道视觉纪实 #100', 'en': 'Street Visuals #100'}},
-          {'src': 'images/cnvisual/101.webp', 'caption': {'zh': '街道视觉纪实 #101', 'en': 'Street Visuals #101'}},
-          {'src': 'images/cnvisual/102.webp', 'caption': {'zh': '街道视觉纪实 #102', 'en': 'Street Visuals #102'}},
-          {'src': 'images/cnvisual/103.webp', 'caption': {'zh': '街道视觉纪实 #103', 'en': 'Street Visuals #103'}},
-          {'src': 'images/cnvisual/104.webp', 'caption': {'zh': '街道视觉纪实 #104', 'en': 'Street Visuals #104'}},
-          {'src': 'images/cnvisual/105.webp', 'caption': {'zh': '街道视觉纪实 #105', 'en': 'Street Visuals #105'}},
-          {'src': 'images/cnvisual/106.webp', 'caption': {'zh': '街道视觉纪实 #106', 'en': 'Street Visuals #106'}},
-          {'src': 'images/cnvisual/107.webp', 'caption': {'zh': '街道视觉纪实 #107', 'en': 'Street Visuals #107'}},
-          {'src': 'images/cnvisual/108.webp', 'caption': {'zh': '街道视觉纪实 #108', 'en': 'Street Visuals #108'}},
-          {'src': 'images/cnvisual/109.webp', 'caption': {'zh': '街道视觉纪实 #109', 'en': 'Street Visuals #109'}},
-          {'src': 'images/cnvisual/110.webp', 'caption': {'zh': '街道视觉纪实 #110', 'en': 'Street Visuals #110'}},
-          {'src': 'images/cnvisual/111.webp', 'caption': {'zh': '街道视觉纪实 #111', 'en': 'Street Visuals #111'}},
-          {'src': 'images/cnvisual/112.webp', 'caption': {'zh': '街道视觉纪实 #112', 'en': 'Street Visuals #112'}},
-          {'src': 'images/cnvisual/113.webp', 'caption': {'zh': '街道视觉纪实 #113', 'en': 'Street Visuals #113'}},
-          {'src': 'images/cnvisual/114.webp', 'caption': {'zh': '街道视觉纪实 #114', 'en': 'Street Visuals #114'}},
-          {'src': 'images/cnvisual/115.webp', 'caption': {'zh': '街道视觉纪实 #115', 'en': 'Street Visuals #115'}},
-          {'src': 'images/cnvisual/116.webp', 'caption': {'zh': '街道视觉纪实 #116', 'en': 'Street Visuals #116'}},
-          {'src': 'images/cnvisual/117.webp', 'caption': {'zh': '街道视觉纪实 #117', 'en': 'Street Visuals #117'}},
-          {'src': 'images/cnvisual/118.webp', 'caption': {'zh': '街道视觉纪实 #118', 'en': 'Street Visuals #118'}},
-          {'src': 'images/cnvisual/119.webp', 'caption': {'zh': '街道视觉纪实 #119', 'en': 'Street Visuals #119'}},
-          {'src': 'images/cnvisual/120.webp', 'caption': {'zh': '街道视觉纪实 #120', 'en': 'Street Visuals #120'}},
-          {'src': 'images/cnvisual/121.webp', 'caption': {'zh': '街道视觉纪实 #121', 'en': 'Street Visuals #121'}},
-          {'src': 'images/cnvisual/122.webp', 'caption': {'zh': '街道视觉纪实 #122', 'en': 'Street Visuals #122'}},
-          {'src': 'images/cnvisual/123.webp', 'caption': {'zh': '街道视觉纪实 #123', 'en': 'Street Visuals #123'}},
-          {'src': 'images/cnvisual/124.webp', 'caption': {'zh': '街道视觉纪实 #124', 'en': 'Street Visuals #124'}},
-          {'src': 'images/cnvisual/125.webp', 'caption': {'zh': '街道视觉纪实 #125', 'en': 'Street Visuals #125'}},
-          {'src': 'images/cnvisual/126.webp', 'caption': {'zh': '街道视觉纪实 #126', 'en': 'Street Visuals #126'}},
-          {'src': 'images/cnvisual/127.webp', 'caption': {'zh': '街道视觉纪实 #127', 'en': 'Street Visuals #127'}},
-          {'src': 'images/cnvisual/128.webp', 'caption': {'zh': '街道视觉纪实 #128', 'en': 'Street Visuals #128'}},
-          {'src': 'images/cnvisual/129.webp', 'caption': {'zh': '街道视觉纪实 #129', 'en': 'Street Visuals #129'}},
-          {'src': 'images/cnvisual/130.webp', 'caption': {'zh': '街道视觉纪实 #130', 'en': 'Street Visuals #130'}},
-          {'src': 'images/cnvisual/131.webp', 'caption': {'zh': '街道视觉纪实 #131', 'en': 'Street Visuals #131'}},
-          {'src': 'images/cnvisual/132.webp', 'caption': {'zh': '街道视觉纪实 #132', 'en': 'Street Visuals #132'}},
-          {'src': 'images/cnvisual/133.webp', 'caption': {'zh': '街道视觉纪实 #133', 'en': 'Street Visuals #133'}},
-          {'src': 'images/cnvisual/134.webp', 'caption': {'zh': '街道视觉纪实 #134', 'en': 'Street Visuals #134'}},
-          {'src': 'images/cnvisual/135.webp', 'caption': {'zh': '街道视觉纪实 #135', 'en': 'Street Visuals #135'}},
-          {'src': 'images/cnvisual/136.webp', 'caption': {'zh': '街道视觉纪实 #136', 'en': 'Street Visuals #136'}},
-          {'src': 'images/cnvisual/137.webp', 'caption': {'zh': '街道视觉纪实 #137', 'en': 'Street Visuals #137'}},
-          {'src': 'images/cnvisual/138.webp', 'caption': {'zh': '街道视觉纪实 #138', 'en': 'Street Visuals #138'}},
-          {'src': 'images/cnvisual/139.webp', 'caption': {'zh': '街道视觉纪实 #139', 'en': 'Street Visuals #139'}},
-          {'src': 'images/cnvisual/140.webp', 'caption': {'zh': '街道视觉纪实 #140', 'en': 'Street Visuals #140'}},
-          {'src': 'images/cnvisual/141.webp', 'caption': {'zh': '街道视觉纪实 #141', 'en': 'Street Visuals #141'}},
-          {'src': 'images/cnvisual/142.webp', 'caption': {'zh': '街道视觉纪实 #142', 'en': 'Street Visuals #142'}},
-          {'src': 'images/cnvisual/143.webp', 'caption': {'zh': '街道视觉纪实 #143', 'en': 'Street Visuals #143'}},
-          {'src': 'images/cnvisual/144.webp', 'caption': {'zh': '街道视觉纪实 #144', 'en': 'Street Visuals #144'}},
-          {'src': 'images/cnvisual/145.webp', 'caption': {'zh': '街道视觉纪实 #145', 'en': 'Street Visuals #145'}},
-          {'src': 'images/cnvisual/146.webp', 'caption': {'zh': '街道视觉纪实 #146', 'en': 'Street Visuals #146'}},
-          {'src': 'images/cnvisual/147.webp', 'caption': {'zh': '街道视觉纪实 #147', 'en': 'Street Visuals #147'}},
-          {'src': 'images/cnvisual/148.webp', 'caption': {'zh': '街道视觉纪实 #148', 'en': 'Street Visuals #148'}},
-          {'src': 'images/cnvisual/149.webp', 'caption': {'zh': '街道视觉纪实 #149', 'en': 'Street Visuals #149'}},
-          {'src': 'images/cnvisual/150.webp', 'caption': {'zh': '街道视觉纪实 #150', 'en': 'Street Visuals #150'}},
-          {'src': 'images/cnvisual/151.webp', 'caption': {'zh': '街道视觉纪实 #151', 'en': 'Street Visuals #151'}},
-          {'src': 'images/cnvisual/152.webp', 'caption': {'zh': '街道视觉纪实 #152', 'en': 'Street Visuals #152'}},
-          {'src': 'images/cnvisual/153.webp', 'caption': {'zh': '街道视觉纪实 #153', 'en': 'Street Visuals #153'}},
-          {'src': 'images/cnvisual/154.webp', 'caption': {'zh': '街道视觉纪实 #154', 'en': 'Street Visuals #154'}},
-          {'src': 'images/cnvisual/155.webp', 'caption': {'zh': '街道视觉纪实 #155', 'en': 'Street Visuals #155'}},
-          {'src': 'images/cnvisual/156.webp', 'caption': {'zh': '街道视觉纪实 #156', 'en': 'Street Visuals #156'}},
-          {'src': 'images/cnvisual/157.webp', 'caption': {'zh': '街道视觉纪实 #157', 'en': 'Street Visuals #157'}},
-          {'src': 'images/cnvisual/158.webp', 'caption': {'zh': '街道视觉纪实 #158', 'en': 'Street Visuals #158'}},
-          {'src': 'images/cnvisual/159.webp', 'caption': {'zh': '街道视觉纪实 #159', 'en': 'Street Visuals #159'}},
-          {'src': 'images/cnvisual/160.webp', 'caption': {'zh': '街道视觉纪实 #160', 'en': 'Street Visuals #160'}},
-          {'src': 'images/cnvisual/161.webp', 'caption': {'zh': '街道视觉纪实 #161', 'en': 'Street Visuals #161'}},
-          {'src': 'images/cnvisual/162.webp', 'caption': {'zh': '街道视觉纪实 #162', 'en': 'Street Visuals #162'}},
-          {'src': 'images/cnvisual/163.webp', 'caption': {'zh': '街道视觉纪实 #163', 'en': 'Street Visuals #163'}},
-          {'src': 'images/cnvisual/164.webp', 'caption': {'zh': '街道视觉纪实 #164', 'en': 'Street Visuals #164'}},
-          {'src': 'images/cnvisual/165.webp', 'caption': {'zh': '街道视觉纪实 #165', 'en': 'Street Visuals #165'}},
-          {'src': 'images/cnvisual/166.webp', 'caption': {'zh': '街道视觉纪实 #166', 'en': 'Street Visuals #166'}},
-          {'src': 'images/cnvisual/167.webp', 'caption': {'zh': '街道视觉纪实 #167', 'en': 'Street Visuals #167'}},
-          {'src': 'images/cnvisual/168.webp', 'caption': {'zh': '街道视觉纪实 #168', 'en': 'Street Visuals #168'}},
-          {'src': 'images/cnvisual/169.webp', 'caption': {'zh': '街道视觉纪实 #169', 'en': 'Street Visuals #169'}},
-          {'src': 'images/cnvisual/170.webp', 'caption': {'zh': '街道视觉纪实 #170', 'en': 'Street Visuals #170'}},
-          {'src': 'images/cnvisual/171.webp', 'caption': {'zh': '街道视觉纪实 #171', 'en': 'Street Visuals #171'}},
-          {'src': 'images/cnvisual/172.webp', 'caption': {'zh': '街道视觉纪实 #172', 'en': 'Street Visuals #172'}},
-          {'src': 'images/cnvisual/173.webp', 'caption': {'zh': '街道视觉纪实 #173', 'en': 'Street Visuals #173'}},
-          {'src': 'images/cnvisual/174.webp', 'caption': {'zh': '街道视觉纪实 #174', 'en': 'Street Visuals #174'}},
-          {'src': 'images/cnvisual/175.webp', 'caption': {'zh': '街道视觉纪实 #175', 'en': 'Street Visuals #175'}},
-          {'src': 'images/cnvisual/176.webp', 'caption': {'zh': '街道视觉纪实 #176', 'en': 'Street Visuals #176'}},
-          {'src': 'images/cnvisual/177.webp', 'caption': {'zh': '街道视觉纪实 #177', 'en': 'Street Visuals #177'}},
-          {'src': 'images/cnvisual/178.webp', 'caption': {'zh': '街道视觉纪实 #178', 'en': 'Street Visuals #178'}},
-          {'src': 'images/cnvisual/179.webp', 'caption': {'zh': '街道视觉纪实 #179', 'en': 'Street Visuals #179'}},
-          {'src': 'images/cnvisual/180.webp', 'caption': {'zh': '街道视觉纪实 #180', 'en': 'Street Visuals #180'}},
-          {'src': 'images/cnvisual/181.webp', 'caption': {'zh': '街道视觉纪实 #181', 'en': 'Street Visuals #181'}},
-          {'src': 'images/cnvisual/182.webp', 'caption': {'zh': '街道视觉纪实 #182', 'en': 'Street Visuals #182'}},
-          {'src': 'images/cnvisual/183.webp', 'caption': {'zh': '街道视觉纪实 #183', 'en': 'Street Visuals #183'}},
-          {'src': 'images/cnvisual/184.webp', 'caption': {'zh': '街道视觉纪实 #184', 'en': 'Street Visuals #184'}},
-          {'src': 'images/cnvisual/185.webp', 'caption': {'zh': '街道视觉纪实 #185', 'en': 'Street Visuals #185'}},
-          {'src': 'images/cnvisual/186.webp', 'caption': {'zh': '街道视觉纪实 #186', 'en': 'Street Visuals #186'}},
-          {'src': 'images/cnvisual/187.webp', 'caption': {'zh': '街道视觉纪实 #187', 'en': 'Street Visuals #187'}},
-          {'src': 'images/cnvisual/188.webp', 'caption': {'zh': '街道视觉纪实 #188', 'en': 'Street Visuals #188'}},
-          {'src': 'images/cnvisual/189.webp', 'caption': {'zh': '街道视觉纪实 #189', 'en': 'Street Visuals #189'}},
-          {'src': 'images/cnvisual/190.webp', 'caption': {'zh': '街道视觉纪实 #190', 'en': 'Street Visuals #190'}},
-          {'src': 'images/cnvisual/191.webp', 'caption': {'zh': '街道视觉纪实 #191', 'en': 'Street Visuals #191'}},
-          {'src': 'images/cnvisual/192.webp', 'caption': {'zh': '街道视觉纪实 #192', 'en': 'Street Visuals #192'}},
-          {'src': 'images/cnvisual/193.webp', 'caption': {'zh': '街道视觉纪实 #193', 'en': 'Street Visuals #193'}},
-          {'src': 'images/cnvisual/194.webp', 'caption': {'zh': '街道视觉纪实 #194', 'en': 'Street Visuals #194'}},
-          {'src': 'images/cnvisual/195.webp', 'caption': {'zh': '街道视觉纪实 #195', 'en': 'Street Visuals #195'}},
-          {'src': 'images/cnvisual/196.webp', 'caption': {'zh': '街道视觉纪实 #196', 'en': 'Street Visuals #196'}},
-          {'src': 'images/cnvisual/197.webp', 'caption': {'zh': '街道视觉纪实 #197', 'en': 'Street Visuals #197'}},
-          {'src': 'images/cnvisual/198.webp', 'caption': {'zh': '街道视觉纪实 #198', 'en': 'Street Visuals #198'}},
-          {'src': 'images/cnvisual/199.webp', 'caption': {'zh': '街道视觉纪实 #199', 'en': 'Street Visuals #199'}},
-          {'src': 'images/cnvisual/200.webp', 'caption': {'zh': '街道视觉纪实 #200', 'en': 'Street Visuals #200'}},
-          {'src': 'images/cnvisual/201.webp', 'caption': {'zh': '街道视觉纪实 #201', 'en': 'Street Visuals #201'}},
-          {'src': 'images/cnvisual/202.webp', 'caption': {'zh': '街道视觉纪实 #202', 'en': 'Street Visuals #202'}},
-          {'src': 'images/cnvisual/203.webp', 'caption': {'zh': '街道视觉纪实 #203', 'en': 'Street Visuals #203'}},
-          {'src': 'images/cnvisual/204.webp', 'caption': {'zh': '街道视觉纪实 #204', 'en': 'Street Visuals #204'}},
-          {'src': 'images/cnvisual/205.webp', 'caption': {'zh': '街道视觉纪实 #205', 'en': 'Street Visuals #205'}},
-          {'src': 'images/cnvisual/206.webp', 'caption': {'zh': '街道视觉纪实 #206', 'en': 'Street Visuals #206'}},
-          {'src': 'images/cnvisual/207.webp', 'caption': {'zh': '街道视觉纪实 #207', 'en': 'Street Visuals #207'}},
-          {'src': 'images/cnvisual/208.webp', 'caption': {'zh': '街道视觉纪实 #208', 'en': 'Street Visuals #208'}},
-          {'src': 'images/cnvisual/209.webp', 'caption': {'zh': '街道视觉纪实 #209', 'en': 'Street Visuals #209'}},
-          {'src': 'images/cnvisual/210.webp', 'caption': {'zh': '街道视觉纪实 #210', 'en': 'Street Visuals #210'}},
-          {'src': 'images/cnvisual/211.webp', 'caption': {'zh': '街道视觉纪实 #211', 'en': 'Street Visuals #211'}},
-          {'src': 'images/cnvisual/212.webp', 'caption': {'zh': '街道视觉纪实 #212', 'en': 'Street Visuals #212'}},
-          {'src': 'images/cnvisual/213.webp', 'caption': {'zh': '街道视觉纪实 #213', 'en': 'Street Visuals #213'}},
-          {'src': 'images/cnvisual/214.webp', 'caption': {'zh': '街道视觉纪实 #214', 'en': 'Street Visuals #214'}},
-          {'src': 'images/cnvisual/215.webp', 'caption': {'zh': '街道视觉纪实 #215', 'en': 'Street Visuals #215'}},
-          {'src': 'images/cnvisual/216.webp', 'caption': {'zh': '街道视觉纪实 #216', 'en': 'Street Visuals #216'}},
-          {'src': 'images/cnvisual/217.webp', 'caption': {'zh': '街道视觉纪实 #217', 'en': 'Street Visuals #217'}},
-          {'src': 'images/cnvisual/218.webp', 'caption': {'zh': '街道视觉纪实 #218', 'en': 'Street Visuals #218'}},
-          {'src': 'images/cnvisual/219.webp', 'caption': {'zh': '街道视觉纪实 #219', 'en': 'Street Visuals #219'}},
-          {'src': 'images/cnvisual/220.webp', 'caption': {'zh': '街道视觉纪实 #220', 'en': 'Street Visuals #220'}},
-          {'src': 'images/cnvisual/221.webp', 'caption': {'zh': '街道视觉纪实 #221', 'en': 'Street Visuals #221'}},
-          {'src': 'images/cnvisual/222.webp', 'caption': {'zh': '街道视觉纪实 #222', 'en': 'Street Visuals #222'}},
-          {'src': 'images/cnvisual/223.webp', 'caption': {'zh': '街道视觉纪实 #223', 'en': 'Street Visuals #223'}},
-          {'src': 'images/cnvisual/224.webp', 'caption': {'zh': '街道视觉纪实 #224', 'en': 'Street Visuals #224'}},
-          {'src': 'images/cnvisual/225.webp', 'caption': {'zh': '街道视觉纪实 #225', 'en': 'Street Visuals #225'}},
-          {'src': 'images/cnvisual/226.webp', 'caption': {'zh': '街道视觉纪实 #226', 'en': 'Street Visuals #226'}},
-          {'src': 'images/cnvisual/227.webp', 'caption': {'zh': '街道视觉纪实 #227', 'en': 'Street Visuals #227'}},
-          {'src': 'images/cnvisual/228.webp', 'caption': {'zh': '街道视觉纪实 #228', 'en': 'Street Visuals #228'}},
-          {'src': 'images/cnvisual/229.webp', 'caption': {'zh': '街道视觉纪实 #229', 'en': 'Street Visuals #229'}},
-          {'src': 'images/cnvisual/230.webp', 'caption': {'zh': '街道视觉纪实 #230', 'en': 'Street Visuals #230'}},
-          {'src': 'images/cnvisual/231.webp', 'caption': {'zh': '街道视觉纪实 #231', 'en': 'Street Visuals #231'}},
-          {'src': 'images/cnvisual/232.webp', 'caption': {'zh': '街道视觉纪实 #232', 'en': 'Street Visuals #232'}},
-          {'src': 'images/cnvisual/233.webp', 'caption': {'zh': '街道视觉纪实 #233', 'en': 'Street Visuals #233'}},
-          {'src': 'images/cnvisual/234.webp', 'caption': {'zh': '街道视觉纪实 #234', 'en': 'Street Visuals #234'}},
-          {'src': 'images/cnvisual/235.webp', 'caption': {'zh': '街道视觉纪实 #235', 'en': 'Street Visuals #235'}},
-          {'src': 'images/cnvisual/236.webp', 'caption': {'zh': '街道视觉纪实 #236', 'en': 'Street Visuals #236'}},
-          {'src': 'images/cnvisual/237.webp', 'caption': {'zh': '街道视觉纪实 #237', 'en': 'Street Visuals #237'}}
+          {'src': 'images/cnvisual/01.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #01（黑白）', 'en': 'Street Visuals #01 (B&W)'}},
+          {'src': 'images/cnvisual/02.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #02（黑白）', 'en': 'Street Visuals #02 (B&W)'}},
+          {'src': 'images/cnvisual/03.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #03（黑白）', 'en': 'Street Visuals #03 (B&W)'}},
+          {'src': 'images/cnvisual/04.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #04（黑白）', 'en': 'Street Visuals #04 (B&W)'}},
+          {'src': 'images/cnvisual/05.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #05（黑白）', 'en': 'Street Visuals #05 (B&W)'}},
+          {'src': 'images/cnvisual/06.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #06（黑白）', 'en': 'Street Visuals #06 (B&W)'}},
+          {'src': 'images/cnvisual/07.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #07（黑白）', 'en': 'Street Visuals #07 (B&W)'}},
+          {'src': 'images/cnvisual/08.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #08（黑白）', 'en': 'Street Visuals #08 (B&W)'}},
+          {'src': 'images/cnvisual/09.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #09（黑白）', 'en': 'Street Visuals #09 (B&W)'}},
+          {'src': 'images/cnvisual/10.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #10（黑白）', 'en': 'Street Visuals #10 (B&W)'}},
+          {'src': 'images/cnvisual/11.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #11（黑白）', 'en': 'Street Visuals #11 (B&W)'}},
+          {'src': 'images/cnvisual/12.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #12（黑白）', 'en': 'Street Visuals #12 (B&W)'}},
+          {'src': 'images/cnvisual/13.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #13（黑白）', 'en': 'Street Visuals #13 (B&W)'}},
+          {'src': 'images/cnvisual/14.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #14（黑白）', 'en': 'Street Visuals #14 (B&W)'}},
+          {'src': 'images/cnvisual/15.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #15（黑白）', 'en': 'Street Visuals #15 (B&W)'}},
+          {'src': 'images/cnvisual/16.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #16（黑白）', 'en': 'Street Visuals #16 (B&W)'}},
+          {'src': 'images/cnvisual/17.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #17（黑白）', 'en': 'Street Visuals #17 (B&W)'}},
+          {'src': 'images/cnvisual/18.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #18（黑白）', 'en': 'Street Visuals #18 (B&W)'}},
+          {'src': 'images/cnvisual/19.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #19（黑白）', 'en': 'Street Visuals #19 (B&W)'}},
+          {'src': 'images/cnvisual/20.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #20（黑白）', 'en': 'Street Visuals #20 (B&W)'}},
+          {'src': 'images/cnvisual/21.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #21（黑白）', 'en': 'Street Visuals #21 (B&W)'}},
+          {'src': 'images/cnvisual/22.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #22（黑白）', 'en': 'Street Visuals #22 (B&W)'}},
+          {'src': 'images/cnvisual/23.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #23（黑白）', 'en': 'Street Visuals #23 (B&W)'}},
+          {'src': 'images/cnvisual/24.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #24（黑白）', 'en': 'Street Visuals #24 (B&W)'}},
+          {'src': 'images/cnvisual/25.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #25（黑白）', 'en': 'Street Visuals #25 (B&W)'}},
+          {'src': 'images/cnvisual/26.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #26（黑白）', 'en': 'Street Visuals #26 (B&W)'}},
+          {'src': 'images/cnvisual/27.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #27（黑白）', 'en': 'Street Visuals #27 (B&W)'}},
+          {'src': 'images/cnvisual/28.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #28（黑白）', 'en': 'Street Visuals #28 (B&W)'}},
+          {'src': 'images/cnvisual/29.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #29（黑白）', 'en': 'Street Visuals #29 (B&W)'}},
+          {'src': 'images/cnvisual/30.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #30（黑白）', 'en': 'Street Visuals #30 (B&W)'}},
+          {'src': 'images/cnvisual/31.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #31（黑白）', 'en': 'Street Visuals #31 (B&W)'}},
+          {'src': 'images/cnvisual/32.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #32（黑白）', 'en': 'Street Visuals #32 (B&W)'}},
+          {'src': 'images/cnvisual/33.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #33（黑白）', 'en': 'Street Visuals #33 (B&W)'}},
+          {'src': 'images/cnvisual/34.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #34（黑白）', 'en': 'Street Visuals #34 (B&W)'}},
+          {'src': 'images/cnvisual/35.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #35（黑白）', 'en': 'Street Visuals #35 (B&W)'}},
+          {'src': 'images/cnvisual/36.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #36（黑白）', 'en': 'Street Visuals #36 (B&W)'}},
+          {'src': 'images/cnvisual/37.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #37（黑白）', 'en': 'Street Visuals #37 (B&W)'}},
+          {'src': 'images/cnvisual/38.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #38（黑白）', 'en': 'Street Visuals #38 (B&W)'}},
+          {'src': 'images/cnvisual/39.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #39（黑白）', 'en': 'Street Visuals #39 (B&W)'}},
+          {'src': 'images/cnvisual/40.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #40（黑白）', 'en': 'Street Visuals #40 (B&W)'}},
+          {'src': 'images/cnvisual/41.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #41（黑白）', 'en': 'Street Visuals #41 (B&W)'}},
+          {'src': 'images/cnvisual/42.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #42（黑白）', 'en': 'Street Visuals #42 (B&W)'}},
+          {'src': 'images/cnvisual/43.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #43（黑白）', 'en': 'Street Visuals #43 (B&W)'}},
+          {'src': 'images/cnvisual/44.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #44（黑白）', 'en': 'Street Visuals #44 (B&W)'}},
+          {'src': 'images/cnvisual/45.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #45（黑白）', 'en': 'Street Visuals #45 (B&W)'}},
+          {'src': 'images/cnvisual/46.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #46（黑白）', 'en': 'Street Visuals #46 (B&W)'}},
+          {'src': 'images/cnvisual/47.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #47（黑白）', 'en': 'Street Visuals #47 (B&W)'}},
+          {'src': 'images/cnvisual/48.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #48（黑白）', 'en': 'Street Visuals #48 (B&W)'}},
+          {'src': 'images/cnvisual/49.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #49（黑白）', 'en': 'Street Visuals #49 (B&W)'}},
+          {'src': 'images/cnvisual/50.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #50（黑白）', 'en': 'Street Visuals #50 (B&W)'}},
+          {'src': 'images/cnvisual/51.webp', 'mode': 'bw', 'caption': {'zh': '街道视觉纪实 #51（黑白）', 'en': 'Street Visuals #51 (B&W)'}},
+          {'src': 'images/cnvisual/52.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #52（彩色）', 'en': 'Street Visuals #52 (Color)'}},
+          {'src': 'images/cnvisual/53.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #53（彩色）', 'en': 'Street Visuals #53 (Color)'}},
+          {'src': 'images/cnvisual/54.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #54（彩色）', 'en': 'Street Visuals #54 (Color)'}},
+          {'src': 'images/cnvisual/55.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #55（彩色）', 'en': 'Street Visuals #55 (Color)'}},
+          {'src': 'images/cnvisual/56.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #56（彩色）', 'en': 'Street Visuals #56 (Color)'}},
+          {'src': 'images/cnvisual/57.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #57（彩色）', 'en': 'Street Visuals #57 (Color)'}},
+          {'src': 'images/cnvisual/58.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #58（彩色）', 'en': 'Street Visuals #58 (Color)'}},
+          {'src': 'images/cnvisual/59.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #59（彩色）', 'en': 'Street Visuals #59 (Color)'}},
+          {'src': 'images/cnvisual/60.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #60（彩色）', 'en': 'Street Visuals #60 (Color)'}},
+          {'src': 'images/cnvisual/61.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #61（彩色）', 'en': 'Street Visuals #61 (Color)'}},
+          {'src': 'images/cnvisual/62.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #62（彩色）', 'en': 'Street Visuals #62 (Color)'}},
+          {'src': 'images/cnvisual/63.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #63（彩色）', 'en': 'Street Visuals #63 (Color)'}},
+          {'src': 'images/cnvisual/64.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #64（彩色）', 'en': 'Street Visuals #64 (Color)'}},
+          {'src': 'images/cnvisual/65.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #65（彩色）', 'en': 'Street Visuals #65 (Color)'}},
+          {'src': 'images/cnvisual/66.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #66（彩色）', 'en': 'Street Visuals #66 (Color)'}},
+          {'src': 'images/cnvisual/67.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #67（彩色）', 'en': 'Street Visuals #67 (Color)'}},
+          {'src': 'images/cnvisual/68.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #68（彩色）', 'en': 'Street Visuals #68 (Color)'}},
+          {'src': 'images/cnvisual/69.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #69（彩色）', 'en': 'Street Visuals #69 (Color)'}},
+          {'src': 'images/cnvisual/70.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #70（彩色）', 'en': 'Street Visuals #70 (Color)'}},
+          {'src': 'images/cnvisual/71.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #71（彩色）', 'en': 'Street Visuals #71 (Color)'}},
+          {'src': 'images/cnvisual/72.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #72（彩色）', 'en': 'Street Visuals #72 (Color)'}},
+          {'src': 'images/cnvisual/73.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #73（彩色）', 'en': 'Street Visuals #73 (Color)'}},
+          {'src': 'images/cnvisual/74.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #74（彩色）', 'en': 'Street Visuals #74 (Color)'}},
+          {'src': 'images/cnvisual/75.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #75（彩色）', 'en': 'Street Visuals #75 (Color)'}},
+          {'src': 'images/cnvisual/76.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #76（彩色）', 'en': 'Street Visuals #76 (Color)'}},
+          {'src': 'images/cnvisual/77.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #77（彩色）', 'en': 'Street Visuals #77 (Color)'}},
+          {'src': 'images/cnvisual/78.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #78（彩色）', 'en': 'Street Visuals #78 (Color)'}},
+          {'src': 'images/cnvisual/79.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #79（彩色）', 'en': 'Street Visuals #79 (Color)'}},
+          {'src': 'images/cnvisual/80.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #80（彩色）', 'en': 'Street Visuals #80 (Color)'}},
+          {'src': 'images/cnvisual/81.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #81（彩色）', 'en': 'Street Visuals #81 (Color)'}},
+          {'src': 'images/cnvisual/82.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #82（彩色）', 'en': 'Street Visuals #82 (Color)'}},
+          {'src': 'images/cnvisual/83.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #83（彩色）', 'en': 'Street Visuals #83 (Color)'}},
+          {'src': 'images/cnvisual/84.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #84（彩色）', 'en': 'Street Visuals #84 (Color)'}},
+          {'src': 'images/cnvisual/85.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #85（彩色）', 'en': 'Street Visuals #85 (Color)'}},
+          {'src': 'images/cnvisual/86.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #86（彩色）', 'en': 'Street Visuals #86 (Color)'}},
+          {'src': 'images/cnvisual/87.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #87（彩色）', 'en': 'Street Visuals #87 (Color)'}},
+          {'src': 'images/cnvisual/88.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #88（彩色）', 'en': 'Street Visuals #88 (Color)'}},
+          {'src': 'images/cnvisual/89.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #89（彩色）', 'en': 'Street Visuals #89 (Color)'}},
+          {'src': 'images/cnvisual/90.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #90（彩色）', 'en': 'Street Visuals #90 (Color)'}},
+          {'src': 'images/cnvisual/91.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #91（彩色）', 'en': 'Street Visuals #91 (Color)'}},
+          {'src': 'images/cnvisual/92.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #92（彩色）', 'en': 'Street Visuals #92 (Color)'}},
+          {'src': 'images/cnvisual/93.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #93（彩色）', 'en': 'Street Visuals #93 (Color)'}},
+          {'src': 'images/cnvisual/94.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #94（彩色）', 'en': 'Street Visuals #94 (Color)'}},
+          {'src': 'images/cnvisual/95.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #95（彩色）', 'en': 'Street Visuals #95 (Color)'}},
+          {'src': 'images/cnvisual/96.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #96（彩色）', 'en': 'Street Visuals #96 (Color)'}},
+          {'src': 'images/cnvisual/97.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #97（彩色）', 'en': 'Street Visuals #97 (Color)'}},
+          {'src': 'images/cnvisual/98.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #98（彩色）', 'en': 'Street Visuals #98 (Color)'}},
+          {'src': 'images/cnvisual/99.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #99（彩色）', 'en': 'Street Visuals #99 (Color)'}},
+          {'src': 'images/cnvisual/100.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #100（彩色）', 'en': 'Street Visuals #100 (Color)'}},
+          {'src': 'images/cnvisual/101.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #101（彩色）', 'en': 'Street Visuals #101 (Color)'}},
+          {'src': 'images/cnvisual/102.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #102（彩色）', 'en': 'Street Visuals #102 (Color)'}},
+          {'src': 'images/cnvisual/103.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #103（彩色）', 'en': 'Street Visuals #103 (Color)'}},
+          {'src': 'images/cnvisual/104.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #104（彩色）', 'en': 'Street Visuals #104 (Color)'}},
+          {'src': 'images/cnvisual/105.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #105（彩色）', 'en': 'Street Visuals #105 (Color)'}},
+          {'src': 'images/cnvisual/106.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #106（彩色）', 'en': 'Street Visuals #106 (Color)'}},
+          {'src': 'images/cnvisual/107.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #107（彩色）', 'en': 'Street Visuals #107 (Color)'}},
+          {'src': 'images/cnvisual/108.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #108（彩色）', 'en': 'Street Visuals #108 (Color)'}},
+          {'src': 'images/cnvisual/109.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #109（彩色）', 'en': 'Street Visuals #109 (Color)'}},
+          {'src': 'images/cnvisual/110.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #110（彩色）', 'en': 'Street Visuals #110 (Color)'}},
+          {'src': 'images/cnvisual/111.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #111（彩色）', 'en': 'Street Visuals #111 (Color)'}},
+          {'src': 'images/cnvisual/112.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #112（彩色）', 'en': 'Street Visuals #112 (Color)'}},
+          {'src': 'images/cnvisual/113.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #113（彩色）', 'en': 'Street Visuals #113 (Color)'}},
+          {'src': 'images/cnvisual/114.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #114（彩色）', 'en': 'Street Visuals #114 (Color)'}},
+          {'src': 'images/cnvisual/115.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #115（彩色）', 'en': 'Street Visuals #115 (Color)'}},
+          {'src': 'images/cnvisual/116.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #116（彩色）', 'en': 'Street Visuals #116 (Color)'}},
+          {'src': 'images/cnvisual/117.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #117（彩色）', 'en': 'Street Visuals #117 (Color)'}},
+          {'src': 'images/cnvisual/118.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #118（彩色）', 'en': 'Street Visuals #118 (Color)'}},
+          {'src': 'images/cnvisual/119.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #119（彩色）', 'en': 'Street Visuals #119 (Color)'}},
+          {'src': 'images/cnvisual/120.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #120（彩色）', 'en': 'Street Visuals #120 (Color)'}},
+          {'src': 'images/cnvisual/121.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #121（彩色）', 'en': 'Street Visuals #121 (Color)'}},
+          {'src': 'images/cnvisual/122.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #122（彩色）', 'en': 'Street Visuals #122 (Color)'}},
+          {'src': 'images/cnvisual/123.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #123（彩色）', 'en': 'Street Visuals #123 (Color)'}},
+          {'src': 'images/cnvisual/124.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #124（彩色）', 'en': 'Street Visuals #124 (Color)'}},
+          {'src': 'images/cnvisual/125.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #125（彩色）', 'en': 'Street Visuals #125 (Color)'}},
+          {'src': 'images/cnvisual/126.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #126（彩色）', 'en': 'Street Visuals #126 (Color)'}},
+          {'src': 'images/cnvisual/127.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #127（彩色）', 'en': 'Street Visuals #127 (Color)'}},
+          {'src': 'images/cnvisual/128.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #128（彩色）', 'en': 'Street Visuals #128 (Color)'}},
+          {'src': 'images/cnvisual/129.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #129（彩色）', 'en': 'Street Visuals #129 (Color)'}},
+          {'src': 'images/cnvisual/130.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #130（彩色）', 'en': 'Street Visuals #130 (Color)'}},
+          {'src': 'images/cnvisual/131.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #131（彩色）', 'en': 'Street Visuals #131 (Color)'}},
+          {'src': 'images/cnvisual/132.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #132（彩色）', 'en': 'Street Visuals #132 (Color)'}},
+          {'src': 'images/cnvisual/133.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #133（彩色）', 'en': 'Street Visuals #133 (Color)'}},
+          {'src': 'images/cnvisual/134.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #134（彩色）', 'en': 'Street Visuals #134 (Color)'}},
+          {'src': 'images/cnvisual/135.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #135（彩色）', 'en': 'Street Visuals #135 (Color)'}},
+          {'src': 'images/cnvisual/136.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #136（彩色）', 'en': 'Street Visuals #136 (Color)'}},
+          {'src': 'images/cnvisual/137.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #137（彩色）', 'en': 'Street Visuals #137 (Color)'}},
+          {'src': 'images/cnvisual/138.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #138（彩色）', 'en': 'Street Visuals #138 (Color)'}},
+          {'src': 'images/cnvisual/139.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #139（彩色）', 'en': 'Street Visuals #139 (Color)'}},
+          {'src': 'images/cnvisual/140.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #140（彩色）', 'en': 'Street Visuals #140 (Color)'}},
+          {'src': 'images/cnvisual/141.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #141（彩色）', 'en': 'Street Visuals #141 (Color)'}},
+          {'src': 'images/cnvisual/142.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #142（彩色）', 'en': 'Street Visuals #142 (Color)'}},
+          {'src': 'images/cnvisual/143.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #143（彩色）', 'en': 'Street Visuals #143 (Color)'}},
+          {'src': 'images/cnvisual/144.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #144（彩色）', 'en': 'Street Visuals #144 (Color)'}},
+          {'src': 'images/cnvisual/145.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #145（彩色）', 'en': 'Street Visuals #145 (Color)'}},
+          {'src': 'images/cnvisual/146.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #146（彩色）', 'en': 'Street Visuals #146 (Color)'}},
+          {'src': 'images/cnvisual/147.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #147（彩色）', 'en': 'Street Visuals #147 (Color)'}},
+          {'src': 'images/cnvisual/148.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #148（彩色）', 'en': 'Street Visuals #148 (Color)'}},
+          {'src': 'images/cnvisual/149.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #149（彩色）', 'en': 'Street Visuals #149 (Color)'}},
+          {'src': 'images/cnvisual/150.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #150（彩色）', 'en': 'Street Visuals #150 (Color)'}},
+          {'src': 'images/cnvisual/151.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #151（彩色）', 'en': 'Street Visuals #151 (Color)'}},
+          {'src': 'images/cnvisual/152.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #152（彩色）', 'en': 'Street Visuals #152 (Color)'}},
+          {'src': 'images/cnvisual/153.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #153（彩色）', 'en': 'Street Visuals #153 (Color)'}},
+          {'src': 'images/cnvisual/154.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #154（彩色）', 'en': 'Street Visuals #154 (Color)'}},
+          {'src': 'images/cnvisual/155.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #155（彩色）', 'en': 'Street Visuals #155 (Color)'}},
+          {'src': 'images/cnvisual/156.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #156（彩色）', 'en': 'Street Visuals #156 (Color)'}},
+          {'src': 'images/cnvisual/157.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #157（彩色）', 'en': 'Street Visuals #157 (Color)'}},
+          {'src': 'images/cnvisual/158.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #158（彩色）', 'en': 'Street Visuals #158 (Color)'}},
+          {'src': 'images/cnvisual/159.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #159（彩色）', 'en': 'Street Visuals #159 (Color)'}},
+          {'src': 'images/cnvisual/160.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #160（彩色）', 'en': 'Street Visuals #160 (Color)'}},
+          {'src': 'images/cnvisual/161.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #161（彩色）', 'en': 'Street Visuals #161 (Color)'}},
+          {'src': 'images/cnvisual/162.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #162（彩色）', 'en': 'Street Visuals #162 (Color)'}},
+          {'src': 'images/cnvisual/163.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #163（彩色）', 'en': 'Street Visuals #163 (Color)'}},
+          {'src': 'images/cnvisual/164.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #164（彩色）', 'en': 'Street Visuals #164 (Color)'}},
+          {'src': 'images/cnvisual/165.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #165（彩色）', 'en': 'Street Visuals #165 (Color)'}},
+          {'src': 'images/cnvisual/166.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #166（彩色）', 'en': 'Street Visuals #166 (Color)'}},
+          {'src': 'images/cnvisual/167.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #167（彩色）', 'en': 'Street Visuals #167 (Color)'}},
+          {'src': 'images/cnvisual/168.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #168（彩色）', 'en': 'Street Visuals #168 (Color)'}},
+          {'src': 'images/cnvisual/169.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #169（彩色）', 'en': 'Street Visuals #169 (Color)'}},
+          {'src': 'images/cnvisual/170.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #170（彩色）', 'en': 'Street Visuals #170 (Color)'}},
+          {'src': 'images/cnvisual/171.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #171（彩色）', 'en': 'Street Visuals #171 (Color)'}},
+          {'src': 'images/cnvisual/172.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #172（彩色）', 'en': 'Street Visuals #172 (Color)'}},
+          {'src': 'images/cnvisual/173.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #173（彩色）', 'en': 'Street Visuals #173 (Color)'}},
+          {'src': 'images/cnvisual/174.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #174（彩色）', 'en': 'Street Visuals #174 (Color)'}},
+          {'src': 'images/cnvisual/175.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #175（彩色）', 'en': 'Street Visuals #175 (Color)'}},
+          {'src': 'images/cnvisual/176.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #176（彩色）', 'en': 'Street Visuals #176 (Color)'}},
+          {'src': 'images/cnvisual/177.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #177（彩色）', 'en': 'Street Visuals #177 (Color)'}},
+          {'src': 'images/cnvisual/178.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #178（彩色）', 'en': 'Street Visuals #178 (Color)'}},
+          {'src': 'images/cnvisual/179.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #179（彩色）', 'en': 'Street Visuals #179 (Color)'}},
+          {'src': 'images/cnvisual/180.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #180（彩色）', 'en': 'Street Visuals #180 (Color)'}},
+          {'src': 'images/cnvisual/181.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #181（彩色）', 'en': 'Street Visuals #181 (Color)'}},
+          {'src': 'images/cnvisual/182.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #182（彩色）', 'en': 'Street Visuals #182 (Color)'}},
+          {'src': 'images/cnvisual/183.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #183（彩色）', 'en': 'Street Visuals #183 (Color)'}},
+          {'src': 'images/cnvisual/184.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #184（彩色）', 'en': 'Street Visuals #184 (Color)'}},
+          {'src': 'images/cnvisual/185.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #185（彩色）', 'en': 'Street Visuals #185 (Color)'}},
+          {'src': 'images/cnvisual/186.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #186（彩色）', 'en': 'Street Visuals #186 (Color)'}},
+          {'src': 'images/cnvisual/187.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #187（彩色）', 'en': 'Street Visuals #187 (Color)'}},
+          {'src': 'images/cnvisual/188.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #188（彩色）', 'en': 'Street Visuals #188 (Color)'}},
+          {'src': 'images/cnvisual/189.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #189（彩色）', 'en': 'Street Visuals #189 (Color)'}},
+          {'src': 'images/cnvisual/190.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #190（彩色）', 'en': 'Street Visuals #190 (Color)'}},
+          {'src': 'images/cnvisual/191.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #191（彩色）', 'en': 'Street Visuals #191 (Color)'}},
+          {'src': 'images/cnvisual/192.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #192（彩色）', 'en': 'Street Visuals #192 (Color)'}},
+          {'src': 'images/cnvisual/193.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #193（彩色）', 'en': 'Street Visuals #193 (Color)'}},
+          {'src': 'images/cnvisual/194.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #194（彩色）', 'en': 'Street Visuals #194 (Color)'}},
+          {'src': 'images/cnvisual/195.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #195（彩色）', 'en': 'Street Visuals #195 (Color)'}},
+          {'src': 'images/cnvisual/196.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #196（彩色）', 'en': 'Street Visuals #196 (Color)'}},
+          {'src': 'images/cnvisual/197.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #197（彩色）', 'en': 'Street Visuals #197 (Color)'}},
+          {'src': 'images/cnvisual/198.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #198（彩色）', 'en': 'Street Visuals #198 (Color)'}},
+          {'src': 'images/cnvisual/199.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #199（彩色）', 'en': 'Street Visuals #199 (Color)'}},
+          {'src': 'images/cnvisual/200.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #200（彩色）', 'en': 'Street Visuals #200 (Color)'}},
+          {'src': 'images/cnvisual/201.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #201（彩色）', 'en': 'Street Visuals #201 (Color)'}},
+          {'src': 'images/cnvisual/202.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #202（彩色）', 'en': 'Street Visuals #202 (Color)'}},
+          {'src': 'images/cnvisual/203.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #203（彩色）', 'en': 'Street Visuals #203 (Color)'}},
+          {'src': 'images/cnvisual/204.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #204（彩色）', 'en': 'Street Visuals #204 (Color)'}},
+          {'src': 'images/cnvisual/205.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #205（彩色）', 'en': 'Street Visuals #205 (Color)'}},
+          {'src': 'images/cnvisual/206.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #206（彩色）', 'en': 'Street Visuals #206 (Color)'}},
+          {'src': 'images/cnvisual/207.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #207（彩色）', 'en': 'Street Visuals #207 (Color)'}},
+          {'src': 'images/cnvisual/208.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #208（彩色）', 'en': 'Street Visuals #208 (Color)'}},
+          {'src': 'images/cnvisual/209.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #209（彩色）', 'en': 'Street Visuals #209 (Color)'}},
+          {'src': 'images/cnvisual/210.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #210（彩色）', 'en': 'Street Visuals #210 (Color)'}},
+          {'src': 'images/cnvisual/211.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #211（彩色）', 'en': 'Street Visuals #211 (Color)'}},
+          {'src': 'images/cnvisual/212.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #212（彩色）', 'en': 'Street Visuals #212 (Color)'}},
+          {'src': 'images/cnvisual/213.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #213（彩色）', 'en': 'Street Visuals #213 (Color)'}},
+          {'src': 'images/cnvisual/214.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #214（彩色）', 'en': 'Street Visuals #214 (Color)'}},
+          {'src': 'images/cnvisual/215.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #215（彩色）', 'en': 'Street Visuals #215 (Color)'}},
+          {'src': 'images/cnvisual/216.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #216（彩色）', 'en': 'Street Visuals #216 (Color)'}},
+          {'src': 'images/cnvisual/217.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #217（彩色）', 'en': 'Street Visuals #217 (Color)'}},
+          {'src': 'images/cnvisual/218.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #218（彩色）', 'en': 'Street Visuals #218 (Color)'}},
+          {'src': 'images/cnvisual/219.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #219（彩色）', 'en': 'Street Visuals #219 (Color)'}},
+          {'src': 'images/cnvisual/220.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #220（彩色）', 'en': 'Street Visuals #220 (Color)'}},
+          {'src': 'images/cnvisual/221.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #221（彩色）', 'en': 'Street Visuals #221 (Color)'}},
+          {'src': 'images/cnvisual/222.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #222（彩色）', 'en': 'Street Visuals #222 (Color)'}},
+          {'src': 'images/cnvisual/223.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #223（彩色）', 'en': 'Street Visuals #223 (Color)'}},
+          {'src': 'images/cnvisual/224.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #224（彩色）', 'en': 'Street Visuals #224 (Color)'}},
+          {'src': 'images/cnvisual/225.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #225（彩色）', 'en': 'Street Visuals #225 (Color)'}},
+          {'src': 'images/cnvisual/226.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #226（彩色）', 'en': 'Street Visuals #226 (Color)'}},
+          {'src': 'images/cnvisual/227.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #227（彩色）', 'en': 'Street Visuals #227 (Color)'}},
+          {'src': 'images/cnvisual/228.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #228（彩色）', 'en': 'Street Visuals #228 (Color)'}},
+          {'src': 'images/cnvisual/229.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #229（彩色）', 'en': 'Street Visuals #229 (Color)'}},
+          {'src': 'images/cnvisual/230.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #230（彩色）', 'en': 'Street Visuals #230 (Color)'}},
+          {'src': 'images/cnvisual/231.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #231（彩色）', 'en': 'Street Visuals #231 (Color)'}},
+          {'src': 'images/cnvisual/232.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #232（彩色）', 'en': 'Street Visuals #232 (Color)'}},
+          {'src': 'images/cnvisual/233.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #233（彩色）', 'en': 'Street Visuals #233 (Color)'}},
+          {'src': 'images/cnvisual/234.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #234（彩色）', 'en': 'Street Visuals #234 (Color)'}},
+          {'src': 'images/cnvisual/235.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #235（彩色）', 'en': 'Street Visuals #235 (Color)'}},
+          {'src': 'images/cnvisual/236.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #236（彩色）', 'en': 'Street Visuals #236 (Color)'}},
+          {'src': 'images/cnvisual/237.webp', 'mode': 'color', 'caption': {'zh': '街道视觉纪实 #237（彩色）', 'en': 'Street Visuals #237 (Color)'}}
         ]
       },
       {
@@ -1306,31 +1538,35 @@
 
     // ==================== RENDER FUNCTIONS ====================
 
+    const zhCoverPalette = ['#1A140B', '#1E160B', '#241A0E', '#2A1F10'];
+
     function renderProjects() {
       const grid = document.getElementById('portfolio-grid');
+      const isZh = currentLang === 'zh';
       grid.innerHTML = projectsData.map((project, idx) => {
         const badgeText = project.badge[currentLang];
         const title = project.title[currentLang];
         const role = project.role[currentLang];
         const summary = project.summary[currentLang];
         const location = project.location[currentLang];
+        const zhCoverHex = zhCoverPalette[idx % zhCoverPalette.length];
 
         return `
           <article onclick="openProjectModal('${project.id}')" class="${['lg:col-span-4','lg:col-span-2','lg:col-span-2','lg:col-span-4','lg:col-span-3','lg:col-span-3'][idx] || 'lg:col-span-2'} cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
             <div>
-              <!-- Cover Visual in LVMH Royal Navy / Custom Thumbnail -->
-              <div class="h-52 sm:h-60 ${project.coverBg} cover-sheen relative p-4 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
+              <!-- Cover Visual in LVMH Royal Navy / ZH Warm Umber -->
+              <div ${isZh ? `style="background-color:${zhCoverHex}"` : ''} class="h-52 sm:h-60 ${project.coverBg} cover-sheen relative p-4 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
                 ${project.coverImg ? `
                   <img src="${project.coverImg}" alt="${title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
-                  <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0B1F3A]/70 to-transparent pointer-events-none"></div>
-                  <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0B1F3A]/80 to-transparent pointer-events-none"></div>
+                  <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0806]/75 to-transparent pointer-events-none"></div>
+                  <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A0806]/85 to-transparent pointer-events-none"></div>
                 ` : ''}
 
                 <div class="flex items-center justify-between z-10 gap-2">
-                  <span class="px-2.5 py-1 bg-white/95 text-[11px] font-semibold uppercase tracking-wider text-lvmh-navy shadow-sm">
+                  <span class="${isZh ? 'zh-btn-gold' : 'bg-white/95 text-lvmh-navy'} px-2.5 py-1 text-[11px] font-semibold tracking-wider shadow-sm">
                     ${badgeText}
                   </span>
-                  <span class="text-[11px] font-mono text-white bg-[#0B1F3A]/80 backdrop-blur-sm px-2.5 py-0.5 border border-white/25">
+                  <span class="text-[11px] font-mono text-white/90 bg-[#0A0806]/80 backdrop-blur-sm px-2.5 py-0.5 border border-white/25">
                     ${project.year}
                   </span>
                 </div>
@@ -1338,7 +1574,7 @@
                 ${!project.coverImg ? `
                 <!-- Center Icon / Play Visual -->
                 <div class="my-auto flex items-center justify-center z-10">
-                  <div class="w-14 h-14 border border-white/25 bg-white/5 text-white flex items-center justify-center text-2xl group-hover:scale-110 group-hover:bg-white group-hover:text-lvmh-navy transition duration-300">
+                  <div class="w-14 h-14 border border-white/25 bg-white/5 text-white/90 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:bg-white group-hover:text-lvmh-navy transition duration-300">
                     <i class="fa-solid ${project.youtubeEmbedUrl ? 'fa-play ml-0.5' : project.icon}"></i>
                   </div>
                 </div>
@@ -1350,9 +1586,9 @@
                 </div>
                 `}
 
-                <div class="flex items-center justify-between text-[11px] text-white z-10">
+                <div class="flex items-center justify-between text-[11px] text-white/90 z-10">
                   <span class="drop-shadow"><i class="fa-solid fa-location-dot mr-1.5 text-white/85"></i>${location}</span>
-                  <span class="group-hover:translate-x-1 transition text-white font-semibold uppercase tracking-wider drop-shadow">
+                  <span class="${isZh ? 'zh-gold' : 'text-white'} group-hover:translate-x-1 transition font-semibold tracking-wider drop-shadow">
                     ${currentLang === 'zh' ? '查看详情 →' : 'Explore →'}
                   </span>
                 </div>
@@ -1360,11 +1596,11 @@
 
               <!-- Card Text Content -->
               <div class="p-6 space-y-2.5">
-                <div class="text-sm font-semibold text-lvmh-gold">${role}</div>
-                <h3 class="font-serif text-xl font-semibold text-lvmh-navy group-hover:text-lvmh-navyHover transition">
+                <div class="zh-gold text-sm font-semibold text-lvmh-gold">${role}</div>
+                <h3 class="zh-title font-serif text-xl font-semibold text-lvmh-navy group-hover:text-lvmh-navyHover transition">
                   ${title}
                 </h3>
-                <p class="text-sm text-lvmh-muted leading-relaxed line-clamp-3">
+                <p class="zh-muted text-sm text-lvmh-muted leading-relaxed line-clamp-3">
                   ${summary}
                 </p>
               </div>
@@ -1373,7 +1609,7 @@
             <!-- Deliverables Tags -->
             <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5">
               ${project.deliverables.map(tag => `
-                <span class="px-2.5 py-1 bg-lvmh-surface border border-lvmh-border text-[11px] font-medium text-lvmh-navy">
+                <span class="zh-surface zh-body px-2.5 py-1 bg-lvmh-surface border border-lvmh-border text-[11px] font-medium text-lvmh-navy">
                   ${tag}
                 </span>
               `).join('')}
@@ -1388,11 +1624,11 @@
       expContainer.innerHTML = experiencesData.map(exp => `
         <div class="tl-item relative pl-7 space-y-2.5">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${exp.title[currentLang]}</h4>
-            <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${exp.period}</span>
+            <h4 class="zh-title font-serif text-lg font-semibold text-lvmh-navy">${exp.title[currentLang]}</h4>
+            <span class="zh-card zh-gold text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${exp.period}</span>
           </div>
-          <div class="text-sm font-semibold text-lvmh-gold">${exp.role[currentLang]}</div>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-lvmh-muted leading-relaxed list-disc pl-4">
+          <div class="zh-gold text-sm font-semibold text-lvmh-gold">${exp.role[currentLang]}</div>
+          <ul class="zh-muted space-y-1.5 text-xs sm:text-sm text-lvmh-muted leading-relaxed list-disc pl-4">
             ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
           </ul>
         </div>
@@ -1400,23 +1636,24 @@
 
       const eduContainer = document.getElementById('education-list');
       eduContainer.innerHTML = educationData.map(edu => `
-        <div class="p-5 bg-ice border-l-4 border-lvmh-navy space-y-2">
+        <div class="zh-card p-5 bg-ice border-l-4 border-lvmh-navy space-y-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="font-serif text-lg font-semibold text-lvmh-navy">${edu.title[currentLang]}</h4>
-            <span class="text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${edu.period}</span>
+            <h4 class="zh-title font-serif text-lg font-semibold text-lvmh-navy">${edu.title[currentLang]}</h4>
+            <span class="zh-surface zh-gold text-xs font-mono text-lvmh-navy bg-white border border-lvmh-border px-2.5 py-0.5">${edu.period}</span>
           </div>
-          <div class="text-sm font-semibold text-lvmh-gold">${edu.degree[currentLang]}</div>
-          ${edu.desc ? `<p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>` : ''}
+          <div class="zh-gold text-sm font-semibold text-lvmh-gold">${edu.degree[currentLang]}</div>
+          ${edu.desc ? `<p class="zh-muted text-xs sm:text-sm text-lvmh-muted leading-relaxed">${edu.desc[currentLang]}</p>` : ''}
         </div>
       `).join('');
     }
 
     function renderSkills() {
       const grid = document.getElementById('skills-grid');
+      const isZh = currentLang === 'zh';
       grid.innerHTML = skillsData.map(skill => `
         <div class="skill-card p-6 space-y-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 bg-white text-lvmh-navy flex items-center justify-center text-lg">
+            <div class="${isZh ? 'zh-btn-gold' : 'bg-white text-lvmh-navy'} w-11 h-11 flex items-center justify-center text-lg">
               <i class="fa-solid ${skill.icon}"></i>
             </div>
             <h3 class="font-serif text-xl font-semibold text-lvmh-navy">${skill.title[currentLang]}</h3>
@@ -1451,6 +1688,7 @@
     function toggleLanguage() {
       currentLang = currentLang === 'zh' ? 'en' : 'zh';
       document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+      document.documentElement.classList.toggle('theme-zh', currentLang === 'zh');
       applyTranslations();
       showToast(currentLang === 'zh' ? '已切换至中文介面' : 'Switched to English interface');
     }
@@ -1477,7 +1715,7 @@
             <span>•</span>
             <span><i class="fa-solid fa-location-dot mr-1 text-lvmh-navy"></i>${project.location[currentLang]}</span>
           </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-lvmh-navy">${project.title[currentLang]}</h2>
+          <h2 class="zh-title font-serif text-2xl sm:text-3xl font-semibold text-lvmh-navy">${project.title[currentLang]}</h2>
           <p class="text-sm text-lvmh-muted leading-relaxed pt-1">${project.summary[currentLang]}</p>
         </div>
 
@@ -1504,7 +1742,25 @@
             </div>
           </div>
         ` : project.gallery && project.gallery.length ? `
-          <div class="space-y-4">
+          <div id="modal-gallery-container" data-project-id="${project.id}" class="space-y-4">
+            ${project.id === 'china-visual' ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-lvmh-border">
+                <span class="text-xs font-semibold uppercase tracking-wider text-lvmh-muted">
+                  ${currentLang === 'zh' ? '色调筛选' : 'Tone Filter'}
+                </span>
+                <div class="inline-flex items-center gap-1.5" role="group" aria-label="Color Mode Filter">
+                  <button type="button" data-mode-btn="all" onclick="setGalleryMode('${project.id}', 'all')" class="px-3 py-1.5 text-xs font-semibold border transition">
+                    ${currentLang === 'zh' ? '全部 (237)' : 'All (237)'}
+                  </button>
+                  <button type="button" data-mode-btn="bw" onclick="setGalleryMode('${project.id}', 'bw')" class="px-3 py-1.5 text-xs font-semibold border transition">
+                    ${currentLang === 'zh' ? '黑白 (01–51)' : 'B&W (01–51)'}
+                  </button>
+                  <button type="button" data-mode-btn="color" onclick="setGalleryMode('${project.id}', 'color')" class="px-3 py-1.5 text-xs font-semibold border transition">
+                    ${currentLang === 'zh' ? '彩色 (52–237)' : 'Color (52–237)'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
             <div id="gallery-active-preview" class="w-full bg-lvmh-surface border border-lvmh-border overflow-hidden">
               <div onclick="openLightbox('${project.id}', currentGalleryIndex)" class="group relative aspect-video w-full bg-lvmh-navy flex items-center justify-center overflow-hidden cursor-zoom-in">
                 <img id="gallery-main-img" src="${project.gallery[0].src}" alt="${project.gallery[0].caption[currentLang]}" class="w-full h-full object-contain bg-lvmh-navy transition duration-300 group-hover:opacity-95" />
@@ -1518,21 +1774,7 @@
                 <span id="gallery-main-counter" class="font-mono">01 / ${String(project.gallery.length).padStart(2, '0')}</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              ${project.gallery.map((g, idx) => `
-                <button type="button" onclick="selectGalleryPhoto('${project.id}', ${idx}, true)" class="text-left border border-lvmh-border hover:border-lvmh-navy bg-lvmh-surface overflow-hidden group transition focus:outline-none">
-                  <div class="relative aspect-video w-full bg-lvmh-navy overflow-hidden">
-                    <img src="${g.src}" alt="${g.caption[currentLang]}" loading="lazy" onerror="this.closest('button').style.display='none'; removeMissingGalleryItem('${project.id}', '${g.src}')" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />
-                    <div class="absolute top-2 right-2 w-7 h-7 bg-lvmh-navy/75 text-white flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition">
-                      <i class="fa-solid fa-magnifying-glass-plus"></i>
-                    </div>
-                  </div>
-                  <div class="px-2.5 py-1.5 text-[11px] text-lvmh-muted truncate">
-                    ${g.caption[currentLang]}
-                  </div>
-                </button>
-              `).join('')}
-            </div>
+            <div id="gallery-thumbs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
             <div class="text-xs text-lvmh-muted">${project.mediaSlotNote}</div>
           </div>
         ` : project.coverImg ? `
@@ -1572,14 +1814,14 @@
         <!-- Case Study Breakdown Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-lvmh-gold flex items-center gap-2">
+            <h4 class="zh-gold text-xs font-bold uppercase tracking-wider text-lvmh-gold flex items-center gap-2">
               <i class="fa-solid fa-bullseye"></i>
               <span>${currentLang === 'zh' ? '专案背景与核心挑战' : 'Background & Challenge'}</span>
             </h4>
             <p class="text-xs sm:text-sm text-lvmh-muted leading-relaxed">${project.challenge[currentLang]}</p>
           </div>
           <div class="p-5 bg-lvmh-surface border border-lvmh-border space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-lvmh-navy flex items-center gap-2">
+            <h4 class="zh-title text-xs font-bold uppercase tracking-wider text-lvmh-navy flex items-center gap-2">
               <i class="fa-solid fa-sliders"></i>
               <span>${currentLang === 'zh' ? '执行过程与创作方法' : 'Execution & Creative Process'}</span>
             </h4>
@@ -1602,6 +1844,8 @@
         </div>
       `;
 
+      currentGalleryMode = 'all';
+      if (project.gallery && project.gallery.length) { renderGalleryGrid(project.id, true); }
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1621,16 +1865,72 @@
 
 
     let currentGalleryIndex = 0;
+    let currentGalleryMode = 'all';
     let lightboxItems = [];
     let lightboxIndex = 0;
+
+    function getFilteredGallery(project) {
+      if (!project || !project.gallery) return [];
+      if (project.id !== 'china-visual' || currentGalleryMode === 'all') {
+        return project.gallery;
+      }
+      return project.gallery.filter(item => item.mode === currentGalleryMode);
+    }
+
+    function updateModeButtonsStyle() {
+      document.querySelectorAll('[data-mode-btn]').forEach(btn => {
+        const m = btn.getAttribute('data-mode-btn');
+        if (m === currentGalleryMode) {
+          btn.className = 'px-3 py-1.5 text-xs font-semibold border border-lvmh-navy bg-lvmh-navy text-white transition';
+        } else {
+          btn.className = 'px-3 py-1.5 text-xs font-semibold border border-lvmh-border bg-white text-lvmh-navy hover:border-lvmh-navy transition';
+        }
+      });
+    }
+
+    function renderGalleryGrid(projectId, resetIndex = false) {
+      const project = projectsData.find(p => p.id === projectId);
+      const gridEl = document.getElementById('gallery-thumbs-grid');
+      if (!project || !project.gallery || !gridEl) return;
+
+      const list = getFilteredGallery(project);
+      if (resetIndex || currentGalleryIndex >= list.length) {
+        currentGalleryIndex = 0;
+      }
+      updateModeButtonsStyle();
+
+      gridEl.innerHTML = list.map((g, idx) => `
+        <button type="button" onclick="selectGalleryPhoto('${project.id}', ${idx}, true)" class="text-left border ${idx === currentGalleryIndex ? 'border-lvmh-navy ring-1 ring-lvmh-navy' : 'border-lvmh-border hover:border-lvmh-navy'} bg-lvmh-surface overflow-hidden group transition focus:outline-none">
+          <div class="relative aspect-video w-full bg-lvmh-navy overflow-hidden">
+            <img src="${g.src}" alt="${g.caption[currentLang]}" loading="lazy" onerror="this.closest('button').style.display='none'; removeMissingGalleryItem('${project.id}', '${g.src}')" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />
+            <div class="absolute top-2 right-2 w-7 h-7 bg-lvmh-navy/75 text-white flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+          <div class="px-2.5 py-1.5 text-[11px] text-lvmh-muted truncate">
+            ${g.caption[currentLang]}
+          </div>
+        </button>
+      `).join('');
+
+      if (list.length > 0) {
+        selectGalleryPhoto(projectId, currentGalleryIndex, false);
+      }
+    }
+
+    function setGalleryMode(projectId, mode) {
+      currentGalleryMode = mode;
+      renderGalleryGrid(projectId, true);
+    }
 
     function removeMissingGalleryItem(projectId, missingSrc) {
       const project = projectsData.find(p => p.id === projectId);
       if (project && project.gallery) {
         project.gallery = project.gallery.filter(item => item.src !== missingSrc);
+        const list = getFilteredGallery(project);
         const cntEl = document.getElementById('gallery-main-counter');
-        if (cntEl && project.gallery.length) {
-          cntEl.textContent = `${String(Math.min(currentGalleryIndex + 1, project.gallery.length)).padStart(2, '0')} / ${String(project.gallery.length).padStart(2, '0')}`;
+        if (cntEl && list.length) {
+          cntEl.textContent = `${String(Math.min(currentGalleryIndex + 1, list.length)).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
         }
       }
       if (lightboxItems && lightboxItems.length) {
@@ -1640,9 +1940,11 @@
 
     function selectGalleryPhoto(projectId, index, openFull = false) {
       const project = projectsData.find(p => p.id === projectId);
-      if (!project || !project.gallery || !project.gallery[index]) return;
+      if (!project || !project.gallery) return;
+      const list = getFilteredGallery(project);
+      if (!list[index]) return;
       currentGalleryIndex = index;
-      const item = project.gallery[index];
+      const item = list[index];
       const imgEl = document.getElementById('gallery-main-img');
       const capEl = document.getElementById('gallery-main-caption');
       const cntEl = document.getElementById('gallery-main-counter');
@@ -1651,7 +1953,7 @@
         imgEl.alt = item.caption[currentLang];
       }
       if (capEl) capEl.textContent = item.caption[currentLang];
-      if (cntEl) cntEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(project.gallery.length).padStart(2, '0')}`;
+      if (cntEl) cntEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
       if (openFull) {
         openLightbox(projectId, index);
       }
@@ -1660,8 +1962,9 @@
     function openLightbox(projectId, index = 0) {
       const project = projectsData.find(p => p.id === projectId);
       if (!project) return;
-      if (project.gallery && project.gallery.length) {
-        lightboxItems = project.gallery;
+      const list = getFilteredGallery(project);
+      if (list.length) {
+        lightboxItems = list;
       } else if (project.coverImg) {
         lightboxItems = [{ src: project.coverImg, caption: project.title }];
       } else {

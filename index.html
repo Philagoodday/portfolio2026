@@ -490,43 +490,40 @@
   </div>
 
 
-  <!-- Modal 4: Fullscreen Image Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-[#060E1B]/95 backdrop-blur-md select-none">
-    <!-- Top Controls -->
-    <div class="w-full px-4 sm:px-8 py-4 flex items-center justify-between text-white z-10">
-      <div class="flex items-center gap-3">
-        <span id="lightbox-counter" class="px-2.5 py-1 bg-white/10 border border-white/20 text-xs font-mono tracking-wider">01 / 01</span>
-        <span id="lightbox-caption" class="text-xs sm:text-sm text-white/90 font-medium truncate max-w-[55vw]"></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="toggleLightboxZoom()" id="lightbox-zoom-btn" class="px-3 h-9 bg-white/10 hover:bg-white/20 text-white text-xs flex items-center gap-1.5 transition" title="原始全尺寸 / 适应屏幕">
-          <i class="fa-solid fa-magnifying-glass-plus"></i>
-          <span id="lightbox-zoom-label" class="hidden sm:inline">100% 原图</span>
-        </button>
-        <button type="button" onclick="closeLightbox()" class="w-9 h-9 bg-white/10 hover:bg-white hover:text-lvmh-navy text-white flex items-center justify-center transition" title="关闭 (ESC)">
-          <i class="fa-solid fa-xmark text-base"></i>
+  <!-- Modal 4: Responsive Image Lightbox Modal (Mobile 100% Fullscreen, Desktop Max 50%) -->
+  <div id="lightbox-modal" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#060E1B]/85 backdrop-blur-sm select-none md:p-6">
+    <!-- Container: 100% fullscreen on mobile (<768px), max 50vw & 50vh on desktop (>=768px) -->
+    <div class="relative w-full h-full md:w-[50vw] md:max-w-[50vw] md:h-auto md:max-h-[75vh] bg-[#0B1F3A] md:border md:border-white/20 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Top Controls -->
+      <div class="w-full px-4 py-3 bg-[#09182D] border-b border-white/15 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="lightbox-counter" class="px-2 py-0.5 bg-white/10 border border-white/20 text-[11px] font-mono tracking-wider shrink-0">01 / 01</span>
+          <span id="lightbox-caption" class="text-xs text-white/90 font-medium truncate"></span>
+        </div>
+        <button type="button" onclick="closeLightbox()" class="w-8 h-8 bg-white/10 hover:bg-white hover:text-lvmh-navy text-white flex items-center justify-center transition shrink-0 ml-2" title="关闭 (ESC)">
+          <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
-    </div>
 
-    <!-- Main Image Viewport -->
-    <div id="lightbox-viewport" class="relative flex-1 w-full flex items-center justify-center overflow-auto p-4 sm:p-8" onclick="if(event.target === this) closeLightbox()">
-      <!-- Prev Arrow -->
-      <button type="button" id="lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/10 hover:bg-white hover:text-lvmh-navy text-white border border-white/20 flex items-center justify-center transition">
-        <i class="fa-solid fa-chevron-left"></i>
-      </button>
+      <!-- Main Image Viewport -->
+      <div id="lightbox-viewport" class="relative flex-1 w-full flex items-center justify-center bg-[#060E1B] overflow-hidden p-3 sm:p-4">
+        <!-- Prev Arrow -->
+        <button type="button" id="lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-lvmh-navy/80 hover:bg-white hover:text-lvmh-navy text-white border border-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
 
-      <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation(); toggleLightboxZoom()" class="max-h-[82vh] max-w-[90vw] object-contain shadow-2xl transition-transform duration-300 cursor-zoom-in" />
+        <img id="lightbox-img" src="" alt="" class="max-h-[calc(100vh-110px)] max-w-full md:max-h-[50vh] md:max-w-full object-contain" />
 
-      <!-- Next Arrow -->
-      <button type="button" id="lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/10 hover:bg-white hover:text-lvmh-navy text-white border border-white/20 flex items-center justify-center transition">
-        <i class="fa-solid fa-chevron-right"></i>
-      </button>
-    </div>
+        <!-- Next Arrow -->
+        <button type="button" id="lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-lvmh-navy/80 hover:bg-white hover:text-lvmh-navy text-white border border-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
 
-    <!-- Bottom Hint -->
-    <div class="pb-3 text-[11px] text-white/55 tracking-wider text-center px-4">
-      点击图片可在「适应屏幕」与「100% 原始全尺寸」之间切换 · 支持键盘 ← → 翻页与 ESC 关闭
+      <!-- Bottom Hint -->
+      <div class="py-2 px-4 bg-[#09182D] border-t border-white/10 text-[11px] text-white/55 tracking-wider text-center shrink-0">
+        支持左右箭头或键盘 ← → 切换 · 按 ESC 关闭
+      </div>
     </div>
   </div>
 
@@ -1209,7 +1206,7 @@
                 <img id="gallery-main-img" src="${project.gallery[0].src}" alt="${project.gallery[0].caption[currentLang]}" class="w-full h-full object-contain bg-lvmh-navy transition duration-300 group-hover:opacity-95" />
                 <div class="absolute bottom-3 right-3 px-3 py-1.5 bg-lvmh-navy/85 backdrop-blur-sm text-white text-xs font-medium border border-white/25 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition">
                   <i class="fa-solid fa-expand"></i>
-                  <span>${currentLang === 'zh' ? '点击全屏查看大图' : 'View Fullscreen'}</span>
+                  <span>${currentLang === 'zh' ? '点击查看大图' : 'Enlarge Photo'}</span>
                 </div>
               </div>
               <div class="px-4 py-2.5 bg-lvmh-surface border-t border-lvmh-border flex items-center justify-between gap-3 text-xs text-lvmh-muted">
@@ -1240,7 +1237,7 @@
               <img src="${project.coverImg}" alt="${project.title[currentLang]}" class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.01]" />
               <div class="absolute bottom-3 right-3 px-3 py-1.5 bg-lvmh-navy/85 backdrop-blur-sm text-white text-xs font-medium border border-white/25 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition">
                 <i class="fa-solid fa-expand"></i>
-                <span>${currentLang === 'zh' ? '点击全屏查看大图' : 'View Fullscreen'}</span>
+                <span>${currentLang === 'zh' ? '点击查看大图' : 'Enlarge Photo'}</span>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-lvmh-muted">
@@ -1322,7 +1319,6 @@
     let currentGalleryIndex = 0;
     let lightboxItems = [];
     let lightboxIndex = 0;
-    let lightboxZoomed = false;
 
     function selectGalleryPhoto(projectId, index, openFull = false) {
       const project = projectsData.find(p => p.id === projectId);
@@ -1369,10 +1365,6 @@
       const prevBtn = document.getElementById('lightbox-prev');
       const nextBtn = document.getElementById('lightbox-next');
 
-      lightboxZoomed = false;
-      imgEl.className = 'max-h-[82vh] max-w-[90vw] object-contain shadow-2xl transition-transform duration-300 cursor-zoom-in';
-      document.getElementById('lightbox-zoom-btn').innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i><span id="lightbox-zoom-label" class="hidden sm:inline">' + (currentLang === 'zh' ? '100% 原图' : '100% Zoom') + '</span>';
-
       imgEl.src = item.src;
       imgEl.alt = item.caption[currentLang] || '';
       capEl.textContent = item.caption[currentLang] || '';
@@ -1381,24 +1373,6 @@
       const showArrows = lightboxItems.length > 1;
       prevBtn.style.display = showArrows ? 'flex' : 'none';
       nextBtn.style.display = showArrows ? 'flex' : 'none';
-    }
-
-    function toggleLightboxZoom() {
-      const imgEl = document.getElementById('lightbox-img');
-      const zoomBtn = document.getElementById('lightbox-zoom-btn');
-      const vp = document.getElementById('lightbox-viewport');
-      lightboxZoomed = !lightboxZoomed;
-      if (lightboxZoomed) {
-        vp.classList.remove('items-center', 'justify-center');
-        vp.classList.add('items-start', 'justify-start');
-        imgEl.className = 'max-none w-auto h-auto max-w-none max-h-none m-auto shadow-2xl cursor-zoom-out';
-        zoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-minus"></i><span id="lightbox-zoom-label" class="hidden sm:inline">' + (currentLang === 'zh' ? '适应屏幕' : 'Fit Screen') + '</span>';
-      } else {
-        vp.classList.remove('items-start', 'justify-start');
-        vp.classList.add('items-center', 'justify-center');
-        imgEl.className = 'max-h-[82vh] max-w-[90vw] object-contain shadow-2xl transition-transform duration-300 cursor-zoom-in';
-        zoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i><span id="lightbox-zoom-label" class="hidden sm:inline">' + (currentLang === 'zh' ? '100% 原图' : '100% Zoom') + '</span>';
-      }
     }
 
     function navigateLightbox(step) {

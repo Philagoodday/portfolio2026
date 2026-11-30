@@ -317,6 +317,54 @@
       background-color: #17120C !important;
       border-color: #5A4A2C !important;
     }
+    html.theme-zh #project-modal .bg-lvmh-surface,
+    html.theme-zh #project-modal .bg-white {
+      background-color: #17120C !important;
+      border-color: #5A4A2C !important;
+      color: #E8DEC8 !important;
+    }
+    html.theme-zh #project-modal .text-lvmh-muted,
+    html.theme-zh #project-modal-body > p,
+    html.theme-zh #project-modal-body > div:first-child p {
+      color: #C9BBA0 !important;
+    }
+    html.theme-zh #project-modal .text-lvmh-navy,
+    html.theme-zh #project-modal h2.zh-title {
+      color: #F7F0DE !important;
+    }
+    html.theme-zh #project-modal .text-lvmh-gold,
+    html.theme-zh #project-modal h4.zh-gold,
+    html.theme-zh #project-modal h4.zh-title {
+      color: #D6B26A !important;
+    }
+    html.theme-zh #project-modal .bg-lvmh-surface .text-lvmh-navy,
+    html.theme-zh #project-modal .bg-lvmh-surface .text-lvmh-muted,
+    html.theme-zh #project-modal .bg-lvmh-surface span,
+    html.theme-zh #project-modal .bg-lvmh-surface p {
+      color: #E8DEC8 !important;
+    }
+    html.theme-zh #project-modal .bg-lvmh-surface .fa-check {
+      color: #D6B26A !important;
+    }
+    html.theme-zh #project-modal a.bg-lvmh-navy,
+    html.theme-zh #project-modal button.bg-lvmh-navy {
+      background-color: #17120C !important;
+      color: #F7F0DE !important;
+      border: 1px solid #5A4A2C !important;
+    }
+    html.theme-zh #project-modal a.bg-lvmh-navy:hover,
+    html.theme-zh #project-modal button.bg-lvmh-navy:hover {
+      border-color: #D6B26A !important;
+      color: #DDBF80 !important;
+    }
+    html.theme-zh #modal-category-badge {
+      background-color: #17120C !important;
+      color: #E8DEC8 !important;
+      border-color: #5A4A2C !important;
+    }
+    html.theme-zh #project-modal-body > div:last-child .text-lvmh-muted {
+      color: #C9BBA0 !important;
+    }
     html.theme-zh #lightbox-modal > div {
       background-color: #1F1A11 !important;
       border-color: #5A4A2C !important;
@@ -332,6 +380,62 @@
       background-color: #1F1A11 !important;
       color: #FBF4E2 !important;
       border: 1px solid #D6B26A !important;
+    }
+
+
+    /* Smooth transition when switching between ZH and EN themes */
+    body,
+    header.glass-nav,
+    #mobile-menu,
+    section,
+    footer,
+    article,
+    .reel,
+    .skill-card,
+    .zh-surface,
+    .zh-card,
+    .zh-btn-gold,
+    .zh-btn-ghost,
+    .zh-title,
+    .zh-body,
+    .zh-muted,
+    .zh-gold,
+    .zh-border,
+    input,
+    select,
+    textarea,
+    #project-modal > div,
+    #showreel-modal > div,
+    #resume-modal > div,
+    #lightbox-modal > div {
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body, header.glass-nav, #mobile-menu, section, footer, article, .reel, .skill-card,
+      .zh-surface, .zh-card, .zh-btn-gold, .zh-btn-ghost, .zh-title, .zh-body,
+      .zh-muted, .zh-gold, .zh-border, input, select, textarea,
+      #project-modal > div, #showreel-modal > div, #resume-modal > div, #lightbox-modal > div {
+        transition: none !important;
+      }
+    }
+    html.lang-switching main,
+    html.lang-switching header .max-w-7xl,
+    html.lang-switching section > .max-w-7xl,
+    html.lang-switching footer > .max-w-7xl {
+      animation: langFadeSwap 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes langFadeSwap {
+      0% {
+        opacity: 0.45;
+        transform: translateY(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
   </style>
@@ -366,7 +470,7 @@
       <!-- Right Controls: Language Switcher & Resume Action -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <button id="lang-toggle" onclick="toggleLanguage()" class="zh-btn-ghost px-3 py-2 border border-lvmh-border bg-white hover:border-lvmh-navy text-xs font-semibold tracking-wider text-lvmh-navy transition flex items-center gap-1.5" aria-label="Switch Language">
-          <i class="fa-solid fa-globe text-lvmh-navy"></i>
+          <i class="fa-solid fa-globe text-white"></i>
           <span id="lang-label">EN / 中</span>
         </button>
 
@@ -494,7 +598,7 @@
       </div>
 
       <!-- Portfolio Grid (6 Items) -->
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7 sm:gap-8">
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8">
         <!-- Populated dynamically via JS -->
       </div>
     </div>
@@ -523,7 +627,7 @@
 
         <!-- Right Column: Education & Leadership (5 cols) -->
         <div class="lg:col-span-5 space-y-6">
-          <h3 class="text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
+          <h3 class="zh-title zh-border text-sm uppercase tracking-[0.14em] font-bold text-lvmh-navy flex items-center gap-2.5 pb-3 border-b border-lvmh-border">
             <i class="fa-solid fa-graduation-cap text-lvmh-gold"></i>
             <span data-i18n="edu_heading">教育背景</span>
           </h3>
@@ -926,7 +1030,7 @@
           zh: '快速寻找机位与自然光线捕捉真实瞬间，同步参与一线走访与物资分发，了解当地村民与团队成员的需要，为公益传播提供稳定且具感染力的图文与短视频素材。',
           en: 'Adapted quickly to lighting and terrain while learning what villagers needed, supporting outreach and supply distribution, and coordinating with the team to produce authentic visual stories.'
         },
-        deliverables: ['秘鲁山区纪实摄影集', '公益探访短视频', '物资分发与社区纪录'],
+        deliverables: ['秘鲁山区纪实摄影集', '支教探访', '物资分发与社区纪录'],
         coverBg: 'bg-[#102A4C]',
         coverImg: 'images/aidia/01.webp',
         icon: 'fa-camera-retro',
@@ -1540,6 +1644,15 @@
 
     const zhCoverPalette = ['#1A140B', '#1E160B', '#241A0E', '#2A1F10'];
 
+    const staggeredSpans = [
+      'lg:col-span-7',
+      'lg:col-span-5',
+      'lg:col-span-5',
+      'lg:col-span-7',
+      'lg:col-span-6',
+      'lg:col-span-6'
+    ];
+
     function renderProjects() {
       const grid = document.getElementById('portfolio-grid');
       const isZh = currentLang === 'zh';
@@ -1550,9 +1663,11 @@
         const summary = project.summary[currentLang];
         const location = project.location[currentLang];
         const zhCoverHex = zhCoverPalette[idx % zhCoverPalette.length];
+        const spanClass = staggeredSpans[idx] || 'lg:col-span-6';
+        const staggerOffset = idx % 2 === 1 ? 'lg:mt-6' : '';
 
         return `
-          <article onclick="openProjectModal('${project.id}')" class="${['lg:col-span-4','lg:col-span-2','lg:col-span-2','lg:col-span-4','lg:col-span-3','lg:col-span-3'][idx] || 'lg:col-span-2'} cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
+          <article onclick="openProjectModal('${project.id}')" class="zh-card ${spanClass} ${staggerOffset} cursor-pointer bg-white border border-lvmh-border overflow-hidden flex flex-col justify-between card-hover group">
             <div>
               <!-- Cover Visual in LVMH Royal Navy / ZH Warm Umber -->
               <div ${isZh ? `style="background-color:${zhCoverHex}"` : ''} class="h-52 sm:h-60 ${project.coverBg} cover-sheen relative p-4 flex flex-col justify-between border-b border-lvmh-border overflow-hidden">
@@ -1563,7 +1678,7 @@
                 ` : ''}
 
                 <div class="flex items-center justify-between z-10 gap-2">
-                  <span class="${isZh ? 'zh-btn-gold' : 'bg-white/95 text-lvmh-navy'} px-2.5 py-1 text-[11px] font-semibold tracking-wider shadow-sm">
+                  <span class="${isZh ? 'bg-[#17120C]/85 text-[#E5E0D5] border border-[#D8D0C0]/30 backdrop-blur-sm' : 'bg-white/95 text-lvmh-navy'} px-2.5 py-1 text-[11px] font-medium tracking-wider">
                     ${badgeText}
                   </span>
                   <span class="text-[11px] font-mono text-white/90 bg-[#0A0806]/80 backdrop-blur-sm px-2.5 py-0.5 border border-white/25">
@@ -1685,10 +1800,22 @@
 
     // ==================== INTERACTIONS ====================
 
+    let langSwapTimer = null;
+
     function toggleLanguage() {
       currentLang = currentLang === 'zh' ? 'en' : 'zh';
-      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
-      document.documentElement.classList.toggle('theme-zh', currentLang === 'zh');
+      const root = document.documentElement;
+      root.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+      root.classList.toggle('theme-zh', currentLang === 'zh');
+
+      root.classList.remove('lang-switching');
+      void root.offsetWidth;
+      root.classList.add('lang-switching');
+      if (langSwapTimer) clearTimeout(langSwapTimer);
+      langSwapTimer = setTimeout(() => {
+        root.classList.remove('lang-switching');
+      }, 400);
+
       applyTranslations();
       showToast(currentLang === 'zh' ? '已切换至中文介面' : 'Switched to English interface');
     }
